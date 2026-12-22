@@ -27,12 +27,12 @@ def num(s):
 def tipo(t):
     t = t.lower()
     if re.search(r'suelo|solar|terreno|local|nave|garaje|trastero|oficina|rústica|rustica', t): return None
-    if re.search(r'ático|atico', t): return 'penthouse'
-    if re.search(r'dúplex|duplex|tríplex', t): return 'duplex'
-    if re.search(r'chalet|unifamiliar|villa', t): return 'villa'
-    if re.search(r'cortijo|finca', t): return 'country house'
-    if re.search(r'casa|adosad|paread', t): return 'town house'
-    if re.search(r'piso|apartamento|estudio', t): return 'apartment'
+    if re.search(r'ático|atico', t): return 'Penthouse'
+    if re.search(r'dúplex|duplex|tríplex', t): return 'Dúplex'
+    if re.search(r'chalet|unifamiliar|villa', t): return 'Villa'
+    if re.search(r'cortijo|finca', t): return 'Country house'
+    if re.search(r'casa|adosad|paread', t): return 'Town house'
+    if re.search(r'piso|apartamento|estudio', t): return 'Apartment'
     return None
 
 def limpia(s):
@@ -123,7 +123,7 @@ for p in P:
     sub(q, 'beds', int(num(g['dormitorios_total']))); sub(q, 'baths', int(num(g['banos'])))
     sub(q, 'pool', 1 if g.get('piscina', '').lower().startswith('s') else 0)
     s = sub(q, 'surface_area'); sub(s, 'built', round(num(g['sup_construida'])))
-    sub(s, 'plot', 0 if t in ('apartment', 'penthouse', 'duplex') else round(num(g.get('sup_parcela')) or 0))
+    sub(s, 'plot', 0 if t in ('Apartment', 'Penthouse', 'Dúplex') else round(num(g.get('sup_parcela')) or 0))
     e = sub(q, 'energy_rating')
     for k, n in (('consumo', 'consumption'), ('emisiones', 'emissions')):
         sub(e, n, g[f'cee_{k}_letra']); sub(e, n + '_value', f"{num(g[f'cee_{k}_valor']):g}")

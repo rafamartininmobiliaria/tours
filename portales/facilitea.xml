@@ -5,13 +5,13 @@
  </kyero>
  <property>
   <id>RMI00033</id>
-  <date>2026-12-22 20:00:50</date>
+  <date>2026-12-22 21:35:52</date>
   <ref>EXP14053</ref>
   <price>75000</price>
   <currency>EUR</currency>
   <price_freq>sale</price_freq>
   <new_build>0</new_build>
-  <type>town house</type>
+  <type>Town house</type>
   <town>Abrucena</town>
   <province>Almería</province>
   <country>Spain</country>
@@ -187,13 +187,13 @@
  </property>
  <property>
   <id>RMI00001</id>
-  <date>2026-12-22 20:04:08</date>
+  <date>2026-12-22 21:35:52</date>
   <ref>EXP15780</ref>
   <price>199900</price>
   <currency>EUR</currency>
   <price_freq>sale</price_freq>
   <new_build>0</new_build>
-  <type>apartment</type>
+  <type>Apartment</type>
   <town>Roquetas de Mar</town>
   <province>Almería</province>
   <country>Spain</country>
@@ -298,13 +298,13 @@
  </property>
  <property>
   <id>RMI00003</id>
-  <date>2026-12-22 20:00:50</date>
+  <date>2026-12-22 21:35:52</date>
   <ref>EXP17178</ref>
   <price>135000</price>
   <currency>EUR</currency>
   <price_freq>sale</price_freq>
   <new_build>0</new_build>
-  <type>apartment</type>
+  <type>Apartment</type>
   <town>Vícar</town>
   <province>Almería</province>
   <country>Spain</country>
@@ -436,13 +436,13 @@
  </property>
  <property>
   <id>RMI00004</id>
-  <date>2026-12-22 20:00:50</date>
+  <date>2026-12-22 21:35:52</date>
   <ref>EXP14891</ref>
   <price>129900</price>
   <currency>EUR</currency>
   <price_freq>sale</price_freq>
   <new_build>0</new_build>
-  <type>apartment</type>
+  <type>Apartment</type>
   <town>Vícar</town>
   <province>Almería</province>
   <country>Spain</country>
