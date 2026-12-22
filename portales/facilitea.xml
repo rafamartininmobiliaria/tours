@@ -1,0 +1,636 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+ <kyero>
+  <feed_version>3</feed_version>
+ </kyero>
+ <property>
+  <id>RMI00033</id>
+  <date>2026-12-22 20:00:50</date>
+  <ref>EXP14053</ref>
+  <price>75000</price>
+  <currency>EUR</currency>
+  <price_freq>sale</price_freq>
+  <new_build>0</new_build>
+  <type>town house</type>
+  <town>Abrucena</town>
+  <province>Almería</province>
+  <country>Spain</country>
+  <location_detail>Abrucena</location_detail>
+  <postal_code>04520</postal_code>
+  <location>
+   <latitude>37.131947433</latitude>
+   <longitude>-2.797946683</longitude>
+  </location>
+  <beds>4</beds>
+  <baths>1</baths>
+  <pool>0</pool>
+  <surface_area>
+   <built>158</built>
+   <plot>79</plot>
+  </surface_area>
+  <energy_rating>
+   <consumption>E</consumption>
+   <consumption_value>175.31</consumption_value>
+   <emissions>D</emissions>
+   <emissions_value>34.37</emissions_value>
+   <efficiency_grade>E</efficiency_grade>
+  </energy_rating>
+  <contact_number>+34644106124</contact_number>
+  <url>
+   <es>https://www.rafamartininmobiliaria.es/propiedades/28838125&amp;vendor=inmovilla</es>
+  </url>
+  <video_url>https://www.youtube.com/watch?v=oTEgIYNHhxw</video_url>
+  <virtual_tour_url>https://tours.rafamartininmobiliaria.es/EXP14053-abrucena-aguila-alta/</virtual_tour_url>
+  <desc>
+   <es>Casa en venta en Abrucena, 158 m² construidos&#13;&#13;Descubre esta encantadora casa, lista para entrar a vivir y ubicada en el corazón de Abrucena.&#13;&#13;Con una superficie total catastral construida de 158 m2 distribuidos en tres plantas, podrás disfrutar del confort que mereces.&#13;&#13;En la planta baja encontrarás tres acogedores dormitorios y un baño con acceso directo a la calle; ideal para recibir visitas.&#13;&#13;La primera planta te sorprenderá con su gran comedor , cocina equipada, un dormitorio y una sala de TV</es>
+   <en>House in Abrucena, Almería, with 4 bedrooms and 79 m² plot&#13;&#13;Four bedrooms and your own plot in Abrucena: a place where your family can put down roots. You are looking for a place where everyday life has room to breathe: where each child has their own room, where the grandparents can stay for a few days, where there is a plot of your own. And you want to do it with stability, in a place where you can get to know your neighbours and be part of the community. This house in Abrucena, in Almería, answers that with 130.67 m² of usable space, four bedrooms and a 79 m² plot. It is a home designed for growing here: there is space to sleep, study and play without taking turns. Let's be honest: its state of repair is fair. That means there is work ahead, but it also means you can decide how each room turns out and pace the investment to suit you. Write to us on WhatsApp and we will arrange a viewing so you can see the house at your leisure and with no obligation. The house has 130.67 m² of usable space and is laid out as four bedrooms and one bathroom, a layout that a family will appreciate in day-to-day life. The plot is 79 m². It is located in Abrucena, a municipality in the province of Almería. The state of repair is fair, so a renovation is advisable, and that is the room you have to adapt it to the way you live. The sale price is €75,000. It is a home for those looking for stability, who want to be part of a community with their neighbours and to grow here. We will go over the details on schools, parks and transport during the viewing, so you can see for yourselves what your routine would be like.</en>
+   <de>Haus in Abrucena, Almería, mit 4 Schlafzimmern und 79 m² Grundstück&#13;&#13;Vier Schlafzimmer und ein eigenes Grundstück in Abrucena: ein Ort, an dem Ihre Familie Wurzeln schlagen kann. Sie suchen einen Ort, an dem der Alltag Platz hat: an dem jedes Kind sein eigenes Zimmer hat, die Großeltern ein paar Tage bleiben können und es ein eigenes Grundstück gibt. Und Sie möchten das mit Beständigkeit tun, an einem Ort, an dem man die Nachbarn kennenlernt und Teil der Gemeinschaft wird. Dieses Haus in Abrucena in Almería bietet genau das mit 130,67 m² Nutzfläche, vier Schlafzimmern und einem Grundstück von 79 m². Es ist ein Zuhause, in dem man wachsen kann: Es gibt Platz zum Schlafen, Lernen und Spielen, ohne dass man sich abwechseln muss. Seien wir ehrlich: Der Erhaltungszustand ist mittelmäßig. Das bedeutet, dass noch Arbeit vor Ihnen liegt, aber auch, dass Sie selbst entscheiden können, wie jeder Raum aussehen soll, und die Investition in Ihrem eigenen Tempo anpassen können. Schreiben Sie uns per WhatsApp, und wir vereinbaren eine unverbindliche Besichtigung, bei der Sie sich das Haus in Ruhe ansehen können. Das Haus hat 130,67 m² Nutzfläche und ist in vier Schlafzimmer und ein Bad aufgeteilt, eine Aufteilung, die man im Familienalltag zu schätzen weiß. Das Grundstück hat 79 m². Es liegt in Abrucena, einer Gemeinde in der Provinz Almería. Der Erhaltungszustand ist mittelmäßig, weshalb eine Renovierung ratsam ist, und genau darin liegt Ihr Spielraum, das Haus Ihrer Lebensweise anzupassen. Der Verkaufspreis beträgt 75.000 €. Es ist ein Zuhause für alle, die Beständigkeit suchen, mit den Nachbarn eine Gemeinschaft bilden und hier wachsen möchten. Informationen zu Schulen, Parks und Verkehrsanbindung gehen wir bei der Besichtigung gemeinsam durch, damit Sie prüfen können, wie Ihr Alltag aussehen würde.</de>
+   <fr>Maison à Abrucena, Almería, avec 4 chambres et terrain de 79 m²&#13;&#13;Quatre chambres et un terrain bien à vous à Abrucena : un endroit où votre famille peut s'enraciner. Vous cherchez un lieu où le quotidien a de la place : où chaque enfant a sa chambre, où les grands-parents peuvent rester quelques jours, où il y a un terrain à soi. Et vous voulez le faire dans la stabilité, dans un endroit où l'on connaît ses voisins et où l'on fait partie de la communauté. Cette maison d'Abrucena, à Almería, y répond avec 130,67 m² utiles, quatre chambres et un terrain de 79 m². C'est un logement pensé pour s'installer et grandir ici : il y a de la place pour dormir, étudier et jouer sans faire de tour de rôle. Soyons honnêtes : son état de conservation est moyen. Cela signifie qu'il y a des travaux à prévoir, mais aussi que vous pouvez décider de l'aspect de chaque pièce et adapter l'investissement à votre rythme. Écrivez-nous sur WhatsApp et nous organiserons une visite pour que vous puissiez découvrir la maison tranquillement et sans engagement. La maison compte 130,67 m² utiles et se répartit en quatre chambres et une salle de bains, une distribution appréciable au quotidien pour une famille. Le terrain fait 79 m². Elle se trouve à Abrucena, commune de la province d'Almería. L'état de conservation est moyen, il convient donc de prévoir une rénovation, et c'est la marge dont vous disposez pour l'adapter à votre façon de vivre. Le prix de vente est de 75 000 €. C'est un logement pensé pour ceux qui recherchent la stabilité, veulent former une communauté avec leurs voisins et grandir ici. Nous passerons en revue les informations sur les écoles, les parcs et les transports lors de la visite, afin que vous puissiez constater ce que serait votre quotidien.</fr>
+  </desc>
+  <features>
+   <feature>Terraza</feature>
+  </features>
+  <images>
+   <image id="1">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-1.jpg</url>
+   </image>
+   <image id="2">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-2.jpg</url>
+   </image>
+   <image id="3">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-3.jpg</url>
+   </image>
+   <image id="4">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-4.jpg</url>
+   </image>
+   <image id="5">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-5.jpg</url>
+   </image>
+   <image id="6">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-6.jpg</url>
+   </image>
+   <image id="7">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-7.jpg</url>
+   </image>
+   <image id="8">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-8.jpg</url>
+   </image>
+   <image id="9">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-9.jpg</url>
+   </image>
+   <image id="10">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-10.jpg</url>
+   </image>
+   <image id="11">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-11.jpg</url>
+   </image>
+   <image id="12">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-12.jpg</url>
+   </image>
+   <image id="13">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-13.jpg</url>
+   </image>
+   <image id="14">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-14.jpg</url>
+   </image>
+   <image id="15">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-15.jpg</url>
+   </image>
+   <image id="16">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-16.jpg</url>
+   </image>
+   <image id="17">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-17.jpg</url>
+   </image>
+   <image id="18">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-18.jpg</url>
+   </image>
+   <image id="19">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-19.jpg</url>
+   </image>
+   <image id="20">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-20.jpg</url>
+   </image>
+   <image id="21">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-21.jpg</url>
+   </image>
+   <image id="22">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-22.jpg</url>
+   </image>
+   <image id="23">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-23.jpg</url>
+   </image>
+   <image id="24">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-24.jpg</url>
+   </image>
+   <image id="25">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-25.jpg</url>
+   </image>
+   <image id="26">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-26.jpg</url>
+   </image>
+   <image id="27">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-27.jpg</url>
+   </image>
+   <image id="28">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-28.jpg</url>
+   </image>
+   <image id="29">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-29.jpg</url>
+   </image>
+   <image id="30">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-30.jpg</url>
+   </image>
+   <image id="31">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-31.jpg</url>
+   </image>
+   <image id="32">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-32.jpg</url>
+   </image>
+   <image id="33">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-33.jpg</url>
+   </image>
+   <image id="34">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-34.jpg</url>
+   </image>
+   <image id="35">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-35.jpg</url>
+   </image>
+   <image id="36">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-36.jpg</url>
+   </image>
+   <image id="37">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-37.jpg</url>
+   </image>
+   <image id="38">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-38.jpg</url>
+   </image>
+   <image id="39">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-39.jpg</url>
+   </image>
+   <image id="40">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-40.jpg</url>
+   </image>
+   <image id="41">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-41.jpg</url>
+   </image>
+   <image id="42">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-42.jpg</url>
+   </image>
+   <image id="43">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-43.jpg</url>
+   </image>
+   <image id="44">
+    <url>https://fotos15.apinmo.com/8930/28838125/43-44.jpg</url>
+   </image>
+  </images>
+ </property>
+ <property>
+  <id>RMI00001</id>
+  <date>2026-12-22 20:00:50</date>
+  <ref>EXP15780</ref>
+  <price>199900</price>
+  <currency>EUR</currency>
+  <price_freq>sale</price_freq>
+  <new_build>0</new_build>
+  <type>apartment</type>
+  <town>Roquetas de Mar</town>
+  <province>Almería</province>
+  <country>Spain</country>
+  <location_detail>Aguadulce</location_detail>
+  <postal_code>04720</postal_code>
+  <location>
+   <latitude>36.819080013</latitude>
+   <longitude>-2.564766595</longitude>
+  </location>
+  <beds>2</beds>
+  <baths>2</baths>
+  <pool>0</pool>
+  <surface_area>
+   <built>102</built>
+   <plot>0</plot>
+  </surface_area>
+  <energy_rating>
+   <consumption>G</consumption>
+   <consumption_value>164.2</consumption_value>
+   <emissions>E</emissions>
+   <emissions_value>29.63</emissions_value>
+   <efficiency_grade>G</efficiency_grade>
+  </energy_rating>
+  <contact_number>+34644106124</contact_number>
+  <url>
+   <es>https://www.rafamartininmobiliaria.es/propiedades/30169962&amp;vendor=inmovilla</es>
+  </url>
+  <video_url>https://www.youtube.com/shorts/R5qmuPPVpGo</video_url>
+  <virtual_tour_url>https://tours.rafamartininmobiliaria.es/EXP15780-aguadulce-baqueira-beret/</virtual_tour_url>
+  <desc>
+   <es>Piso en Aguadulce con terraza y vistas al mar, a 1 km de la playa&#13;&#13; Terraza de 7 m² orientada al suroeste con vistas al mar y la playa a 1.000 m, en Aguadulce.&#13;&#13;Seguro que te suena: llega el viernes, quieres desconectar y tu segunda residencia te recibe con un jardín que regar, una piscina que limpiar o una casa que se come el fin de semana entero. Aquí no. Este piso en Aguadulce no tiene jardín ni piscina que mantener: abres, subes en ascensor, dejas la maleta y te sientas en la terraza a mirar el mar. Al estar orientado al suroeste, tienes el sol de la tarde y el atardecer de frente. Si venís varios, cada uno tiene su dormitorio doble y no hay cola por la mañana, porque hay 2 baños completos. La playa está a 1.000 m, así que el coche se queda quieto: bajas andando, vuelves, tiendes las toallas en el lavadero y a cenar. Está en buen estado y tiene aire acondicionado por split, así que no llegas a arreglar nada, llegas a descansar.&#13;&#13;¿Quieres verlo? Llama o escribe a Rafa Martín al (+34) 644 106 124 y quedáis el día que mejor te venga.&#13;&#13; Piso exterior en Aguadulce, en el municipio de Roquetas de Mar (Almería). Edificio de 2003 con 7 plantas y ascensor, fachada monocapa y buen estado de conservación.&#13; 101,60 m² construidos (119,19 m² con parte proporcional de zonas comunes) y 87,66 m² útiles para repartir entre dormitorios, baños, cocina y salón.&#13; 2 dormitorios amplios, los dos dobles: caben cama de matrimonio en ambos, así que nadie se queda con la habitación pequeña.&#13; 2 baños completos: con familia o amigos en casa, cada uno se ducha a su hora después de la playa.&#13; Gran cocina independiente con lavadero: la ropa, las toallas y los bañadores se secan fuera, sin pasar por el salón.&#13; Terraza de 7 m² con vistas al mar y orientación suroeste, con sol de tarde para el café o la cena al aire libre.&#13; Playa a 1.000 m. Climatización con split, agua caliente por termo eléctrico y sin calefacción. Suelos de gres, ventanas de aluminio lacado y carpintería interior de madera. Se vende sin amueblar, sin garaje ni trastero. Certificado energético: consumo 164,20. Precio: 199.900 €.&#13;&#13;Gastos e impuestos de la compraventa: https://tepuedeinteresar.com/rmi-gastos-impuestos</es>
+   <en>Flat in Aguadulce with sea-view terrace, 1 km from the beach&#13;&#13; South-west-facing 7 m² terrace with sea views, and the beach just 1,000 m away in Aguadulce.&#13;&#13;You know how it goes: Friday comes, you want to switch off, and your holiday home greets you with a garden to water, a pool to clean or a house that swallows the whole weekend. Not this one. This flat in Aguadulce has no garden or pool to look after: you open the door, take the lift up, drop your bag and sit out on the terrace looking at the sea. Facing south-west, it gets the afternoon sun and the sunset straight ahead. If there are a few of you, everyone gets a double bedroom and there is no morning queue, because there are 2 full bathrooms. The beach is 1,000 m away, so the car stays put: walk down, walk back, hang the towels in the utility room and head out for dinner. It is in good condition and has split air conditioning, so you don't arrive to fix things, you arrive to rest.&#13;&#13;Want to see it? Call or message Rafa Martín on (+34) 644 106 124 and arrange a viewing on a day that suits you.&#13;&#13; Exterior flat in Aguadulce, part of Roquetas de Mar (Almería). Built in 2003, in a 7-storey building with a lift and rendered monocapa façade, in good condition.&#13; 101.60 m² built (119.19 m² including share of communal areas) and 87.66 m² of usable space spread across bedrooms, bathrooms, kitchen and living room.&#13; 2 spacious bedrooms, both doubles: each takes a double bed, so nobody ends up in the small room.&#13; 2 full bathrooms: with family or friends staying, everyone showers on their own schedule after the beach.&#13; Large separate kitchen with utility room: clothes, towels and swimwear dry outside, never through the living room.&#13; 7 m² terrace with sea views and south-west orientation, with afternoon sun for coffee or dinner outdoors.&#13; Beach 1,000 m away. Split air conditioning, electric water heater, no heating. Stoneware tiled floors, lacquered aluminium windows and wooden interior joinery. Sold unfurnished, no garage or storage room. Energy certificate: consumption 164.20. Price: €199,900.&#13;&#13;Purchase costs and taxes: https://tepuedeinteresar.com/rmi-gastos-impuestos</en>
+   <de>Wohnung in Aguadulce mit Meerblick-Terrasse, 1 km zum Strand&#13;&#13; 7 m² große Südwest-Terrasse mit Meerblick, der Strand liegt nur 1.000 m entfernt – in Aguadulce.&#13;&#13;Du kennst das: Freitag ist da, du willst abschalten, und dein Ferienhaus empfängt dich mit einem Garten zum Gießen, einem Pool zum Putzen oder einem Haus, das dir das ganze Wochenende frisst. Hier nicht. Diese Wohnung in Aguadulce hat weder Garten noch Pool, um den du dich kümmern musst: Tür auf, mit dem Aufzug hoch, Koffer abstellen und raus auf die Terrasse mit Blick aufs Meer. Dank Südwestausrichtung hast du die Nachmittagssonne und den Sonnenuntergang direkt vor dir. Kommt ihr zu mehreren, hat jeder sein Doppelzimmer, und morgens gibt es keine Schlange, denn es gibt 2 komplette Bäder. Der Strand ist 1.000 m entfernt, das Auto bleibt also stehen: hinlaufen, zurückkommen, Handtücher im Hauswirtschaftsraum aufhängen und ab zum Abendessen. Die Wohnung ist in gutem Zustand und hat Split-Klimaanlage – du kommst nicht zum Reparieren, sondern zum Erholen.&#13;&#13;Neugierig? Ruf Rafa Martín unter (+34) 644 106 124 an oder schreib ihm und vereinbare einen Besichtigungstermin.&#13;&#13; Außenliegende Wohnung in Aguadulce, Gemeinde Roquetas de Mar (Almería). Baujahr 2003, Gebäude mit 7 Etagen und Aufzug, Monocapa-Putzfassade, guter Erhaltungszustand.&#13; 101,60 m² Baufläche (119,19 m² inkl. anteiliger Gemeinschaftsflächen) und 87,66 m² Wohnfläche, verteilt auf Schlafzimmer, Bäder, Küche und Wohnzimmer.&#13; 2 geräumige Schlafzimmer, beide Doppelzimmer: In jedes passt ein Doppelbett, niemand muss ins kleine Zimmer.&#13; 2 komplette Bäder: Mit Familie oder Freunden im Haus duscht jeder nach dem Strand, wann er will.&#13; Große separate Küche mit Hauswirtschaftsraum: Wäsche, Handtücher und Badesachen trocknen draußen und nicht im Wohnzimmer.&#13; 7 m² Terrasse mit Meerblick und Südwestausrichtung – Nachmittagssonne für Kaffee oder Abendessen im Freien.&#13; Strand in 1.000 m. Split-Klimaanlage, Warmwasser über Elektroboiler, keine Heizung. Feinsteinzeugböden, Fenster aus lackiertem Aluminium, Innentüren aus Holz. Verkauf unmöbliert, ohne Garage und ohne Abstellraum. Energieausweis: Verbrauch 164,20. Kaufpreis: 199.900 €.&#13;&#13;Kaufnebenkosten und Steuern: https://tepuedeinteresar.com/rmi-gastos-impuestos</de>
+   <fr>Appartement à Aguadulce, terrasse vue mer, plage à 1 km&#13;&#13; Terrasse de 7 m² plein sud-ouest avec vue sur la mer, et la plage à 1 000 m, à Aguadulce.&#13;&#13;Tu connais le scénario : le vendredi arrive, tu veux décrocher, et ta résidence secondaire t’accueille avec un jardin à arroser, une piscine à nettoyer ou une maison qui te mange tout le week-end. Pas ici. Cet appartement à Aguadulce n’a ni jardin ni piscine à entretenir : tu ouvres, tu montes en ascenseur, tu poses ta valise et tu t’installes sur la terrasse face à la mer. Orienté sud-ouest, il profite du soleil de l’après-midi et du coucher de soleil droit devant. Si vous venez à plusieurs, chacun a sa chambre double et pas de file d’attente le matin, grâce aux 2 salles de bains complètes. La plage est à 1 000 m, la voiture reste garée : tu y vas à pied, tu reviens, tu étends les serviettes dans la buanderie et tu sors dîner. Il est en bon état et équipé d’une climatisation split : tu n’arrives pas pour bricoler, tu arrives pour te reposer.&#13;&#13;Tu veux le visiter ? Appelle ou écris à Rafa Martín au (+34) 644 106 124 pour fixer une visite le jour qui te convient.&#13;&#13; Appartement traversant côté extérieur à Aguadulce, commune de Roquetas de Mar (Almería). Immeuble de 2003 de 7 niveaux avec ascenseur, façade en enduit monocouche, bon état général.&#13; 101,60 m² construits (119,19 m² avec quote-part des parties communes) et 87,66 m² utiles répartis entre chambres, salles de bains, cuisine et séjour.&#13; 2 chambres spacieuses, toutes deux doubles : chacune accueille un lit double, personne n’hérite de la petite chambre.&#13; 2 salles de bains complètes : avec la famille ou des amis, chacun se douche à son rythme après la plage.&#13; Grande cuisine indépendante avec buanderie : linge, serviettes et maillots sèchent dehors, sans passer par le séjour.&#13; Terrasse de 7 m² avec vue sur la mer, orientée sud-ouest, au soleil l’après-midi pour un café ou un dîner dehors.&#13; Plage à 1 000 m. Climatisation split, eau chaude par chauffe-eau électrique, pas de chauffage. Sols en grès, fenêtres en aluminium laqué, menuiseries intérieures en bois. Vendu non meublé, sans garage ni cave. DPE : consommation 164,20. Prix : 199 900 €.&#13;&#13;Frais et taxes de l’achat: https://tepuedeinteresar.com/rmi-gastos-impuestos</fr>
+  </desc>
+  <features>
+   <feature>Ascensor</feature>
+   <feature>Terraza</feature>
+  </features>
+  <images>
+   <image id="1">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-1.jpg</url>
+   </image>
+   <image id="2">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-2.jpg</url>
+   </image>
+   <image id="3">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-3.jpg</url>
+   </image>
+   <image id="4">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-4.jpg</url>
+   </image>
+   <image id="5">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-5.jpg</url>
+   </image>
+   <image id="6">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-6.jpg</url>
+   </image>
+   <image id="7">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-7.jpg</url>
+   </image>
+   <image id="8">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-8.jpg</url>
+   </image>
+   <image id="9">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-9.jpg</url>
+   </image>
+   <image id="10">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-10.jpg</url>
+   </image>
+   <image id="11">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-11.jpg</url>
+   </image>
+   <image id="12">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-12.jpg</url>
+   </image>
+   <image id="13">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-13.jpg</url>
+   </image>
+   <image id="14">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-14.jpg</url>
+   </image>
+   <image id="15">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-15.jpg</url>
+   </image>
+   <image id="16">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-16.jpg</url>
+   </image>
+   <image id="17">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-17.jpg</url>
+   </image>
+   <image id="18">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-18.jpg</url>
+   </image>
+   <image id="19">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-19.jpg</url>
+   </image>
+   <image id="20">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-20.jpg</url>
+   </image>
+   <image id="21">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-21.jpg</url>
+   </image>
+   <image id="22">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-22.jpg</url>
+   </image>
+   <image id="23">
+    <url>https://fotos15.apinmo.com/8930/30169962/2-23.jpg</url>
+   </image>
+  </images>
+ </property>
+ <property>
+  <id>RMI00003</id>
+  <date>2026-12-22 20:00:50</date>
+  <ref>EXP17178</ref>
+  <price>135000</price>
+  <currency>EUR</currency>
+  <price_freq>sale</price_freq>
+  <new_build>0</new_build>
+  <type>apartment</type>
+  <town>Vícar</town>
+  <province>Almería</province>
+  <country>Spain</country>
+  <location_detail>La Gangosa</location_detail>
+  <postal_code>04738</postal_code>
+  <location>
+   <latitude>36.804497007</latitude>
+   <longitude>-2.616504962</longitude>
+  </location>
+  <beds>3</beds>
+  <baths>1</baths>
+  <pool>0</pool>
+  <surface_area>
+   <built>101</built>
+   <plot>0</plot>
+  </surface_area>
+  <energy_rating>
+   <consumption>E</consumption>
+   <consumption_value>105.27</consumption_value>
+   <emissions>E</emissions>
+   <emissions_value>18.88</emissions_value>
+   <efficiency_grade>E</efficiency_grade>
+  </energy_rating>
+  <contact_number>+34644106124</contact_number>
+  <url>
+   <es>https://www.rafamartininmobiliaria.es/propiedades/31041411&amp;vendor=inmovilla</es>
+  </url>
+  <video_url>https://www.youtube.com/watch?v=QpYm5_CVReQ</video_url>
+  <virtual_tour_url>https://tours.rafamartininmobiliaria.es/EXP17178-vicar-zuloaga/</virtual_tour_url>
+  <desc>
+   <es>Vivienda en La Gangosa (Vícar) con vistas al mar, 4ª planta&#13;&#13;Piso amplio de 100 m², 76 útiles, con 2 estancias independientes y cocina separada de la zona de estar. Incluye plaza de garaje (venta conjunta, 135.000 €).</es>
+   <en>Sea-view apartment in La Gangosa (Vícar), 4th floor&#13;&#13;Spacious 100 m² apartment (76 m² usable) with 2 separate rooms and a kitchen separate from the living area. Includes a parking space (sold together, €135,000).</en>
+   <de>Wohnung in La Gangosa (Vícar) mit Meerblick, 4. Etage&#13;&#13;Geräumige Wohnung mit 100 m² (76 m² Nutzfläche), 2 separaten Zimmern und einer vom Wohnbereich getrennten Küche. Inklusive Garagenstellplatz (Verkauf im Paket, 135.000 €).</de>
+   <fr>Appartement à La Gangosa (Vícar) avec vue mer, 4e étage&#13;&#13;Appartement spacieux de 100 m² (76 m² utiles), avec 2 pièces indépendantes et une cuisine séparée du séjour. Place de parking incluse (vente conjointe, 135 000 €).</fr>
+  </desc>
+  <features>
+   <feature>Ascensor</feature>
+   <feature>Garaje</feature>
+  </features>
+  <images>
+   <image id="1">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-1.jpg</url>
+   </image>
+   <image id="2">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-2.jpg</url>
+   </image>
+   <image id="3">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-3.jpg</url>
+   </image>
+   <image id="4">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-4.jpg</url>
+   </image>
+   <image id="5">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-5.jpg</url>
+   </image>
+   <image id="6">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-6.jpg</url>
+   </image>
+   <image id="7">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-7.jpg</url>
+   </image>
+   <image id="8">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-8.jpg</url>
+   </image>
+   <image id="9">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-9.jpg</url>
+   </image>
+   <image id="10">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-10.jpg</url>
+   </image>
+   <image id="11">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-11.jpg</url>
+   </image>
+   <image id="12">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-12.jpg</url>
+   </image>
+   <image id="13">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-13.jpg</url>
+   </image>
+   <image id="14">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-14.jpg</url>
+   </image>
+   <image id="15">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-15.jpg</url>
+   </image>
+   <image id="16">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-16.jpg</url>
+   </image>
+   <image id="17">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-17.jpg</url>
+   </image>
+   <image id="18">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-18.jpg</url>
+   </image>
+   <image id="19">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-19.jpg</url>
+   </image>
+   <image id="20">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-20.jpg</url>
+   </image>
+   <image id="21">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-21.jpg</url>
+   </image>
+   <image id="22">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-22.jpg</url>
+   </image>
+   <image id="23">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-23.jpg</url>
+   </image>
+   <image id="24">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-24.jpg</url>
+   </image>
+   <image id="25">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-25.jpg</url>
+   </image>
+   <image id="26">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-26.jpg</url>
+   </image>
+   <image id="27">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-27.jpg</url>
+   </image>
+   <image id="28">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-28.jpg</url>
+   </image>
+   <image id="29">
+    <url>https://fotos15.apinmo.com/8930/31041411/1-29.jpg</url>
+   </image>
+  </images>
+ </property>
+ <property>
+  <id>RMI00004</id>
+  <date>2026-12-22 20:00:50</date>
+  <ref>EXP14891</ref>
+  <price>129900</price>
+  <currency>EUR</currency>
+  <price_freq>sale</price_freq>
+  <new_build>0</new_build>
+  <type>apartment</type>
+  <town>Vícar</town>
+  <province>Almería</province>
+  <country>Spain</country>
+  <location_detail>Las Cabañuelas</location_detail>
+  <postal_code>04738</postal_code>
+  <location>
+   <latitude>36.803189497</latitude>
+   <longitude>-2.633869396</longitude>
+  </location>
+  <beds>2</beds>
+  <baths>1</baths>
+  <pool>0</pool>
+  <surface_area>
+   <built>69</built>
+   <plot>0</plot>
+  </surface_area>
+  <energy_rating>
+   <consumption>E</consumption>
+   <consumption_value>101.9</consumption_value>
+   <emissions>E</emissions>
+   <emissions_value>18.8</emissions_value>
+   <efficiency_grade>E</efficiency_grade>
+  </energy_rating>
+  <contact_number>+34644106124</contact_number>
+  <url>
+   <es>https://www.rafamartininmobiliaria.es/propiedades/29514921&amp;vendor=inmovilla</es>
+  </url>
+  <video_url>https://www.youtube.com/watch?v=KOd6kNfMV6E</video_url>
+  <desc>
+   <es>Piso en Las Cabañuelas, Vícar, de 62,91 m² útiles en planta 1ª&#13;&#13;Primera planta en Las Cabañuelas, Vícar: 62,91 m² útiles que puedes medir tú mismo. Si llevas tiempo mirando viviendas en Almería, seguro que ya has leído anuncios con muchos adjetivos y pocos datos. Te lo digo tal cual: aquí hacemos lo contrario. Este piso de Las Cabañuelas, en Vícar, te da 62,91 m² útiles que puedes medir tú mismo en la visita y una primera planta, a una sola altura de la calle. Lo que ves en la ficha es lo que encuentras al entrar. Si lo que necesitas es una vivienda con superficie clara para compararla con otras que estés viendo, este piso te da un punto de partida honesto y fácil de verificar. Escríbenos por WhatsApp al 644 106 124 y concretamos el día y la hora de tu visita a este piso. Se trata de un piso en venta, con referencia RMI00004, situado en la zona de Las Cabañuelas, en el municipio de Vícar, provincia de Almería. La vivienda tiene 62,91 m² útiles, es decir, la superficie realmente utilizable dentro de la casa, y se encuentra en la planta 1ª. El precio de venta es de 129.900 €. El resto de datos técnicos los verificamos contigo en la visita, con medidas y comprobaciones sobre el terreno.</es>
+   <en>Apartment in Las Cabañuelas, Vícar, next to the boulevard, 1st floor&#13;&#13;Apartment next to the boulevard, ideal for starting to grow: Sunday strolls and a real community in Vícar. Starting out in a home of your own calls for a place you can return to and unwind. Here, Sunday begins as you step down from the first floor: you cross the entrance hall, the boulevard is right next to the building, and your walk stretches on without a glance at the clock. When you come back, you run into your neighbors, and your home awaits with 62.91 m² of usable space that is easy to arrange. If you are looking for a first home with stability, or a place where your family can grow without complications, this apartment in Las Cabañuelas, in Vícar, is the answer: a home that fits you and a boulevard at your doorstep. Message us on WhatsApp at 644 106 124 and we will schedule a viewing so you can see the apartment and the boulevard with your own eyes. For sale: a 1st-floor apartment with 62.91 m² of usable space, in the Las Cabañuelas area of Vícar, in the province of Almería. This size makes it easy to organize the daily life of a single person, a couple or a young family, and you can move from one room to the next without any detours. Being on the first floor, the street is just one floor away. For a first home or for growing here, stability and the sense of community in the surroundings matter. Schools, parks, public transport stops and everyday shops are the first things worth checking in person, and during the viewing we will show you how to reach each of them from the entrance. The sale price is €129,900. Other details, such as condition, orientation and fittings, will be specified during the viewing.</en>
+   <de>Wohnung in Las Cabañuelas, Vícar, am Boulevard, 1. Etage&#13;&#13;Wohnung direkt am Boulevard, ideal für den Start ins eigene Zuhause: Sonntagsspaziergänge und eine echte Gemeinschaft in Vícar. Wer in den eigenen vier Wänden beginnt, braucht einen Ort, an den man in Ruhe zurückkehren kann. Hier beginnt der Sonntag, sobald Sie aus dem ersten Stock hinuntergehen: Sie durchqueren den Hauseingang, der Boulevard liegt direkt neben dem Gebäude, und der Spaziergang dehnt sich aus, ohne dass Sie auf die Uhr schauen. Wenn Sie zurückkommen, begegnen Sie Ihren Nachbarn, und zu Hause erwarten Sie 62,91 m² Nutzfläche, die sich mühelos einteilen lassen. Wenn Sie ein erstes Zuhause mit Stabilität suchen oder einen Ort, an dem Ihre Familie unkompliziert wachsen kann, ist diese Wohnung in Las Cabañuelas in Vícar die passende Antwort: ein Zuhause nach Ihrem Maß und ein Boulevard vor der Tür. Schreiben Sie uns per WhatsApp an 644 106 124, und wir vereinbaren einen Besichtigungstermin, damit Sie die Wohnung und den Boulevard mit eigenen Augen sehen. Zum Verkauf steht eine Wohnung im 1. Stock mit 62,91 m² Nutzfläche im Viertel Las Cabañuelas in Vícar, Provinz Almería. Die Fläche erlaubt es, den Alltag einer Einzelperson, eines Paares oder einer jungen Familie einfach zu organisieren, und man gelangt ohne Umwege von einem Raum in den nächsten. Da die Wohnung im ersten Stock liegt, ist die Straße nur ein Stockwerk entfernt. Für ein erstes Zuhause oder um hier zu wachsen, zählen Stabilität und die Gemeinschaft im Umfeld. Schulen, Parks, Haltestellen des öffentlichen Nahverkehrs und Geschäfte des täglichen Bedarfs sollte man zuerst persönlich prüfen, und bei der Besichtigung zeigen wir Ihnen, wie Sie vom Hauseingang aus zu jedem von ihnen gelangen. Der Verkaufspreis beträgt 129.900 €. Weitere Details wie Zustand, Ausrichtung und Ausstattung werden bei der Besichtigung geklärt.</de>
+   <fr>Appartement à Las Cabañuelas, Vícar, près du boulevard, 1er étage&#13;&#13;Appartement à côté du boulevard, idéal pour commencer à construire votre vie : promenades du dimanche et vraie vie de quartier à Vícar. Débuter dans un chez-soi demande un endroit où rentrer en toute sérénité. Ici, le dimanche commence dès que vous descendez du premier étage : vous franchissez le hall, le boulevard est juste à côté de l'immeuble et la promenade se prolonge sans regarder l'heure. Au retour, vous croisez vos voisins, et le logement vous attend avec 62,91 m² utiles qui s'aménagent sans effort. Si vous cherchez un premier logement stable, ou un endroit où votre famille pourra s'agrandir sans complications, cet appartement de Las Cabañuelas, à Vícar, répond à ce besoin : un chez-soi à votre mesure et un boulevard à votre porte. Écrivez-nous sur WhatsApp au 644 106 124 et nous organiserons une visite pour que vous découvriez l'appartement et le boulevard de vos propres yeux. À vendre : appartement au 1er étage de 62,91 m² utiles, dans le quartier de Las Cabañuelas, à Vícar, province d'Almería. Cette surface permet d'organiser simplement le quotidien d'une personne seule, d'un couple ou d'une famille qui débute, et se parcourt sans détours d'une pièce à l'autre. Situé au premier étage, l'appartement n'est qu'à un étage de la rue. Pour un premier logement ou pour s'installer durablement ici, la stabilité et la vie de quartier comptent. Écoles, parcs, arrêts de transport et commerces du quotidien sont les premiers points à vérifier sur place, et lors de la visite nous vous indiquerons comment rejoindre chacun d'eux depuis l'entrée de l'immeuble. Le prix de vente est de 129 900 €. D'autres détails, tels que l'état, l'orientation et les équipements, seront précisés lors de la visite.</fr>
+  </desc>
+  <features>
+   <feature>Ascensor</feature>
+  </features>
+  <images>
+   <image id="1">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-1.jpg</url>
+   </image>
+   <image id="2">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-2.jpg</url>
+   </image>
+   <image id="3">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-3.jpg</url>
+   </image>
+   <image id="4">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-4.jpg</url>
+   </image>
+   <image id="5">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-5.jpg</url>
+   </image>
+   <image id="6">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-6.jpg</url>
+   </image>
+   <image id="7">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-7.jpg</url>
+   </image>
+   <image id="8">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-8.jpg</url>
+   </image>
+   <image id="9">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-9.jpg</url>
+   </image>
+   <image id="10">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-10.jpg</url>
+   </image>
+   <image id="11">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-11.jpg</url>
+   </image>
+   <image id="12">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-12.jpg</url>
+   </image>
+   <image id="13">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-13.jpg</url>
+   </image>
+   <image id="14">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-14.jpg</url>
+   </image>
+   <image id="15">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-15.jpg</url>
+   </image>
+   <image id="16">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-16.jpg</url>
+   </image>
+   <image id="17">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-17.jpg</url>
+   </image>
+   <image id="18">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-18.jpg</url>
+   </image>
+   <image id="19">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-19.jpg</url>
+   </image>
+   <image id="20">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-20.jpg</url>
+   </image>
+   <image id="21">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-21.jpg</url>
+   </image>
+   <image id="22">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-22.jpg</url>
+   </image>
+   <image id="23">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-23.jpg</url>
+   </image>
+   <image id="24">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-24.jpg</url>
+   </image>
+   <image id="25">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-25.jpg</url>
+   </image>
+   <image id="26">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-26.jpg</url>
+   </image>
+   <image id="27">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-27.jpg</url>
+   </image>
+   <image id="28">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-28.jpg</url>
+   </image>
+   <image id="29">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-29.jpg</url>
+   </image>
+   <image id="30">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-30.jpg</url>
+   </image>
+   <image id="31">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-31.jpg</url>
+   </image>
+   <image id="32">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-32.jpg</url>
+   </image>
+   <image id="33">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-33.jpg</url>
+   </image>
+   <image id="34">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-34.jpg</url>
+   </image>
+   <image id="35">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-35.jpg</url>
+   </image>
+   <image id="36">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-36.jpg</url>
+   </image>
+   <image id="37">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-37.jpg</url>
+   </image>
+   <image id="38">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-38.jpg</url>
+   </image>
+   <image id="39">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-39.jpg</url>
+   </image>
+   <image id="40">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-40.jpg</url>
+   </image>
+   <image id="41">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-41.jpg</url>
+   </image>
+   <image id="42">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-42.jpg</url>
+   </image>
+   <image id="43">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-43.jpg</url>
+   </image>
+   <image id="44">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-44.jpg</url>
+   </image>
+   <image id="45">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-45.jpg</url>
+   </image>
+   <image id="46">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-46.jpg</url>
+   </image>
+   <image id="47">
+    <url>https://fotos15.apinmo.com/8930/29514921/59-47.jpg</url>
+   </image>
+  </images>
+ </property>
+</root>
