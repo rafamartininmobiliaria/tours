@@ -187,7 +187,7 @@
  </property>
  <property>
   <id>RMI00001</id>
-  <date>2026-12-22 20:00:50</date>
+  <date>2026-12-22 20:04:08</date>
   <ref>EXP15780</ref>
   <price>199900</price>
   <currency>EUR</currency>
@@ -235,73 +235,64 @@
   </features>
   <images>
    <image id="1">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-1.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-1.jpg</url>
    </image>
    <image id="2">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-2.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-2.jpg</url>
    </image>
    <image id="3">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-3.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-3.jpg</url>
    </image>
    <image id="4">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-4.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-4.jpg</url>
    </image>
    <image id="5">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-5.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-5.jpg</url>
    </image>
    <image id="6">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-6.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-6.jpg</url>
    </image>
    <image id="7">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-7.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-7.jpg</url>
    </image>
    <image id="8">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-8.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-8.jpg</url>
    </image>
    <image id="9">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-9.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-9.jpg</url>
    </image>
    <image id="10">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-10.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-10.jpg</url>
    </image>
    <image id="11">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-11.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-11.jpg</url>
    </image>
    <image id="12">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-12.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-12.jpg</url>
    </image>
    <image id="13">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-13.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-13.jpg</url>
    </image>
    <image id="14">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-14.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-14.jpg</url>
    </image>
    <image id="15">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-15.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-15.jpg</url>
    </image>
    <image id="16">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-16.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-16.jpg</url>
    </image>
    <image id="17">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-17.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-17.jpg</url>
    </image>
    <image id="18">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-18.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-18.jpg</url>
    </image>
    <image id="19">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-19.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-19.jpg</url>
    </image>
    <image id="20">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-20.jpg</url>
-   </image>
-   <image id="21">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-21.jpg</url>
-   </image>
-   <image id="22">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-22.jpg</url>
-   </image>
-   <image id="23">
-    <url>https://fotos15.apinmo.com/8930/30169962/2-23.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/30169962/6-20.jpg</url>
    </image>
   </images>
  </property>

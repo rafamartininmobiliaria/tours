@@ -3,7 +3,8 @@
 Uso: python3 -I generar_facilitea.py HOJA.json AJUSTES.json ANTERIOR.xml|- SALIDA.xml ESTADO.json
 HOJA.json = respuesta de Google Sheets {"values":[[cabeceras],[fila]...]}.
 Solo salen los campos escritos abajo: nunca propietarios, documentos, telefonos privados, honorarios ni notas."""
-import sys, json, re, html, datetime, urllib.request
+import sys, json, re, html, datetime, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 
 hoja, ajustes, anterior, salida, estado = sys.argv[1:6]
@@ -41,13 +42,26 @@ def limpia(s):
     s = re.sub(r'[ \t]+', ' ', s)
     return re.sub(r'\n\s*\n+', '\n\n', s).strip()
 
+def foto(u):
+    """Direccion actual de la foto (Inmovilla la cambia al editarla) o None si ya no existe."""
+    for n in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=40) as r:
+                return r.geturl() if r.headers.get('Content-Type', '').startswith('image/') else None
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410): return None
+            if n == 2: raise
+        except OSError:
+            if n == 2: raise
+
 def web(idw):
     u = f'https://www.rafamartininmobiliaria.es/propiedades/{idw}&vendor=inmovilla'
     h = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=40).read().decode('utf8', 'ignore')
     f = sorted(set(re.findall(rf'fotos\d+\.apinmo\.com/8930/{idw}/\d+-\d+\.jpg', h)), key=lambda x: int(re.search(r'-(\d+)\.jpg', x)[1]))
     la, lo = re.search(r'"lat\\?": ?"?(-?[\d.]+)', h), re.search(r'"lng\\?": ?"?(-?[\d.]+)', h)
     ref = re.search(r'Ref\.?\s*(?:<[^>]+>\s*)*(EXP\d+)', h)
-    return u, ['https://' + x for x in f][:50], la and la[1], lo and lo[1], ref and ref[1]
+    with ThreadPoolExecutor(6) as ex: f = [x for x in ex.map(foto, ['https://' + x for x in f]) if x]
+    return u, f[:50], la and la[1], lo and lo[1], ref and ref[1]
 
 def sub(p, tag, txt=None):
     e = ET.SubElement(p, tag)
