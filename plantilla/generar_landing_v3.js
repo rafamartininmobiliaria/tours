@@ -28,10 +28,10 @@ function parte(t,l){t=telf(t,l);const P=t.trim().split(/\n\s*\n/);if(P.length<4)
 const a=d.agente,c=a.color,wa=l=>`https://wa.me/34${a.tel}?text=${encodeURIComponent(msg(l))}`;
 const msg=l=>UI[l].txtmsg.replace('{ref}',d.ref).replace('{lugar}',d.lugar[l]);
 const rasgo=([k,v,x],l)=>{const u=UI[l],m=n=>num(n,l)+(l==='ru'||l==='ar'?(l==='ar'?' م²':' м²'):' m²');
- return [u[k],({m2:m,util:m,terraza:m,parcela:m,piscina:()=>u.privada,garaje:()=>u.incl,comunidad:n=>eur(n,l),consumo:n=>`${n} · ${num(x,l)} ${u.kwh}`,emisiones:n=>`${n} · ${num(x,l)} ${u.co2}`}[k]||String)(v)]};
+ return [u[k],({m2:m,util:m,terraza:m,parcela:m,piscina:()=>u.privada,garaje:()=>u.incl,comunidad:n=>eur(n,l)}[k]||String)(v)]};
 const T={};let nb;
 for(const l of L){if(!textos[l])throw Error('Falta el texto en '+l);const p=parte(textos[l],l);nb??=p.bl.length;if(p.bl.length!==nb)throw Error(l+': '+p.bl.length+' bloques y en español hay '+nb);
- T[l]={prop:UI[l].txtprop.replace('{ref}',d.ref).replace('{lugar}',d.lugar[l]),u:{...UI[l],...(d.casa?{tour:UI[l].tourc}:{}),...(a.m?{cargo:UI[l].cargo_m}:{}),preciohint:UI[l].preciohint.replace('{precio}',eur(d.precio,l)),gdpr:UI[l].gdpr.replace('{resp}',l==='es'?a.responsable:(a.responsable||'').replace(' y ',{en:' and ',de:' und ',fr:' et ',ru:' и ',ar:' و ',it:' e ',pt:' e ',nl:' en ',zh:' 与 '}[l]))},...p,lugar:d.lugar[l],precio:eur(d.precio,l),ras:d.rasgos.map(r=>rasgo(r,l)),fot:d.fotos.slice(1).map(f=>UI[l][f[1]==='terraza'?'fterraza':f[1]]+(f[2]==='ia'?' · '+UI[l].ia:'')),msg:msg(l),enl:wa(l),ag:(a.nl||{})[l]||a.n}}
+ T[l]={prop:UI[l].txtprop.replace('{ref}',d.ref).replace('{lugar}',d.lugar[l]),u:{...UI[l],...(d.casa?{tour:UI[l].tourc}:{}),...(a.m?{cargo:UI[l].cargo_m}:{}),preciohint:UI[l].preciohint.replace('{precio}',eur(d.precio,l)),gdpr:UI[l].gdpr.replace('{resp}',l==='es'?a.responsable:(a.responsable||'').replace(' y ',{en:' and ',de:' und ',fr:' et ',ru:' и ',ar:' و ',it:' e ',pt:' e ',nl:' en ',zh:' 与 '}[l]))},...p,lugar:d.lugar[l],precio:eur(d.precio,l),ras:d.rasgos.filter(r=>r[0]!=='consumo'&&r[0]!=='emisiones').map(r=>rasgo(r,l)),fot:d.fotos.slice(1).map(f=>UI[l][f[1]==='terraza'?'fterraza':f[1]]+(f[2]==='ia'?' · '+UI[l].ia:'')),msg:msg(l),enl:wa(l),ag:(a.nl||{})[l]||a.n}}
 const foto=(f,i)=>modo==='vista'&&typeof f!=='number'?'fotos/'+f:`https://fotos15.apinmo.com/8930/${d.id_inmovilla}/${d.foto_pref||1}-${typeof f==='number'?f:i+1}.jpg`;
 const es=T.es,tel='+34 '+a.tel.replace(/(\d{3})(?=\d)/g,'$1 '),t=(k,v)=>`<span data-t="${k}">${e(v??es.u[k])}</span>`;
 const marco=(u,k)=>modo==='importar'?`<div class="mk"><iframe src="${e(u)}" data-tt="${k}" title="${e(es.u[k])}" loading="lazy" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe></div>`:'';
@@ -42,7 +42,22 @@ if(!vid)console.log('AVISO: esta página sale sin vídeo de marca (falta «video
 /* Gastos: las casas de Rafa llevan a su página con contacto (la referencia rellena el mensaje); las de otros agentes, a la general */
 const ugas=a.tel==='644106124'?'https://info.rafamartininmobiliaria.es/gastos-e-impuestos?ref='+encodeURIComponent(d.ref):'https://tepuedeinteresar.com/rmi-gastos-impuestos';
 const gastos=`<a class="lk" href="${ugas}" target="_blank" rel="noopener">${t('gastos')}</a>`;
-const medios=(vid||d.tour)?`<section class="me"><div class="w${vid&&d.tour?' dos'+(d.video_h?' hh':''):''}">${vid?`<div><h2 data-t="video">${e(es.u.video)}</h2>${vid}</div>`:''}${d.tour?`<div><h2 data-t="tour">${e(es.u.tour)}</h2>${modo==='importar'?marco(d.tour,'tour'):`<a class="tf" href="${e(d.tour)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${foto(d.fotos[1][0],1)}" alt="" loading="lazy" width="1264" height="841"></a>`}<div class="fila"><a class="bt az" href="${e(d.tour)}" target="_blank" rel="noopener">${t('tourb')}</a></div><p>${gastos}</p></div>`:''}</div></section>`:'';
+/* Dos vídeos (Rafa, 24/12/2026): si la casa tiene PROPIEDAD…CON_MARCA y PROPIEDAD_FOTOS…CON_MARCA, van los dos. datos.json › video2 = enlace de YouTube o .mp4 público (portada: mismo nombre en .jpg) */
+const v2=!d.video2||modo==='conector'?'':/\.mp4$/i.test(d.video2)?`<video class="vv" controls playsinline preload="none" poster="${e(d.video2.replace(/\.mp4$/i,'.jpg'))}" src="${e(d.video2)}" data-al="enfotos" aria-label="${e(es.u.enfotos)}"></video>`:`<div class="vv"><iframe src="${e(yt(d.video2))}" data-tt="enfotos" title="${e(es.u.enfotos)}" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+const fig2=v2?`<figure>${v2}<figcaption data-t="enfotos">${e(es.u.enfotos)}</figcaption></figure>`:'';
+const vids=vid&&v2?`<div class="vds"><figure>${vid}<figcaption data-t="envideo">${e(es.u.envideo)}</figcaption></figure>${fig2}</div>`:vid;
+/* Etiqueta energética (Rafa, 24/12/2026): dibujo de la etiqueta y solo la letra, sin números. Sin certificado vigente no sale. */
+const EE=[['#00a651','A'],['#50b848','B'],['#bfd730','C'],['#fff200','D'],['#fdb913','E'],['#f37021','F'],['#ed1c24','G']];
+const letra=k=>{const r=d.rasgos.find(r=>r[0]===k);if(!r)return '';if(!/^[A-G]$/.test(r[1]))throw Error(k+': la letra «'+r[1]+'» no es de la A a la G');return r[1]};
+const escala=k=>{const L=letra(k);return L?`<div class="es"><p data-t="${k}">${e(es.u[k])}</p><div class="eb" dir="ltr">${EE.map(([c,x],i)=>`<div aria-hidden="true"><i style="background:${c};width:${34+i*9}%">${x}</i>${x===L?`<b>${x}</b>`:''}</div>`).join('')}</div><span class="oc">${L}</span></div>`:''};
+const etiq=letra('consumo')||letra('emisiones')?`<div class="w ee"><h2 data-t="etiq">${e(es.u.etiq)}</h2><div class="ef">${escala('consumo')}${escala('emisiones')}</div></div>`:'';
+const cssx=`.rl .ee{padding-bottom:40px}.rl .ee h2{font-size:19px;margin-bottom:14px;border-top:1px solid var(--g);padding-top:14px}.rl .ef{display:flex;flex-wrap:wrap;gap:24px 64px}.rl .es{width:210px;max-width:100%;position:relative}.rl .es p{font-size:14px;color:#4c4d60;margin-bottom:6px}
+.rl .eb>div{display:flex;align-items:center;justify-content:space-between;height:19px;margin-bottom:2px}.rl .eb i{font:700 12px/19px Montserrat,Arial,sans-serif;color:#0c0f24;padding-left:7px;height:19px;box-sizing:border-box;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%)}
+.rl .eb b{position:relative;font:700 20px/30px Montserrat,Arial,sans-serif;height:30px;width:46px;flex:none;box-sizing:border-box;padding-left:12px;text-align:center;color:#fff;background:#0c0f24;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%)}.rl .oc{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rl .vds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.rl .vds figcaption{padding-top:8px;font-size:15px}.rl .vds .vv{object-fit:cover}.rl .me .dos.dv{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+@media(max-width:900px){.rl .me .dos.dv{grid-template-columns:minmax(0,1fr);gap:44px}}
+@media(max-width:560px){.rl .vds{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px}.rl .vds figure{flex:0 0 78%;scroll-snap-align:start}.rl .es{width:calc(50% - 10px);min-width:145px}.rl .ef{gap:20px}}`;
+const medios=(vid||d.tour)?`<section class="me"><div class="w${vid&&d.tour?' dos'+(d.video_h?' hh':'')+(vids!==vid?' dv':''):''}">${vid?`<div><h2 data-t="${vids!==vid?'videos':'video'}">${e(es.u[vids!==vid?'videos':'video'])}</h2>${vids}</div>`:''}${d.tour?`<div><h2 data-t="tour">${e(es.u.tour)}</h2>${modo==='importar'?marco(d.tour,'tour'):`<a class="tf" href="${e(d.tour)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${foto(d.fotos[1][0],1)}" alt="" loading="lazy" width="1264" height="841"></a>`}<div class="fila"><a class="bt az" href="${e(d.tour)}" target="_blank" rel="noopener">${t('tourb')}</a></div><p>${gastos}</p></div>`:''}</div></section>`:'';
 /* Voz grabada: <RMI>/audio/<idioma>.json {txt: texto leído, t: segundo en que empieza cada trozo} y <idioma>.mp3. Se usa siempre que la haya, porque muchos aparatos no traen
    voz en árabe. Pública: datos.json › audio_base (carpeta https donde está el mp3). Si el texto ha cambiado desde la grabación, no se usa. */
 const AUD={};for(const l of L){const f=path.join(D,'audio',l+'.json');if(!fs.existsSync(f))continue;const g=lee(f);
@@ -116,7 +131,15 @@ var M2={es:'metros cuadrados',en:'square metres',de:'Quadratmeter',fr:'mètres c
 var EUR={es:'euros',en:'euros',de:'Euro',fr:'euros',ru:'евро',ar:'يورو',it:'euro',pt:'euros',nl:'euro',zh:'欧元'};
 /* Una página ya publicada gana idiomas cambiando solo este script: aquí se añaden al desplegable los que falten */
 L.forEach(function(l){var s=R.querySelector('select');if(s.querySelector('option[value='+l+']'))return;var o=document.createElement('option');o.value=o.lang=l;o.textContent=T[l].u.nom;s.appendChild(o)});
-function q(s){return R.querySelector(s)}function qa(s){return [].slice.call(R.querySelectorAll(s))}
+function q(s){return R.querySelector(s)}
+/* En una página publicada antes del 24/12/2026 este script pone la etiqueta energética y el segundo vídeo, sin volver a importar el diseño */
+(function(){var EQ=${JSON.stringify(etiq).replace(/</g,'\\u003c')},F2=${JSON.stringify(fig2).replace(/</g,'\\u003c')},CX=${JSON.stringify(cssx).replace(/</g,'\\u003c')},c=[].slice.call(R.querySelectorAll('[data-r]')),n=T.es.ras.length;
+ c.slice(n).forEach(function(x){x.remove()});
+ var pe=EQ&&!q('.ee')&&q('.rf'),v=F2&&!q('.vds')&&q('.me .vv');
+ if(pe||v){var s=document.createElement('style');s.textContent=CX;R.appendChild(s)}
+ if(pe)pe.insertAdjacentHTML('beforeend',EQ);
+ if(v){var p=v.parentElement,d=document.createElement('div');d.className='vds';d.innerHTML='<figure><figcaption data-t="envideo"></figcaption></figure>'.replace(/</g,'<')+F2;p.insertBefore(d,v);d.firstChild.insertBefore(v,d.firstChild.firstChild);
+  var h=p.querySelector('h2');if(h)h.setAttribute('data-t','videos');p.parentElement.classList.add('dv')}})();function qa(s){return [].slice.call(R.querySelectorAll(s))}
 /* Idioma (Rafa, 24/12/2026): siempre se abre en inglés, diga lo que diga el navegador. Solo lo cambian el selector o un enlace con ?lang= (p. ej. ?lang=es) */
 function elige(){var m=/[?&]lang=([a-z]{2})/i.exec(location.search);return m&&T[m[1].toLowerCase()]?m[1].toLowerCase():'en'}
 function pon(l){para();act=l;var t=T[l],u=t.u;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';R.style.fontFamily=l==='zh'?'Montserrat,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif':'';document.documentElement.lang=l;document.title=t.ti;
@@ -185,11 +208,12 @@ ${modo==='vista'?'<meta name="claude:search" content="Vista previa de una landin
 <meta name="description" content="${e(es.sub)}"><meta property="og:type" content="website"><meta property="og:title" content="${e(d.og_titulo||es.ti)}"><meta property="og:description" content="${e(d.og_desc||es.sub)}">${d.og_image?`<meta property="og:image" content="${e(d.og_image)}">`:''}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Montserrat:wght@400;600;700&display=swap">
 <style>body{margin:0}
-${css}</style></head><body><div class="rl" lang="es" dir="ltr">
+${css}
+${cssx}</style></head><body><div class="rl" lang="es" dir="ltr">
 <div class="top"><div class="w">${logo}<select data-al="idioma" aria-label="${e(es.u.idioma)}">${L.map(l=>`<option value="${l}" lang="${l}">${UI[l].nom}</option>`).join('')}</select>${oir('oro')}</div></div>
 <div class="av" role="status" hidden></div>
 <section class="hero"><div class="g"><div class="tx"><h1 data-t="ti">${e(es.ti)}</h1><p class="sub" data-t="sub">${e(es.sub)}</p><div><p class="pr" data-t="precio">${e(es.precio)}</p>${gastos}</div><div class="fila"><a class="bt oro" href="#visita" data-quiere="visita">${t('visita')}</a><a class="bt az" href="#visita" data-quiere="precio">${t('propon')}</a><a class="bt bd" data-wa href="${e(es.enl)}" target="_blank" rel="noopener">${t('wa')}</a></div></div><div class="ft"><img src="${foto(d.fotos[0][0],0)}" alt="" width="1264" height="841"></div></div></section>
-<div class="rf"><dl class="w ras">${es.ras.map(r=>`<div data-r><dt>${e(r[0])}</dt><dd>${e(r[1])}</dd></div>`).join('')}</dl></div>
+<div class="rf"><dl class="w ras">${es.ras.map(r=>`<div data-r><dt>${e(r[0])}</dt><dd>${e(r[1])}</dd></div>`).join('')}</dl>${etiq}</div>
 <section class="w bls">${es.bl.slice(0,-1).map(b=>`<div data-b><h2>${e(b[0])}</h2><p>${e(b[1])}</p></div>`).join('')}</section>
 <section class="fo"><div class="w"><div class="fh"><h2 data-t="fotos">${e(es.u.fotos)}</h2><div class="fila"><button type="button" data-ir="-1" data-al="ant" aria-label="${e(es.u.ant)}">‹</button><button type="button" data-ir="1" data-al="sig" aria-label="${e(es.u.sig)}">›</button></div></div><div class="car" tabindex="0">${d.fotos.slice(1).map((f,i)=>`<figure data-f><img src="${foto(f[0],i+1)}" alt="${e(es.fot[i])}" width="1264" height="841"${i>1?' loading="lazy"':''}><figcaption>${e(es.fot[i])}</figcaption></figure>`).join('')}</div>${hayIa?`<p class="no" data-t="iaav">${e(es.u.iaav)}</p>`:''}</div></section>
 ${medios}

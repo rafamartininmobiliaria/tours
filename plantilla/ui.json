@@ -98,7 +98,11 @@
   "edificio": "El edificio",
   "lavadero": "Lavadero",
   "pasillo": "Pasillo",
-  "estancia": "Estancia"
+  "estancia": "Estancia",
+  "etiq": "Etiqueta energética",
+  "videos": "Los vídeos",
+  "envideo": "En vídeo",
+  "enfotos": "En fotos"
  },
  "en": {
   "nom": "English",
@@ -199,7 +203,11 @@
   "edificio": "The building",
   "lavadero": "Laundry room",
   "pasillo": "Hallway",
-  "estancia": "Room"
+  "estancia": "Room",
+  "etiq": "Energy label",
+  "videos": "Videos",
+  "envideo": "On video",
+  "enfotos": "In photos"
  },
  "de": {
   "nom": "Deutsch",
@@ -300,7 +308,11 @@
   "edificio": "Das Gebäude",
   "lavadero": "Hauswirtschaftsraum",
   "pasillo": "Flur",
-  "estancia": "Raum"
+  "estancia": "Raum",
+  "etiq": "Energielabel",
+  "videos": "Videos",
+  "envideo": "Im Video",
+  "enfotos": "In Fotos"
  },
  "fr": {
   "nom": "Français",
@@ -401,7 +413,11 @@
   "edificio": "L’immeuble",
   "lavadero": "Buanderie",
   "pasillo": "Couloir",
-  "estancia": "Pièce"
+  "estancia": "Pièce",
+  "etiq": "Étiquette énergie",
+  "videos": "Les vidéos",
+  "envideo": "En vidéo",
+  "enfotos": "En photos"
  },
  "ru": {
   "nom": "Русский",
@@ -502,7 +518,11 @@
   "edificio": "Здание",
   "lavadero": "Прачечная",
   "pasillo": "Коридор",
-  "estancia": "Комната"
+  "estancia": "Комната",
+  "etiq": "Класс энергоэффективности",
+  "videos": "Видео",
+  "envideo": "На видео",
+  "enfotos": "В фотографиях"
  },
  "ar": {
   "nom": "العربية",
@@ -603,7 +623,11 @@
   "edificio": "المبنى",
   "lavadero": "غرفة الغسيل",
   "pasillo": "ممر",
-  "estancia": "غرفة"
+  "estancia": "غرفة",
+  "etiq": "ملصق كفاءة الطاقة",
+  "videos": "الفيديوهات",
+  "envideo": "بالفيديو",
+  "enfotos": "بالصور"
  },
  "it": {
   "nom": "Italiano",
@@ -704,7 +728,11 @@
   "edificio": "L'edificio",
   "lavadero": "Lavanderia",
   "pasillo": "Corridoio",
-  "estancia": "Stanza"
+  "estancia": "Stanza",
+  "etiq": "Etichetta energetica",
+  "videos": "I video",
+  "envideo": "In video",
+  "enfotos": "In foto"
  },
  "pt": {
   "nom": "Português",
@@ -805,7 +833,11 @@
   "edificio": "O edifício",
   "lavadero": "Lavandaria",
   "pasillo": "Corredor",
-  "estancia": "Divisão"
+  "estancia": "Divisão",
+  "etiq": "Etiqueta energética",
+  "videos": "Os vídeos",
+  "envideo": "Em vídeo",
+  "enfotos": "Em fotos"
  },
  "nl": {
   "nom": "Nederlands",
@@ -906,7 +938,11 @@
   "edificio": "Het gebouw",
   "lavadero": "Wasruimte",
   "pasillo": "Gang",
-  "estancia": "Kamer"
+  "estancia": "Kamer",
+  "etiq": "Energielabel",
+  "videos": "De video's",
+  "envideo": "Op video",
+  "enfotos": "In foto's"
  },
  "zh": {
   "nom": "中文",
@@ -1007,6 +1043,10 @@
   "edificio": "楼宇",
   "lavadero": "洗衣间",
   "pasillo": "走廊",
-  "estancia": "房间"
+  "estancia": "房间",
+  "etiq": "能效标识",
+  "videos": "视频",
+  "envideo": "视频导览",
+  "enfotos": "照片展示"
  }
 }
