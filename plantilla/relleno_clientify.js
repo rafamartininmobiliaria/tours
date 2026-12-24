@@ -1,0 +1,9 @@
+// Editor: https://new.clientify.com/marketing/landings/simple/landing/<id> (desde 23/12; la ruta sin /marketing da 404)
+// Se pega en la consola/JS de Clientify, pantalla Características. window.__p={h,s,i} viene del portapapeles (lote.ps1)
+window.__fill=function(ti,de,meta,ref){function pv(e,v){var P=e.tagName=='TEXTAREA'?HTMLTextAreaElement:HTMLInputElement;Object.getOwnPropertyDescriptor(P.prototype,'value').set.call(e,v);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}
+function lab(t){var n=[...document.querySelectorAll('label,span,p,div')].filter(x=>x.children.length<3&&x.textContent.trim().toUpperCase().startsWith(t)).pop();while(n&&!n.querySelector('input[type=text],textarea'))n=n.parentElement;return n.querySelector('textarea,input[type=text]')}
+pv([...document.querySelectorAll('textarea')].find(x=>x.placeholder.startsWith('Escribe tus scripts personalizados')),__p.s);pv(lab('TÍTULO DE REDES'),ti);pv(lab('DESCRIPCIÓN DE REDES'),de);pv(lab('META DESCRIPCIÓN'),meta);
+var b=atob(__p.i),u=new Uint8Array(b.length);for(var k=0;k<b.length;k++)u[k]=b.charCodeAt(k);var d=new DataTransfer();d.items.add(new File([u],ref+'_previa.jpg',{type:'image/jpeg'}));var i=[...document.querySelectorAll('input[type=file]')].pop();i.files=d.files;i.dispatchEvent(new Event('change',{bubbles:true}));
+// widget de redes sociales: siempre desmarcado, tapa el texto. OJO 23/12: en Ohanes se volvió a marcar solo al publicar; mirarlo en pantalla antes de Publicar y en la página pública después
+let q=[...document.querySelectorAll('*')].filter(x=>!x.children.length&&/widget de redes sociales/i.test(x.textContent)).pop();while(q&&!q.querySelector('input[type=checkbox]'))q=q.parentElement;const c=[...q.querySelectorAll('input[type=checkbox]')].pop();if(c.checked)c.click();
+return [lab('TÍTULO DE REDES').value,lab('DESCRIPCIÓN DE REDES').value,'widget '+c.checked].join(' | ')};

@@ -1,0 +1,169 @@
+{
+ "ref": "EXP17073",
+ "id_inmovilla": "30942299",
+ "foto_pref": "1",
+ "slug": "rmi-exp17073-la-gangosa-vicar",
+ "lugar": {
+  "es": "La Gangosa, Vícar, Almería",
+  "en": "La Gangosa, Vícar, Almería",
+  "de": "La Gangosa, Vícar, Almería",
+  "fr": "La Gangosa, Vícar, Almería",
+  "ru": "Ла-Гангоса, Викар, Альмерия",
+  "ar": "لا غانغوسا، فيكار، ألمرية",
+  "it": "La Gangosa, Vícar, Almería",
+  "pt": "La Gangosa, Vícar, Almería",
+  "nl": "La Gangosa, Vícar, Almería",
+  "zh": "阿尔梅里亚省维卡尔，拉甘戈萨（La Gangosa）"
+ },
+ "precio": 130000,
+ "rasgos": [
+  [
+   "hab",
+   3
+  ],
+  [
+   "banos",
+   2
+  ],
+  [
+   "m2",
+   98.65
+  ],
+  [
+   "util",
+   87.9
+  ],
+  [
+   "plazas",
+   1
+  ],
+  [
+   "anio",
+   2008
+  ]
+ ],
+ "fotos": [
+  [
+   2,
+   "salon"
+  ],
+  [
+   1,
+   "salon"
+  ],
+  [
+   10,
+   "dorm"
+  ],
+  [
+   13,
+   "dorm"
+  ],
+  [
+   5,
+   "cocina"
+  ],
+  [
+   15,
+   "banof"
+  ],
+  [
+   14,
+   "dorm"
+  ],
+  [
+   17,
+   "banof"
+  ],
+  [
+   9,
+   "lavadero"
+  ],
+  [
+   19,
+   "garajef"
+  ],
+  [
+   23,
+   "fachadaf"
+  ],
+  [
+   3,
+   "salon"
+  ],
+  [
+   4,
+   "salon"
+  ],
+  [
+   6,
+   "cocina"
+  ],
+  [
+   7,
+   "cocina"
+  ],
+  [
+   8,
+   "cocina"
+  ],
+  [
+   11,
+   "dorm"
+  ],
+  [
+   12,
+   "dorm"
+  ],
+  [
+   16,
+   "banof"
+  ],
+  [
+   18,
+   "pasillo"
+  ],
+  [
+   20,
+   "garajef"
+  ],
+  [
+   21,
+   "garajef"
+  ],
+  [
+   22,
+   "edificio"
+  ]
+ ],
+ "planos": [
+  [
+   "P.jpg",
+   ""
+  ]
+ ],
+ "tour": "https://tours.rafamartininmobiliaria.es/EXP17073-vicar-azabache/",
+ "video": "https://www.youtube.com/watch?v=8KHBGKGWvgI",
+ "og_titulo": "Piso de 3 dormitorios con garaje en La Gangosa · 130.000 €",
+ "og_desc": "2 baños, ascensor, plano y tour 360°. En 10 idiomas · 10 languages",
+ "rmi": "RMI00011",
+ "agente": {
+  "n": "Rafa Martín",
+  "m": true,
+  "voz": "aleatoria",
+  "nl": {
+   "ru": "Рафа Мартин",
+   "ar": "رافا مارتين"
+  },
+  "tel": "644106124",
+  "responsable": "Rafa Martín Inmobiliaria (eXp Global Spain)",
+  "color": {
+   "oscuro": "#0c0f24",
+   "claro": "#f4f5f8",
+   "cierre": "#eef0f7",
+   "accion": "#003087",
+   "acento": "#ffc400",
+   "suave": "#d6dbe8"
+  }
+ }
+}
