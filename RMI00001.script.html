@@ -26,7 +26,7 @@ function texto(){var t=T[act],f=q('form'),pr=!!q('[data-q=propon]').checked,c=q(
  if(!m.value||m.value===prev||prev===null)m.value=n;else if(pr&&v&&prev&&m.value.indexOf(prev)===0)m.value=n+m.value.slice(prev.length);m.setAttribute('data-auto',n);
  q('[data-caja]').hidden=!pr;c.required=pr;var b=f.querySelector('button[type=submit] span')||f.querySelector('button[type=submit]');b.textContent=pr?t.u.enviarp:t.u.enviar}
 function quiere(p){var x=q(p?'[data-q=propon]':'[data-q=qvisita]');qa('[data-q]').forEach(function(y){y.checked=y===x});texto();q('#visita form').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
-var AU={},au=null;
+var AU={"es":{"s":"https://tours.rafamartininmobiliaria.es/voz/RMI00001/es.mp3","t":[0,4.3,9.59,11.66,13.71,17.86,20.71,23.41,24.44,29.39,33.02,35.88,41.64,42.76,49.81,57.36,59.54,60.53,63.85,69.42,72.89]}},au=null;
 /* Voz: la grabada (AU) si la hay; si no, la del propio navegador, sin descargas. La pausa guarda el trozo y sigue desde él, porque en Android la pausa nativa corta la lectura. */
 var S=window.speechSynthesis,st='',tr=[],pos=0,vez=0,voz=null,utt=null;
 function avisa(x){var a=q('.av');a.textContent=x;a.hidden=!x}
