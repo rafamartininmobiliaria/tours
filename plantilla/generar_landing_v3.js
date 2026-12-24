@@ -25,7 +25,8 @@ const eur=(n,l)=>l==='en'?'€'+num(n,l):l==='nl'?'€ '+num(n,l):l==='zh'?num(n
 const telf=(x,l)=>x.replace(/\(\+34\) ?\d{3} \d{3} \d{3}/g,m=>(l==='ar'?'\u2066':'')+m.replace(/ /g,'\u00a0')+(l==='ar'?'\u2069':''));
 function parte(t,l){t=telf(t,l);const P=t.trim().split(/\n\s*\n/);if(P.length<4)throw Error(l+': el texto no tiene titular, subtítulo, bloques y cierre');
  return {ti:P[0].trim(),sub:P[1].trim(),bl:P.slice(2).map(b=>{const i=b.indexOf('\n');if(i<0)throw Error(l+': bloque sin título: '+b.slice(0,40));return [b.slice(0,i).trim(),b.slice(i+1).trim()]})}}
-const a=d.agente,c=a.color,wa=l=>`https://wa.me/34${a.tel}?text=${encodeURIComponent(msg(l))}`;
+const lujo=d.estilo==='lujo'?require('./estilo_lujo.js'):null; /* datos.json › estilo:"lujo" cambia letra y colores solo en esa casa */
+const a=d.agente,c=lujo?lujo.color:a.color,wa=l=>`https://wa.me/34${a.tel}?text=${encodeURIComponent(msg(l))}`;
 const msg=l=>UI[l].txtmsg.replace('{ref}',d.ref).replace('{lugar}',d.lugar[l]);
 const rasgo=([k,v,x],l)=>{const u=UI[l],m=n=>num(n,l)+(l==='ru'||l==='ar'?(l==='ar'?' م²':' м²'):' m²');
  return [u[k],({m2:m,util:m,terraza:m,parcela:m,piscina:()=>u.privada,garaje:()=>u.incl,comunidad:n=>eur(n,l)}[k]||String)(v)]};
@@ -208,10 +209,10 @@ const html=`<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(es.ti)}</title>
 ${modo==='vista'?'<meta name="claude:search" content="Vista previa de una landing de vivienda en diez idiomas, con selector de idioma, botón para escuchar el texto, fotos, datos de la casa y formulario de visita. Página de anuncio inmobiliario, multilingüe.">':''}
 <meta name="description" content="${e(es.sub)}"><meta property="og:type" content="website"><meta property="og:title" content="${e(d.og_titulo||es.ti)}"><meta property="og:description" content="${e(d.og_desc||es.sub)}">${d.og_image?`<meta property="og:image" content="${e(d.og_image)}">`:''}
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Montserrat:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="${lujo?lujo.fuentes:'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Montserrat:wght@400;600;700&display=swap'}">
 <style>body{margin:0}
 ${css}
-${cssx}</style></head><body><div class="rl" lang="es" dir="ltr">
+${cssx}${lujo?lujo.css:''}</style></head><body><div class="rl" lang="es" dir="ltr">
 <div class="top"><div class="w">${logo}<select data-al="idioma" aria-label="${e(es.u.idioma)}">${L.map(l=>`<option value="${l}" lang="${l}">${UI[l].nom}</option>`).join('')}</select>${oir('oro')}</div></div>
 <div class="av" role="status" hidden></div>
 <section class="hero"><div class="g"><div class="tx"><h1 data-t="ti">${e(es.ti)}</h1><p class="sub" data-t="sub">${e(es.sub)}</p><div><p class="pr" data-t="precio">${e(es.precio)}</p>${gastos}</div><div class="fila"><a class="bt oro" href="#visita" data-quiere="visita">${t('visita')}</a><a class="bt az" href="#visita" data-quiere="precio">${t('propon')}</a><a class="bt bd" data-wa href="${e(es.enl)}" target="_blank" rel="noopener">${t('wa')}</a></div></div><div class="ft"><img src="${foto(d.fotos[0][0],0)}" alt="" width="1264" height="841"></div></div></section>
