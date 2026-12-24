@@ -7,7 +7,7 @@
   "cee_consumo_valor": {"si_hoja": "", "valor": "161.91"}, "cee_emisiones_valor": {"si_hoja": "", "valor": "30.97"}},
  "RMI00001": {"web_id": "30169962",
   "cee_consumo_letra": {"si_hoja": "", "valor": "G"}, "cee_emisiones_letra": {"si_hoja": "", "valor": "E"}},
- "RMI00003": {"web_id": "31041411", "banos": {"si_hoja": "2", "valor": "1"}},
+ "RMI00003": {"web_id": "31041411"},
  "RMI00004": {"web_id": "29514921",
   "cee_consumo_valor": {"si_hoja": "102", "valor": "101.9"}, "cee_emisiones_valor": {"si_hoja": "19", "valor": "18.8"}},
  "RMI00037": {"web_id": "28861227", "no_subir": "excluida de Facilitea por ahora"}

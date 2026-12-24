@@ -42,6 +42,20 @@ def limpia(s):
     s = re.sub(r'[ \t]+', ' ', s)
     return re.sub(r'\n\s*\n+', '\n\n', s).strip()
 
+TEL = re.compile(r'(?<!\d)[6-9]\d{2}(?:[ .-]?\d{3}[ .-]?\d{3}|[ .-]?\d{2}[ .-]?\d{2}[ .-]?\d{2})(?!\d)')
+
+def ajeno(s):
+    return any(re.sub(r'\D', '', m) != '644106124' for m in TEL.findall(s))
+
+def solo_mi_telefono(s):
+    """Si el texto lleva el telefono de otro agente, quita esa frase y su firma. El contacto va en contact_number."""
+    if not ajeno(s): return s
+    ls = []
+    for l in s.split('\n'):
+        f = [x for x in re.split(r'(?<=[.!?]) +', l) if not ajeno(x) and not re.match(r'(Soy|I am|Ich bin|Je suis) [^.]{2,40}\.$', x)]
+        ls.append(' '.join(f))
+    return '\n'.join(ls)
+
 def foto(u):
     """Direccion actual de la foto (Inmovilla la cambia al editarla) o None si ya no existe."""
     for n in range(3):
@@ -84,10 +98,13 @@ for p in P:
     if 'venta' not in (p.get('tipo_operacion') or 'venta').lower(): continue
     rid = p.get('codigo_rmi') or p['id_donna']; a = AJ.get(rid, {})
     g = {k: str(p.get(k) or '').strip() for k in p}
-    letra = lambda k, c: (g.get(c) if re.fullmatch('[A-G]', g.get(c, '')) else g.get(k) if re.fullmatch('[A-G]', g.get(k, '')) else '')
-    val = lambda k: '' if re.fullmatch('[A-G]?', g.get(k, '')) else g[k]
-    g['cee_consumo_letra'], g['cee_emisiones_letra'] = letra('cee_consumo', 'cee_calif_consumo'), letra('cee_emisiones', 'cee_calif_emisiones')
-    g['cee_consumo_valor'], g['cee_emisiones_valor'] = val('cee_consumo'), val('cee_emisiones')
+    # Norma de Rafa (24/12/2026): cee_consumo y cee_emisiones, solo el numero; cee_calif_*, solo la letra.
+    # Si aun asi vienen juntos («G · 211,64 kWh/m² año»), se separan aqui.
+    for n in ('consumo', 'emisiones'):
+        campos = (g.get('cee_calif_' + n, ''), g.get('cee_' + n, ''))
+        ls = [m[1] for m in (re.match(r'([A-G])(?![A-Za-zÀ-ÿ])', c) for c in campos) if m]
+        ns = [m[1] for m in (re.match(r'(?:[A-G](?![A-Za-zÀ-ÿ])[^\dA-Za-z]*)?(\d[\d.,]*)', c) for c in reversed(campos)) if m]
+        g[f'cee_{n}_letra'], g[f'cee_{n}_valor'] = ls[0] if ls else '', ns[0] if ns else ''
     for k, x in a.items():
         if isinstance(x, dict) and g.get(k, '') == x['si_hoja']: g[k] = x['valor']
     mot = []
@@ -135,7 +152,7 @@ for p in P:
     if g.get('tour_virtual', '').startswith('https://tours.'): sub(q, 'virtual_tour_url', g['tour_virtual'])
     de = sub(q, 'desc')
     for i in ('es', 'en', 'de', 'fr'):
-        ti, tx = limpia(g.get('titulo_' + i)), limpia(g.get('descripcion_' + i))
+        ti, tx = limpia(g.get('titulo_' + i)), solo_mi_telefono(limpia(g.get('descripcion_' + i)))
         if tx: sub(de, i, tx if not ti or tx.startswith(ti[:25]) else ti + '\n\n' + tx)
     fe = [n for k, n in (('ascensor', 'Ascensor'), ('garaje', 'Garaje'), ('terraza', 'Terraza'), ('balcon', 'Balcón'), ('trastero', 'Trastero'), ('jardin', 'Jardín')) if g.get(k, '').lower().startswith('s')]
     if fe:
@@ -151,6 +168,7 @@ if not dentro: sys.exit('PARADO: saldría vacío. No publicar.')
 if len(quitadas) * 2 > len(prev) and not FORZAR: sys.exit(f'PARADO: se quitarían más de la mitad ({quitadas}). No publicar.')
 textos = ' '.join(t for x in root.iter('desc') for t in x.itertext())
 if re.search(r'\b[\dXYZ]\d{7}[A-Z]\b', textos): sys.exit('PARADO: posible documento de identidad en un texto. No publicar.')
+if ajeno(textos): sys.exit('PARADO: hay un teléfono distinto del 644 106 124 en un texto. No publicar.')
 cambio = bool(quitadas) or any(x['cambiada'] for x in dentro)
 ET.indent(root, ' ')
 txt = ET.tostring(root, encoding='unicode')
