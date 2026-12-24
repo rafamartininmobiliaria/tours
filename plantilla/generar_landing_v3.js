@@ -37,7 +37,7 @@ const es=T.es,tel='+34 '+a.tel.replace(/(\d{3})(?=\d)/g,'$1 '),t=(k,v)=>`<span d
 const marco=(u,k)=>modo==='importar'?`<div class="mk"><iframe src="${e(u)}" data-tt="${k}" title="${e(es.u[k])}" loading="lazy" allow="fullscreen; gyroscope; accelerometer" allowfullscreen></iframe></div>`:'';
 const yt=u=>'https://www.youtube-nocookie.com/embed/'+(String(u).match(/(?:shorts\/|v=|youtu\.be\/|embed\/)([\w-]{11})/)||[])[1];
 const vid=modo==='vista'?(d.video_archivo?`<video class="vv" controls playsinline preload="none" poster="${e(d.video_portada)}" src="${e(d.video_archivo)}" data-al="video" aria-label="${e(es.u.video)}"></video>`:'')
- :!d.video?'':modo==='importar'?`<div class="vv${d.video_h?" vh":""}"><iframe src="${e(yt(d.video))}" data-tt="video" title="${e(es.u.video)}" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`:`<a class="bt az" href="${e(d.video)}" target="_blank" rel="noopener">${t('videob')}</a>`;
+ :!d.video?'':/\.mp4$/i.test(d.video)&&modo!=='conector'?`<video class="vv" controls playsinline preload="none" poster="${e(d.video.replace(/\.mp4$/i,'.jpg'))}" src="${e(d.video)}" data-al="video" aria-label="${e(es.u.video)}"></video>`:modo==='importar'?`<div class="vv${d.video_h?" vh":""}"><iframe src="${e(yt(d.video))}" data-tt="video" title="${e(es.u.video)}" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`:`<a class="bt az" href="${e(d.video)}" target="_blank" rel="noopener">${t('videob')}</a>`;
 if(!vid)console.log('AVISO: esta página sale sin vídeo de marca (falta «video» con el enlace de YouTube con marca)');
 /* Gastos: las casas de Rafa llevan a su página con contacto (la referencia rellena el mensaje); las de otros agentes, a la general */
 const ugas=a.tel==='644106124'?'https://info.rafamartininmobiliaria.es/gastos-e-impuestos?ref='+encodeURIComponent(d.ref):'https://tepuedeinteresar.com/rmi-gastos-impuestos';
@@ -133,7 +133,9 @@ var EUR={es:'euros',en:'euros',de:'Euro',fr:'euros',ru:'евро',ar:'يورو',
 L.forEach(function(l){var s=R.querySelector('select');if(s.querySelector('option[value='+l+']'))return;var o=document.createElement('option');o.value=o.lang=l;o.textContent=T[l].u.nom;s.appendChild(o)});
 function q(s){return R.querySelector(s)}
 /* En una página publicada antes del 24/12/2026 este script pone la etiqueta energética y el segundo vídeo, sin volver a importar el diseño */
-(function(){var EQ=${JSON.stringify(etiq).replace(/</g,'\\u003c')},F2=${JSON.stringify(fig2).replace(/</g,'\\u003c')},CX=${JSON.stringify(cssx).replace(/</g,'\\u003c')},c=[].slice.call(R.querySelectorAll('[data-r]')),n=T.es.ras.length;
+(function(){var EQ=${JSON.stringify(etiq).replace(/</g,'\\u003c')},F2=${JSON.stringify(fig2).replace(/</g,'\\u003c')},CX=${JSON.stringify(cssx).replace(/</g,'\\u003c')},c=[].slice.call(R.querySelectorAll('[data-r]')),n=T.es.ras.length,V1=${JSON.stringify(modo==='importar'?vid:'').replace(/</g,'\\u003c')},K1=${JSON.stringify(/\.mp4$/i.test(d.video||'')?d.video:yt(d.video||''))},a1=q('.me .vv');
+ /* Si el primer vídeo de la página no es el de datos.json (p. ej. se borró de YouTube), se cambia */
+ if(V1&&a1){var m1=a1.querySelector('iframe')||a1;if(m1.getAttribute('src')!==K1){a1.insertAdjacentHTML('afterend',V1);a1.remove()}}
  c.slice(n).forEach(function(x){x.remove()});
  var pe=EQ&&!q('.ee')&&q('.rf'),v=F2&&!q('.vds')&&q('.me .vv');
  if(pe||v){var s=document.createElement('style');s.textContent=CX;R.appendChild(s)}
