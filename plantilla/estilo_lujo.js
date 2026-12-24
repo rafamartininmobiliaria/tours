@@ -6,7 +6,7 @@ fuentes:a.fuentes.replace('&family=Golos+Text:wght@400;500',''),
 css:a.css+`
 .rl{background:var(--c)}.rl[lang=zh]{--ti:'Cormorant Garamond','Songti SC','Noto Serif SC','Noto Serif CJK SC',SimSun,serif}
 .rl .top{background:var(--o);color:var(--c);border-bottom:1px solid var(--g)}.rl .top .oro,.rl .top select,.rl .top .bd{color:var(--c)}.rl .top .oro{border-color:var(--g)}.rl .top .bd{border-color:#f7f1e866}.rl select option{color:#111;background:#fff}
-.rl .hero{background:var(--o);color:var(--c)}.rl .hero .pr{color:var(--g)}.rl .hero .sub{color:#f7f1e8d9}
+.rl .hero{background:var(--o);color:var(--c)}.rl .hero .pr{color:var(--g)}.rl .hero .sub{color:#f7f1e8d9}.rl .hero .iah{background:#0b1836cc;font-weight:500}.rl .hero img{object-position:50% 62%}
 .rl .hero .bt.oro,.rl .fl .oro,.rl .ag .oro{background:var(--g);color:var(--o)}.rl .hero .fila{gap:10px}.rl .hero .bt:not(.oro){border:1px solid #f7f1e866;padding:13px 22px;margin:0;text-decoration:none}
 .rl :focus-visible{outline-color:var(--g)}
 .rl .rf,.rl .pl{background:var(--c)}.rl .rf{padding-top:28px}.rl .ras{padding-bottom:44px}.rl .ras>div{border-top-color:var(--g)}
