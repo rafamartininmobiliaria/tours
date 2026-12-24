@@ -6,3 +6,6 @@
 - Página YA publicada, si solo cambian textos o idiomas: no reimportar el HTML. Cambiar solo Características › Scripts personalizados y Publicar. `actualizar_script.js` lo hace: pone los tres bloques y la descripción de redes, y deja desmarcado el widget. El propio script añade al desplegable los idiomas que falten.
 - `anterior_6_idiomas/`: la versión de antes.
 - Las traducciones no las ha revisado ningún nativo.
+- ETIQUETA ENERGÉTICA (Rafa, 24/12/2026), en todas: dibujo de la etiqueta con la letra de consumo y la de emisiones, SIN números. Sale sola de `rasgos` (`["consumo","E",175.31]`, `["emisiones","D",34.37]`; el número no se enseña). Certificado caducado, sin él o solar: no poner esos rasgos y no sale.
+- DOS VÍDEOS (Rafa, 24/12/2026): si la casa tiene los dos con marca (`…PROPIEDAD_V…_CON_MARCA` y `…PROPIEDAD_FOTOS…_CON_MARCA` o `…PROPIEDAD_FOTOS_VERT_CM…`), van los dos. El primero en `video` (YouTube) y el de fotos en `video2`: dirección pública .mp4 (con su portada .jpg del mismo nombre) o enlace de YouTube. No subir más vídeos ocultos a YouTube sin que Rafa lo diga. Mirar antes precio y datos del vídeo.
+- En una landing publicada, el script pone solo la etiqueta y el segundo vídeo: basta `actualizar_script.js` y Publicar, sin reimportar.
