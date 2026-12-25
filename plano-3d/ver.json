@@ -7,5 +7,6 @@
   "RMI00025-el-ejido-mira-maeso": {"rmi": "RMI00025", "plano": "RMI00025-el-ejido", "ver": false},
   "EXP14081-vicar-vera": {"rmi": "RMI00035", "plano": "RMI00035-vicar", "ver": false},
   "RMI00010-aguadulce-carretera-de-los-motores": {"rmi": "RMI00010", "plano": "RMI00010-aguadulce", "ver": true},
-  "EXP14053-abrucena-aguila-alta": {"rmi": "RMI00033", "plano": "RMI00033-abrucena", "ver": false}
+  "EXP14053-abrucena-aguila-alta": {"rmi": "RMI00033", "plano": "RMI00033-abrucena", "ver": false},
+  "RMI00008-gador-el-ruini": {"rmi": "RMI00008", "plano": "RMI00008-gador", "ver": false}
 }
