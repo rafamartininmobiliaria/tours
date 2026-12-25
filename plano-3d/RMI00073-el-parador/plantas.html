@@ -563,7 +563,7 @@ function pintar(){
   const e = extremos(); cam.setViewOffset(w, h, (e[0]+e[1])/4*w, -(e[2]+e[3])/4*h, w, h);   // la perspectiva descentra el dibujo: se vuelve a centrar
   ren.render(esc, cam);
   const rayo = new THREE.Raycaster(), up = V(0,1,0).applyQuaternion(Q), puestos = [];
-  for (const r of rotulos){
+  for (const r of [...rotulos].sort((a,b) => (b.clase === 'planta') - (a.clase === 'planta'))){      // los nombres de las plantas, antes que los de las estancias
     const p = r.p.clone(); r.padre.localToWorld(p); const mundo = p.clone(); p.project(cam);
     let ver = (r.clase === 'planta' ? true : CASA.pisos && planta === 'todas' && w < 600 && !medidas ? false : r.clase ? medidas : nombres || (medidas && r.cota)) && up.z > .02 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1;
     r.el.style.visibility = 'hidden';
