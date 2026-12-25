@@ -10,5 +10,6 @@
   "EXP14053-abrucena-aguila-alta": {"rmi": "RMI00033", "plano": "RMI00033-abrucena", "ver": true},
   "RMI00008-gador-el-ruini": {"rmi": "RMI00008", "plano": "RMI00008-gador", "ver": true},
   "RMI00077-ohanes-alpujarra": {"rmi": "RMI00077", "plano": "RMI00077-ohanes", "ver": false},
-  "EXP14097-vicar-gardenias": {"rmi": "RMI00037", "plano": "RMI00037-vicar", "ver": true}
+  "EXP14097-vicar-gardenias": {"rmi": "RMI00037", "plano": "RMI00037-vicar", "ver": true},
+  "EXP14579-macael-dali": {"rmi": "RMI00043", "plano": "EXP14579-macael", "ver": false}
 }
