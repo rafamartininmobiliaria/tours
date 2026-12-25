@@ -3,5 +3,6 @@
   "EXP15768-vicar-mona-lisa": {"rmi": "RMI00045", "plano": "EXP15768-vicar", "ver": true},
   "EXP17073-vicar-azabache": {"rmi": "RMI00011", "plano": "EXP17073-vicar", "ver": false},
   "EXP17178-vicar-zuloaga": {"rmi": "RMI00003", "plano": "EXP17178-vicar", "ver": false},
-  "RMI00014-berja-camino-viejo-de-beneji": {"rmi": "RMI00014", "plano": "RMI00014-berja", "ver": false}
+  "RMI00014-berja-camino-viejo-de-beneji": {"rmi": "RMI00014", "plano": "RMI00014-berja", "ver": false},
+  "RMI00025-el-ejido-mira-maeso": {"rmi": "RMI00025", "plano": "RMI00025-el-ejido", "ver": false}
 }
