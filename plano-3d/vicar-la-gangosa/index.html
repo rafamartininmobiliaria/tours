@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Plano 3D La Gangosa, Vícar</title>
+<meta name="claude:search" content="Plano 3D conceptual de una vivienda que se gira con el dedo o el ratón en dos o en tres ejes, con botón de giro automático, vistas por planta, nombres y zoom. Maqueta clara sobre fondo gris claro. También: maqueta virtual, plano giratorio, casa de muñecas 3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&display=swap">
+<style>
+/* Fondo gris muy claro (Rafa, 25/12); de la marca, azul #003087, noche #0C0F24 y amarillo #FFC400 en botones y rótulos. Igual en claro y oscuro. */
+:root{color-scheme:light;--fondo:#f1f2f4;--azul:#003087;--noche:#0c0f24;--sol:#ffc400;--suave:#4a5063;--raya:#a9aebb}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--fondo);color:var(--noche);font:16px/1.4 Archivo,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{padding:14px 20px 0;display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline}
+h1{font:400 clamp(28px,5vw,44px)/1.05 Anton,Impact,sans-serif;margin:0}
+header p{margin:0;font-size:17px;color:var(--suave)}
+#escena{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#escena:active{cursor:grabbing}
+#escena:focus-visible{outline:3px solid var(--azul);outline-offset:-4px}
+#escena canvas{display:block;position:absolute;inset:0}
+#rotulos span{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;font-weight:600;font-size:14px;line-height:1.2;padding:3px 8px;border-radius:4px;background:var(--noche);color:#fff;pointer-events:none}
+#rotulos .medida{background:var(--sol);color:var(--noche)}
+#pista{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-size:14px;color:var(--suave);pointer-events:none}
+#zoom{position:absolute;right:14px;top:10px;display:grid;gap:8px}
+footer{background:#fff;border-top:1px solid #dcdee4;padding:12px 20px 14px}
+.fila{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.fila+.fila{margin-top:10px}
+.grupo{display:flex;border:1px solid var(--raya);border-radius:8px;overflow:hidden}
+button{font:500 15px/1 Archivo,Arial,sans-serif;color:var(--noche);background:transparent;border:0;min-height:44px;min-width:44px;padding:0 13px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:hover{background:#0c0f2412}
+button:focus-visible{outline:3px solid var(--azul);outline-offset:-3px}
+.grupo button+button{border-left:1px solid var(--raya)}
+button[aria-pressed=true]{background:var(--azul);color:#fff}
+button.solo{border:1px solid var(--raya);border-radius:8px}
+#auto{background:var(--sol);color:var(--noche);border-color:var(--sol);font-weight:600}
+#zoom button{background:#fff;border:1px solid var(--raya);border-radius:8px;font-size:22px}
+.eje{display:flex;align-items:center}.eje b{font-weight:500;font-size:15px;padding:0 6px}
+#aviso{margin:10px 0 0;font-size:13px;color:var(--suave);max-width:110ch}
+[hidden]{display:none!important}
+@media(max-width:600px){header{padding:12px 16px 0}footer{padding:10px 12px 12px}.fila{gap:8px}.fila+.fila{margin-top:8px}button{padding:0 10px;font-size:14px}.eje b{display:none}#rotulos span{font-size:13px;padding:2px 6px}#aviso{margin-top:8px}}
+</style></head><body>
+<header><h1>Plano 3D</h1><p id="lugar"></p></header>
+<main id="escena" tabindex="0" role="application" aria-label="Plano en tres dimensiones. Flechas para girar e inclinar, Q y E para ladear, más y menos para acercar.">
+<div id="rotulos"></div>
+<div id="zoom"><button id="mas" aria-label="Acercar">+</button><button id="menos" aria-label="Alejar">−</button></div>
+<p id="pista">Arrastra para girar</p>
+</main>
+<footer>
+<div class="fila">
+<button id="auto" class="solo" aria-pressed="false">Girar solo</button>
+<div class="grupo" id="ejes" role="group" aria-label="Ejes de giro"><button id="ejes2" data-n="2">2 ejes</button><button id="ejes3" data-n="3">3 ejes</button></div>
+<div class="grupo" id="vistas" role="group" aria-label="Qué se ve"></div>
+</div>
+<div class="fila">
+<div class="grupo eje" role="group" aria-label="Girar"><button data-eje="y" data-s="-1" aria-label="Girar a la izquierda">◀</button><b>Girar</b><button data-eje="y" data-s="1" aria-label="Girar a la derecha">▶</button></div>
+<div class="grupo eje" role="group" aria-label="Inclinar"><button data-eje="x" data-s="1" aria-label="Inclinar hacia delante">▲</button><b>Inclinar</b><button data-eje="x" data-s="-1" aria-label="Inclinar hacia atrás">▼</button></div>
+<div class="grupo eje" id="ladear" role="group" aria-label="Ladear"><button data-eje="z" data-s="1" aria-label="Ladear a la izquierda">↺</button><b>Ladear</b><button data-eje="z" data-s="-1" aria-label="Ladear a la derecha">↻</button></div>
+<button id="arriba" class="solo">Desde arriba</button>
+<button id="inicio" class="solo">Colocar</button>
+<button id="nombres" class="solo" aria-pressed="true">Nombres</button>
+<button id="medidas" class="solo" aria-pressed="false">Medidas</button>
+</div>
+<p id="aviso"></p>
+</footer>
+<script src="../../lib/three.min.js"></script>
+<script>
+{
+// Datos de la casa. Los escribe generar.js; el resto de la página es igual para todas.
+const CASA = {"tipo":"casa","lugar":"La Gangosa, Vícar","alto":3,"fachada":{"largo":7.76,"grados":237},"parcela":[[7.76,0],[8.09,16.96],[0.27,17.03],[0,0]],"plantas":[{"nombre":"Planta baja","locales":[{"uso":"Garaje","superficie":28.1,"poligono":[[4.49,0.01],[7.76,0],[7.92,8.47],[4.56,8.5]],"lados":[3.27,8.47,3.36,8.49]},{"uso":"Vivienda","superficie":50.4,"poligono":[[0.07,4.01],[4.53,4],[4.56,8.5],[7.92,8.47],[8.02,13.38],[3.26,13.38],[3.22,10.95],[0.2,10.83]],"lados":[4.45,4.5,3.36,4.91,4.76,2.44,3.03,6.82],"rotulo":[2.3,7.4]}],"fachada":[[4.85,7.4,0,0,2.5,"puerta"],[3.45,4.3,0,0,1.95,"puerta"],[1.7,2.9,4,1,2.2,"vidrio"]],"tapias":[[0,4.49,0,2.1]]},{"nombre":"Planta primera","locales":[{"uso":"Vivienda","superficie":65.4,"poligono":[[0.07,4.01],[7.83,3.98],[8.02,13.38],[3.26,13.38],[3.22,10.95],[0.2,10.83]],"lados":[7.76,9.41,4.76,2.44,3.03,6.82]}],"fachada":[[1.7,2.9,4,1,2.2,"vidrio"],[5.55,6.75,4,1,2.2,"vidrio"]],"terrazas":[{"superficie":13,"poligono":[[4.49,0.01],[7.76,0],[7.83,3.98],[4.53,4]],"peto":0.9,"vuelo":0.5,"arco":[2.3,0.95,2.5]}]}],"patios":[{"uso":"Patio","superficie":18,"centro":[2.3,1.9]},{"uso":"Patio","superficie":36,"centro":[4.1,15.3]}],"aviso":"Plano orientativo, no profesional. Medidas con los muros incluidos y sin tabiques. Las alturas, puertas, ventanas, arco y barandilla son aproximados."};
+
+const $ = id => document.getElementById(id), V = (x,y,z) => new THREE.Vector3(x,y,z);
+const ALTO = CASA.alto || 3, LOSA = .15, MURO = .2;
+const C = {muro:0xf0dcb8, corte:0xfffaf0, techo:0xe2cfae, vivienda:0xd9a877, garaje:0x9aa3b5, patio:0xc4b494, base:0x6c7280, negro:0x22252e,
+  puerta:0xffffff, vidrio:0x8fc7ea, madera:0x9a6b43, tela:0x5f7fa8, blanco:0xffffff, gris:0x7b8190, verde:0x4f8f45, bano:0xcfe3ea, baldosa:0xe9e0cf, terraza:0xc4b494,
+  pared:0xf5f3ef, canto:0x3d424e, roble:0xc9a27a, nogal:0x7d5a41, lino:0xcfc8bc, sofa:0xb8b0a3, petroleo:0x3f6066, alfombra:0xe4dfd5, carbon:0x2f333b, laca:0xf0eee9, piedra:0xdcd9d3, inox:0xb4b9bf, barro:0xb9805f, hoja:0x5f8a5a, hoja2:0x7ea36f, cristal:0xa9d3e6};
+const mats = {}, mat = c => mats[c] ||= new THREE.MeshLambertMaterial({color:new THREE.Color(c).convertSRGBToLinear(), side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1});
+for (const c of ['cristal']) mats[C[c]] = new THREE.MeshLambertMaterial({color:new THREE.Color(C[c]).convertSRGBToLinear(), side:THREE.DoubleSide, transparent:true, opacity:.5, depthWrite:false});
+const linea = new THREE.LineBasicMaterial({color:0x0c0f24, transparent:true, opacity:.55});
+let cuerpo, rotulos = [];
+
+function pieza(geo, color, padre, borde = true){
+  const m = new THREE.Mesh(geo, mat(color)); m.castShadow = m.receiveShadow = color !== C.cristal; padre.add(m);
+  if (borde) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), linea));
+  return m;
+}
+// caja por esquinas: x e z en planta, y en altura
+function caja(x1,z1,x2,z2,y,alto,color,padre,borde){
+  const g = new THREE.BoxGeometry(x2-x1, alto, z2-z1); g.translate((x1+x2)/2, y+alto/2, (z1+z2)/2);
+  return pieza(g, color, padre, borde);
+}
+// caja de esquinas redondas y canto suave, para los muebles
+function suave(x1,z1,x2,z2,y,alto,color,padre,radio = .06){
+  const w = x2-x1, d = z2-z1, b = Math.min(.025, alto/3), R = Math.max(.001, Math.min(radio, w/2-b-.001, d/2-b-.001)), f = new THREE.Shape(), X = w/2-b, Y = d/2-b;
+  f.moveTo(-X+R,-Y); f.lineTo(X-R,-Y); f.absarc(X-R,-Y+R,R,-Math.PI/2,0); f.lineTo(X,Y-R); f.absarc(X-R,Y-R,R,0,Math.PI/2); f.lineTo(-X+R,Y); f.absarc(-X+R,Y-R,R,Math.PI/2,Math.PI); f.lineTo(-X,-Y+R); f.absarc(-X+R,-Y+R,R,Math.PI,Math.PI*1.5);
+  const g = new THREE.ExtrudeGeometry(f, {depth:Math.max(.001, alto-2*b), bevelThickness:b, bevelSize:b, bevelSegments:2, curveSegments:6}); g.rotateX(-Math.PI/2); g.translate((x1+x2)/2, y+b, (z1+z2)/2);
+  return pieza(g, color, padre, false);
+}
+// suelos dibujados: tarima o baldosa, 2 x 2 m por repetición
+const dibujos = {};
+function suelos(tipo){
+  if (dibujos[tipo]) return dibujos[tipo];
+  const l = document.createElement('canvas'); l.width = l.height = 512; const k = l.getContext('2d');
+  if (tipo === 'tarima'){ const t = ['#d9b98f','#d3b185','#deC199','#cfab7e','#d7b58a'];
+    for (let i=0;i<10;i++){ const y = i*51.2, c = (i*197)%512; for (const [n,x] of [[0,c-512],[1,c-150],[2,c+212]]){ k.fillStyle = t[(i*3+n*2)%5]; k.fillRect(x,y,362,51.2); k.fillStyle = '#a9855b'; k.fillRect(x,y,1.5,51.2); } k.fillStyle = '#b08c62'; k.fillRect(0,y,512,1.5); } }
+  else { const [a,b,n] = {bano:['#dfe6e8','#c3ced2',4], baldosa:['#e8e4dc','#d0cabf',3.334], terraza:['#d3cabb','#b9ae9c',4]}[tipo]; k.fillStyle = a; k.fillRect(0,0,512,512); k.fillStyle = b; const q = 512/Math.round(n); for (let i=0;i<Math.round(n);i++){ k.fillRect(0,i*q,512,3); k.fillRect(i*q,0,3,512); } }
+  const x = new THREE.CanvasTexture(l); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.encoding = THREE.sRGBEncoding; x.anisotropy = 8;
+  return dibujos[tipo] = new THREE.MeshLambertMaterial({map:x});
+}
+// tapable: se esconde cuando un muro lo tapa
+function rotulo(texto, x,y,z, padre, clase = '', tapable = false){ rotulos.push({texto, p:V(x,y,z), padre, clase, tapable}); }
+const suelta = o => o.traverse(n => n.geometry && n.geometry.dispose());
+
+// ---------- Casa por plantas (contornos). Polígonos en metros, fachada en y = 0 ----------
+const area = p => p.reduce((s,a,i) => { const b = p[(i+1)%p.length]; return s + a[0]*b[1] - b[0]*a[1]; }, 0)/2;
+function dentro(poli, d){           // mismo polígono, metido d metros hacia dentro
+  const p = area(poli) > 0 ? poli : [...poli].reverse(), n = p.length;
+  const r = p.map((a,i) => { const b = p[(i+1)%n], l = Math.hypot(b[0]-a[0], b[1]-a[1]), nx = -(b[1]-a[1])/l, ny = (b[0]-a[0])/l;
+    return {x:a[0]+nx*d, y:a[1]+ny*d, dx:(b[0]-a[0])/l, dy:(b[1]-a[1])/l}; });
+  return r.map((b,i) => { const a = r[(i+n-1)%n], k = a.dx*b.dy - a.dy*b.dx;
+    if (Math.abs(k) < 1e-3) return [b.x,b.y];
+    const t = ((b.x-a.x)*b.dy - (b.y-a.y)*b.dx)/k; return [a.x+a.dx*t, a.y+a.dy*t]; });
+}
+function prisma(poli, y, alto, color, padre, hueco){
+  const f = new THREE.Shape(poli.map(p => new THREE.Vector2(...p)));
+  if (hueco) f.holes.push(new THREE.Path(hueco.map(p => new THREE.Vector2(...p))));
+  const g = new THREE.ExtrudeGeometry(f, {depth:alto, bevelEnabled:false}); g.rotateX(-Math.PI/2); g.translate(0,y,0);
+  return pieza(g, color, padre);
+}
+const centroDe = p => { let a=0,x=0,y=0; p.forEach((q,i) => { const r=p[(i+1)%p.length], k=q[0]*r[1]-r[0]*q[1]; a+=k; x+=(q[0]+r[0])*k; y+=(q[1]+r[1])*k; }); return [x/(3*a), y/(3*a)]; };
+const m2 = n => Math.round(n) + ' m²', metros = n => n.toFixed(2).replace('.', ',') + ' m';
+
+// terraza con petos a los lados y, en la fachada (primer lado del polígono, en y = 0), muro con arco y balcón volado
+function terraza(t, y0, f, abierta){
+  const P = t.poligono, s = y0 + .18, p = t.peto, [a,b] = P, x1 = a[0], x2 = b[0];
+  prisma(P, y0, .17, C.techo, f);
+  const suelo = new THREE.ShapeGeometry(new THREE.Shape(P.map(q => new THREE.Vector2(...q)))), uv = suelo.attributes.uv, q = suelo.attributes.position;
+  for (let i=0; i<q.count; i++) uv.setXY(i, q.getX(i)/2, q.getY(i)/2);
+  suelo.rotateX(-Math.PI/2); suelo.translate(0, s, 0); const m = new THREE.Mesh(suelo, suelos('terraza')); m.receiveShadow = true; f.add(m);
+  const e = .15, [,,c,d] = P;                                   // c y d: esquinas pegadas a la casa
+  prisma([[b[0]-e,b[1]],b,c,[c[0]-e,c[1]]], s, p, C.muro, f); prisma([a,[a[0]+e,a[1]],[d[0]+e,d[1]],d], s, p, C.muro, f);
+  if (t.arco){
+    const [luz, arranque, alto] = t.arco, cx = (x1+x2)/2, w = new THREE.Shape([[x1,0],[x2,0],[x2,alto],[x1,alto]].map(v => new THREE.Vector2(...v))), h = new THREE.Path();
+    h.moveTo(cx-luz/2, .001); h.lineTo(cx+luz/2, .001); h.lineTo(cx+luz/2, arranque); h.absarc(cx, arranque, luz/2, 0, Math.PI, false); h.lineTo(cx-luz/2, .001); w.holes.push(h);
+    const g = new THREE.ExtrudeGeometry(w, {depth:MURO, bevelEnabled:false, curveSegments:20}); g.translate(0, s, -MURO); pieza(g, C.muro, f);
+  }
+  const v = t.vuelo || 0; if (v) caja(x1, 0, x2, v, y0-.08, .26, C.piedra, f);
+  const z = v - .06, hierro = (...k) => caja(...k, C.carbon, f, false);
+  hierro(x1+.04, z-.02, x2-.04, z+.02, s+p-.04, .04); hierro(x1+.04, z-.015, x2-.04, z+.015, s+.08, .03);
+  const n = Math.round((x2-x1-.1)/.13); for (let i=0; i<=n; i++){ const x = x1+.05+(x2-x1-.1)*i/n; hierro(x-.01, z-.01, x+.01, z+.01, s, p-.04); }
+  if (v) for (const x of [x1+.05, x2-.05]){ hierro(x-.02, 0, x+.02, z, s+p-.04, .04); for (let k=.13; k<z-.05; k+=.13) hierro(x-.01, k-.01, x+.01, k+.01, s, p-.04); }
+  rotulo('Terraza\n' + m2(t.superficie), ...(([x,y]) => [x, s+.4, -y])(centroDe(P)), f);
+  if (abierta) [[a,b],[b,c]].forEach(([i,j]) => rotulo(metros(Math.hypot(j[0]-i[0], j[1]-i[1])), (i[0]+j[0])/2, s+p, -(i[1]+j[1])/2, f, 'medida'));
+}
+function casaPorPlantas(vista){
+  const g = new THREE.Group(), par = CASA.parcela, abierta = vista !== 'todo';
+  const base = new THREE.Group(); g.add(base);
+  prisma(dentro(par, -.35), -.3, .24, C.base, base); prisma(par, -.06, .06, C.patio, base);
+  CASA.plantas.forEach((pl, i) => {
+    if (/^p\d/.test(vista) && vista !== 'p'+i) return;
+    const f = new THREE.Group(), y0 = i*ALTO; f.position.y = vista === 'separar' ? i*2.6 : /^p\d/.test(vista) ? -y0 : 0; g.add(f);
+    pl.locales.forEach(l => {
+      const alto = ALTO - LOSA, techo = !abierta;
+      prisma(l.poligono, y0, LOSA, techo ? C.muro : l.uso === 'Garaje' ? C.garaje : C.vivienda, f);
+      prisma(l.poligono, y0+LOSA, alto - (techo ? .001 : 0), C.muro, f, dentro(l.poligono, MURO));
+      const [x,y] = l.rotulo || centroDe(l.poligono), ultima = i === CASA.plantas.length-1;
+      if (techo && ultima) prisma(l.poligono, y0+ALTO, .18, C.techo, f);
+      if (abierta || ultima) rotulo((l.uso === 'Vivienda' && !/^p\d/.test(vista) ? pl.nombre + '\n' : '') + l.uso + (l.uso === 'Vivienda' ? ' ' : '\n') + m2(l.superficie), x, y0 + ALTO + (abierta ? 0 : .3), -y, f);
+      if (abierta) l.poligono.forEach((a,k) => { const b = l.poligono[(k+1)%l.poligono.length], d = Math.hypot(b[0]-a[0], b[1]-a[1]);
+        rotulo(metros(l.lados?.[k] ?? d), (a[0]+b[0])/2, y0+ALTO, -(a[1]+b[1])/2, f, 'medida'); });
+    });
+    (pl.cubiertas || []).forEach(c => { if (!abierta){ prisma(c.poligono, y0, .18, C.techo, f); rotulo(c.uso, c.rotulo[0], y0+.4, -c.rotulo[1], f); } });
+    (pl.terrazas || []).forEach(t => terraza(t, y0, f, abierta));
+    // puertas y ventanas vistas en la foto de fachada; [x1,x2,y del muro,alto desde,alto hasta,tipo]
+    (pl.fachada || []).forEach(([x1,x2,y,h1,h2,t]) => caja(x1, -y, x2, -y+.05, y0+h1, h2-h1, C[t], f));
+    (pl.tapias || []).forEach(([x1,x2,y,h]) => caja(x1, -y-.15, x2, -y, 0, h, C.muro, f));
+  });
+  if (vista !== 'p1') CASA.patios.forEach(p => rotulo(p.uso + '\n' + m2(p.superficie), p.centro[0], .2, -p.centro[1], base, '', true));
+  const [a,b,c] = par, mz = -(a[1]+c[1])/2;
+  if (vista === 'todo'){
+    rotulo('Fachada ' + metros(CASA.fachada.largo), a[0]/2, 0, .7, base, 'medida');
+    rotulo('Fondo ' + metros(Math.hypot(b[0]-a[0], b[1]-a[1])), b[0]+.7, 0, mz, base, 'medida');
+  }
+  // norte: rumbo de la fachada en grados; en planta la fachada mira hacia +z
+  const t = (180 - CASA.fachada.grados) * Math.PI/180 + 0, n = new THREE.Shape([[0,.9],[.45,-.6],[0,-.25],[-.45,-.6]].map(p => new THREE.Vector2(...p)));
+  const gn = new THREE.ShapeGeometry(n); gn.rotateX(-Math.PI/2); gn.rotateY(-t);
+  const fl = new THREE.Mesh(gn, new THREE.MeshBasicMaterial({color:0x003087, side:THREE.DoubleSide})); fl.position.set(-1.9, 0, 0); base.add(fl);
+  rotulo('Norte', -1.9 + Math.sin(t)*1.5, 0, -Math.cos(t)*1.5, base);
+  return g;
+}
+
+// ---------- Piso con tabiques (distribución dibujada). Rectángulos en cm, y hacia abajo ----------
+const suelo = n => /terraza|patio/i.test(n) ? 'terraza' : /baño|aseo/i.test(n) ? 'bano' : /cocina|lavadero|garaje/i.test(n) ? 'baldosa' : 'tarima';
+function pisoConTabiques(vista){
+  const g = new THREE.Group(), R = CASA.rooms, H = vista === 'altas' ? 2.5 : 1.15, u = v => v/100;
+  R.forEach(([n,x1,y1,x2,y2]) => {
+    caja(u(x1)-.1,u(y1)-.1,u(x2)+.1,u(y2)+.1,-.3,.24,C.base,g,false); {
+      const pl = new THREE.PlaneGeometry(u(x2-x1), u(y2-y1)), q = pl.attributes.position, t = pl.attributes.uv; pl.rotateX(-Math.PI/2); pl.translate(u(x1+x2)/2, 0, u(y1+y2)/2);
+      for (let i=0; i<q.count; i++) t.setXY(i, q.getX(i)/2, q.getZ(i)/2);
+      const m = new THREE.Mesh(pl, suelos(suelo(n))); m.receiveShadow = true; g.add(m);
+    }
+    if (n[0] !== '_') rotulo(n, u(x1+x2)/2, .9, u(y1+y2)/2, g);
+  });
+  const terr = n => /terraza|patio/i.test(n);
+  for (const o of ['v','h']){
+    const [ca,cb,ia,ib] = o === 'v' ? [1,3,2,4] : [2,4,1,3];
+    for (const c of new Set(R.flatMap(r => [r[ca], r[cb]]))){
+      const H1 = (CASA.puertas||[]).filter(p => p[0]===o && p[1]===c).map(p => [p[2]-40, p[2]+40, 'paso']);
+      const H2 = (CASA.correderas||[]).filter(p => p[0]===o && p[1]===c).map(p => [p[2]-p[3]/2, p[2]+p[3]/2, 'corredera']);
+      const H3 = (CASA.ventanas||[]).filter(p => p[0]===o && p[1]===c).map(p => [p[2]-p[3]/2, p[2]+p[3]/2, 'ventana']);
+      const H4 = (CASA.tapar||[]).filter(t => { const q = o==='v' ? [t[0],t[2]] : [t[1],t[3]]; return q[0]<=c && c<=q[1]; }).map(t => o==='v' ? [t[1],t[3],'nada'] : [t[0]-8,t[2]+8,'nada']);
+      const hu = [...H4,...H1,...H2,...H3], toca = R.filter(r => r[ca]===c || r[cb]===c);
+      const cortes = [...new Set([...toca.flatMap(r => [r[ia],r[ib]]), ...hu.flatMap(h => [h[0],h[1]])])].sort((a,b) => a-b), tramos = [];
+      for (let k=0; k<cortes.length-1; k++){
+        const a = cortes[k], b = cortes[k+1], m = (a+b)/2, lado = toca.filter(r => r[ia]<m && m<r[ib]); if (!lado.length) continue;
+        const h = hu.find(h => h[0]<m && m<h[1]), ext = lado.length < 2;
+        const tipo = h ? h[2] : ext && terr(lado[0][0]) ? 'baranda' : ext ? 'fuera' : 'tabique', u0 = tramos[tramos.length-1];
+        if (u0 && u0[1]===a && u0[2]===tipo) u0[1] = b; else tramos.push([a,b,tipo]);
+      }
+      const barra = (a,b,e,y,alto,color) => o==='v' ? caja(u(c)-e/2,u(a),u(c)+e/2,u(b),y,alto,color,g) : caja(u(a),u(c)-e/2,u(b),u(c)+e/2,y,alto,color,g);
+      for (const [a,b,t] of tramos){
+        const canto = (a,b,e,y) => barra(a,b,e,y,.012,C.canto).children.length = 0;
+        const muro = (a,b,e,y,alto) => { barra(a,b,e,y,alto,C.pared).children.length = 0; if (y+alto > H-.02) canto(a,b,e,y+alto); };
+        if (t==='fuera') muro(a-9,b+9,.2,0,H);
+        else if (t==='tabique') muro(a-(hu.some(h=>h[1]===a)?0:4),b+(hu.some(h=>h[0]===b)?0:4),.1,0,H-.004);
+        else if (t==='baranda'){ barra(a,b,.04,.05,.95,C.cristal); barra(a,b,.07,1,.04,C.carbon); barra(a,b,.1,0,.06,C.carbon); }
+        else if (t==='ventana'){ muro(a,b,.2,0,.9); barra(a,b,.04,.9,Math.min(H,2.1)-.9,C.cristal); barra(a,b,.07,Math.min(H,2.1),.03,C.carbon); if (H>2.1) muro(a,b,.2,2.13,H-2.13); }
+        else if (t==='corredera'){ barra(a,b,.04,0,Math.min(H,2.1)-.03,C.cristal); barra(a,b,.07,Math.min(H,2.1)-.03,.03,C.carbon); if (H>2.1) muro(a,b,.1,2.1,H-2.1-.004); }
+        else if (t==='paso' && H>2.1) muro(a,b,.1,2.1,H-2.1-.004);
+      }
+    }
+  }
+  (CASA.puertas||[]).forEach(([,,,[hx,hy],[ox,oy]]) => { const x=[u(hx),u(ox)].sort((a,b)=>a-b), z=[u(hy),u(oy)].sort((a,b)=>a-b), e=.02;
+    caja(x[0]-(x[0]===x[1]?e:0), z[0]-(z[0]===z[1]?e:0), x[1]+(x[0]===x[1]?e:0), z[1]+(z[0]===z[1]?e:0), 0, Math.min(H,2.05), C.roble, g); });
+  (CASA.muebles||[]).forEach(([x,y,w,d,t,l]) => {
+    x=u(x); y=u(y); w=u(w); d=u(d);
+    // cada mueble se dibuja mirando desde su pared: a = a lo largo de la pared, f = hacia el centro de la estancia
+    const lado = l==='L' || l==='R', W = lado ? d : w, F = lado ? w : d;
+    const rect = (a1,f1,a2,f2) => l==='B' ? [x+a1,y+d-f2,x+a2,y+d-f1] : l==='L' ? [x+f1,y+a1,x+f2,y+a2] : l==='R' ? [x+w-f2,y+a1,x+w-f1,y+a2] : [x+a1,y+f1,x+a2,y+f2];
+    const m = (a1,f1,a2,f2,h,al,co,ra) => suave(...rect(a1,f1,a2,f2),h,al,co,g,ra);
+    const disco = (a,f,r1,h,al,co,r2 = r1) => { const [p,q] = rect(a,f,a,f), c = new THREE.CylinderGeometry(r1,r2,al,28); c.translate(p,h+al/2,q); return pieza(c,co,g,false); };
+    const bola = (a,f,h,r,co,ax = 1,af = 1) => { const [p,q] = rect(a,f,a,f), c = new THREE.SphereGeometry(r,14,10); c.scale(lado?af:ax,1,lado?ax:af); c.translate(p,h,q); return pieza(c,co,g,false); };
+    const alfombra = (a1,f1,a2,f2) => { const q = rect(a1,f1,a2,f2), e = .14, cx = x+w/2, cy = y+d/2, h = R.find(k => u(k[1])<=cx && cx<=u(k[3]) && u(k[2])<=cy && cy<=u(k[4]));
+      if (h) suave(Math.max(q[0],u(h[1])+e), Math.max(q[1],u(h[2])+e), Math.min(q[2],u(h[3])-e), Math.min(q[3],u(h[4])-e), .002, .02, C.alfombra, g, .05); };
+    const silla = (a,f,s) => { m(a-.21,f-.21,a+.21,f+.21,.42,.06,C.lino,.1); m(a-.2,s>0?f+.16:f-.21,a+.2,s>0?f+.21:f-.16,.46,.34,C.lino,.02); for (const i of [-.16,.16]) for (const j of [-.16,.16]) disco(a+i,f+j,.014,0,.42,C.carbon); };
+    if (t==='cama'){ alfombra(-.42,.85,W+.42,F+.38);
+      m(-.05,0,W+.05,.09,.0,1.02,C.lino,.03); m(-.02,.08,W+.02,F,.08,.2,C.roble,.04); m(.02,.1,W-.02,F-.03,.28,.22,C.blanco,.08);
+      m(-.01,.72,W+.01,F-.01,.33,.21,C.lino,.08); m(-.02,F-.62,W+.02,F-.18,.35,.215,C.petroleo,.05);
+      for (const a of [.08,W/2+.04]) m(a,.14,a+W/2-.12,.56,.49,.13,C.blanco,.12); m(W/2-.24,.5,W/2+.24,.74,.5,.14,C.petroleo,.08); }
+    else if (t==='mesilla'){ m(0,0,W,F,.1,.36,C.roble,.05); disco(W/2,F/2,.06,.46,.02,C.carbon); disco(W/2,F/2,.012,.48,.14,C.carbon); disco(W/2,F/2,.09,.6,.16,C.blanco,.12); }
+    else if (t==='sofa'){ if (W > 1.2){ m(0,0,W,F,.1,.2,C.sofa,.08); m(0,0,W,.24,.28,.44,C.sofa,.08); m(0,0,.18,F,.28,.28,C.sofa,.07); m(W-.18,0,W,F,.28,.28,C.sofa,.07);
+        const n = Math.max(2, Math.round((W-.36)/.75)), z = (W-.36)/n; for (let i=0;i<n;i++){ m(.19+i*z,.22,.17+(i+1)*z,F+.01,.3,.16,C.lino,.06); m(.22+i*z,.2,.14+(i+1)*z,.36,.44,.32,C.lino,.06); }
+        m(.24,.32,.6,.46,.46,.32,C.petroleo,.06); m(W-.6,.32,W-.24,.46,.46,.32,C.barro,.06); }
+      else { m(0,-.06,W,F,.1,.2,C.sofa,.08); m(.02,-.06,W-.02,F-.02,.3,.16,C.lino,.08); } }
+    else if (t==='mesa_centro'){ alfombra(-.55,-.5,W+.55,F+.45); disco(W*.36,F/2,F*.52,.34,.035,C.nogal); disco(W*.36,F/2,.03,.02,.32,C.carbon); disco(W*.36,F/2,.2,.02,.015,C.carbon); disco(W*.84,F*.62,F*.34,.24,.03,C.piedra); disco(W*.84,F*.62,.025,.02,.22,C.carbon); disco(W*.36,F/2,.07,.375,.09,C.barro,.05); }
+    else if (t==='mueble_tv'){ m(-.2,.02,W+.2,F,.16,.3,C.nogal,.03); m(W/2-.62,.1,W/2+.62,.14,.52,.62,C.carbon,.01); m(W/2-.2,.06,W/2+.2,.2,.46,.02,C.carbon,.03); disco(W+.05,F/2,.06,.46,.16,C.barro,.045); }
+    else if (t==='comedor'){ m(0,0,W,F,.71,.035,C.roble,.14); for (const a of [.14,W-.14]) for (const f of [.14,F-.14]) disco(a,f,.022,0,.71,C.carbon);
+      for (const a of [W*.27,W*.73]){ silla(a,-.12,-1); silla(a,F+.12,1); } disco(W/2,F/2,.1,.745,.1,C.petroleo,.06); for (const [i,j] of [[0,0],[.06,.04],[-.05,.05]]) bola(W/2+i,F/2+j,.9,.07,C.hoja2); }
+    else if (t==='planta'){ disco(W/2,F/2,.15,0,.3,C.piedra,.11); disco(W/2,F/2,.13,.29,.02,C.nogal);
+      for (let i=0;i<9;i++){ const g1 = i*2.4, q = i ? .13 : 0; bola(W/2+Math.cos(g1)*q, F/2+Math.sin(g1)*q, .46+(i%3)*.11, .1+(i%2)*.03, i%2 ? C.hoja : C.hoja2); } }
+    else if (t==='encimera'){ const n = Math.max(2, Math.round(W/.6)); m(0,.05,W,F-.05,0,.1,C.carbon,.01); for (let i=0;i<n;i++) m(i*W/n+.004,0,(i+1)*W/n-.004,F-.02,.1,.76,C.laca,.005); m(0,0,W,F,.86,.035,C.piedra,.01);
+      m(W*.62-.3,.07,W*.62+.3,F-.07,.893,.012,C.carbon,.03); for (const [i,j,r1] of [[-.15,.18,.08],[.14,.19,.065],[-.14,F-.2,.065],[.15,F-.2,.08]]) disco(W*.62+i,j,r1,.905,.004,C.gris);
+      m(W*.25-.28,.1,W*.25+.28,F-.12,.89,.01,C.inox,.05); m(W*.25-.24,.14,W*.25+.24,F-.16,.898,.006,C.gris,.05); disco(W*.25,.08,.014,.89,.26,C.carbon); m(W*.25-.012,.08,W*.25+.012,.27,1.13,.022,C.carbon,.005); }
+    else if (t==='mesa_ext'){ disco(W/2,F/2,W*.42,.7,.03,C.laca); disco(W/2,F/2,.03,.02,.68,C.carbon); disco(W/2,F/2,.2,0,.02,C.carbon); silla(W/2,-.2,-1); silla(W/2,F+.2,1); }
+    else if (t==='armario'){ const n = Math.max(2, Math.round(W/.55)), al = Math.min(H,2.3)-.04; for (let i=0;i<n;i++){ m(i*W/n+.004,0,(i+1)*W/n-.004,F,.02,al,C.laca,.005); m((i+(i%2?.12:.88))*W/n-.008,F,(i+(i%2?.12:.88))*W/n+.008,F+.02,al*.4,al*.25,C.carbon,.004); } }
+    else if (t==='nevera'){ m(0,0,W,F-.03,0,Math.min(H,1.95)-.03,C.inox,.02); m(.02,F-.03,.045,F+.01,.5,Math.min(H,1.6)-.6,C.carbon,.005); }
+    else if (t==='lavadora'){ m(0,0,W,F-.02,0,.85,C.laca,.03); const [p,q] = rect(W/2,F-.02,W/2,F-.02), c = new THREE.CylinderGeometry(.19,.19,.03,28); lado ? c.rotateZ(Math.PI/2) : c.rotateX(Math.PI/2); c.translate(p,.45,q); pieza(c,C.carbon,g,false); }
+    else if (t==='pila'){ m(0,0,W,F,0,.85,C.laca,.02); m(.05,.06,W-.05,F-.05,.845,.012,C.inox,.05); disco(W/2,.05,.012,.85,.22,C.carbon); }
+    else if (t==='ducha'){ m(0,0,W,F,0,.05,C.blanco,.02); disco(W/2,F/2,.05,.05,.004,C.gris); const al = Math.min(H,2)-.06; caja(...rect(W-.015,0,W,F),.05,al,C.cristal,g,false); disco(.12,.05,.012,.05,al,C.carbon); }
+    else if (t==='wc'){ m(.02,0,W-.02,.17,.0,.8,C.blanco,.04); m(.04,.14,W-.04,F-.03,0,.38,C.blanco,.17); m(.03,.15,W-.03,F,.38,.045,C.laca,.18); m(.09,.23,W-.09,F-.06,.42,.008,C.piedra,.13); }
+    else if (t==='lavabo'){ m(0,0,W,F-.02,.25,.52,C.roble,.02); m(-.01,0,W+.01,F,.77,.05,C.blanco,.02); bola(W/2,F*.56,.82,.17,C.piedra,1.15,.85).scale.set(1,1,1); disco(W/2,.07,.012,.82,.16,C.carbon); caja(...rect(.02,0,W-.02,.02),1,Math.max(.02,Math.min(H,1.8)-1.02),C.cristal,g,false); }
+    else m(0,0,W,F,0,.5,C.piedra);
+  });
+  return g;
+}
+
+// ---------- Escena ----------
+const caj = $('escena');
+let ren;
+try { ren = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true}); }
+catch (e){ $('pista').textContent = 'Este navegador no puede mostrar el plano 3D. Prueba con otro.'; throw e; }
+ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.outputEncoding = THREE.sRGBEncoding;
+ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; caj.prepend(ren.domElement);
+const esc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(20, 1, .5, 900), giro = new THREE.Group(); esc.add(giro);
+esc.add(new THREE.HemisphereLight(0xffffff, 0xb9b2b0, .74));
+const luz = new THREE.DirectionalLight(0xfff4e0, .5); esc.add(luz); luz.castShadow = true; luz.shadow.mapSize.set(2048,2048); luz.shadow.radius = 3; luz.shadow.bias = -.0008; luz.shadow.normalBias = .03;
+
+const piso = CASA.tipo === 'piso';
+const VISTAS = piso ? [['bajas','Paredes bajas'],['altas','Paredes altas']]
+  : [['todo','Casa entera'],['separar','Separar plantas'], ...CASA.plantas.map((p,i) => ['p'+i, p.nombre])];
+let vista = VISTAS[0][0], ejes = 3, auto = false, nombres = true, medidas = false, radio = 10, medio = V(1,1,1), zoom = 1, sucio = true;
+const YAW0 = piso ? .5 : -.62, PIT0 = piso ? .95 : .55;
+let yaw = YAW0, pit = PIT0, destino = null, fase = 0;
+const Q = giro.quaternion, eul = (y,p) => new THREE.Quaternion().setFromEuler(new THREE.Euler(p, y, 0, 'XYZ'));
+const X = V(1,0,0), Y = V(0,1,0), Z = V(0,0,1), dq = (e,a) => new THREE.Quaternion().setFromAxisAngle(e, a);
+Q.copy(eul(yaw,pit));
+
+function montar(){
+  if (cuerpo){ giro.remove(cuerpo); suelta(cuerpo); }
+  rotulos = []; cuerpo = piso ? pisoConTabiques(vista) : casaPorPlantas(vista); giro.add(cuerpo);
+  const b = new THREE.Box3(); cuerpo.position.set(0,0,0); const q = Q.clone(); Q.identity(); giro.updateMatrixWorld(true); b.setFromObject(cuerpo); Q.copy(q);
+  const c = b.getCenter(V()), t = b.getSize(V()); cuerpo.position.copy(c.negate()); radio = t.length()/2; medio = t.multiplyScalar(.5);
+  Object.assign(luz.shadow.camera, {left:-radio, right:radio, top:radio, bottom:-radio, near:1, far:radio*5}); luz.shadow.camera.updateProjectionMatrix();
+  luz.position.set(-.45,.8,1.5).normalize().multiplyScalar(radio*2.5);
+  $('rotulos').replaceChildren(...rotulos.map(r => { const s = document.createElement('span'); s.className = r.clase; r.texto.split('\n').forEach((x,i) => { if (i) s.append(document.createElement('br')); s.append(x); }); r.el = s; return s; }));
+  document.querySelectorAll('#vistas button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === vista));
+  medir();
+}
+function medir(){ const w = caj.clientWidth, h = caj.clientHeight; if (!w || !h) return; ren.setSize(w,h); cam.aspect = w/h; sucio = true; }
+function extremos(){                  // hueco que ocupa en pantalla: x menor, x mayor, y menor, y mayor (de -1 a 1)
+  const r = [9,-9,9,-9];
+  for (const a of [-1,1]) for (const b of [-1,1]) for (const c of [-1,1]){ const p = V(a*medio.x, b*medio.y, c*medio.z).applyQuaternion(Q).project(cam); r[0]=Math.min(r[0],p.x); r[1]=Math.max(r[1],p.x); r[2]=Math.min(r[2],p.y); r[3]=Math.max(r[3],p.y); }
+  return r;
+}
+function pintar(){
+  const mitad = Math.tan(cam.fov*Math.PI/360), ajuste = Math.min(1, cam.aspect);
+  const w = caj.clientWidth, h = caj.clientHeight;
+  cam.position.set(0,0, radio*1.04/(mitad*ajuste)/zoom); cam.clearViewOffset(); cam.updateMatrixWorld(); giro.updateMatrixWorld(true);
+  const e = extremos(); cam.setViewOffset(w, h, (e[0]+e[1])/4*w, -(e[2]+e[3])/4*h, w, h);   // la perspectiva descentra el dibujo: se vuelve a centrar
+  ren.render(esc, cam);
+  const rayo = new THREE.Raycaster(), up = V(0,1,0).applyQuaternion(Q), puestos = [];
+  for (const r of rotulos){
+    const p = r.p.clone(); r.padre.localToWorld(p); const mundo = p.clone(); p.project(cam);
+    let ver = (r.clase ? medidas : nombres) && up.z > .02 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1;
+    r.el.style.visibility = 'hidden';
+    if (!ver) continue;
+    if (r.tapable){ const d = mundo.clone().sub(cam.position), l = d.length(); rayo.set(cam.position, d.normalize()); rayo.far = l-.4; if (rayo.intersectObject(cuerpo, true).some(o => o.object.isMesh)) continue; }
+    const a = r.el.offsetWidth, l = r.el.offsetHeight, x = (p.x+1)/2*w - a/2, y = (1-p.y)/2*h - l/2;
+    if (puestos.some(o => x < o[2]+2 && x+a+2 > o[0] && y < o[3]+2 && y+l+2 > o[1])) continue;
+    puestos.push([x,y,x+a,y+l]); r.el.style.transform = `translate(${x}px,${y}px)`; r.el.style.visibility = 'visible';
+  }
+}
+function girar(ey, ex, ez = 0){       // radianes sobre cada eje
+  destino = null;
+  if (ejes === 2){ yaw += ey; pit = Math.max(-.35, Math.min(Math.PI/2, pit+ex)); Q.copy(eul(yaw,pit)); }
+  else Q.premultiply(dq(Y,ey)).premultiply(dq(X,ex)).premultiply(dq(Z,ez)).normalize();
+  sucio = true;
+}
+function ir(y, p){ auto = false; yaw = y; pit = p; destino = eul(y,p); zoom = 1; estado(); }
+let antes = performance.now(), pulsado = null;
+function paso(t){
+  const dt = Math.min(.05, (t-antes)/1000); antes = t;
+  if (pulsado) girar(pulsado.y*dt*1.4, pulsado.x*dt*1.4, pulsado.z*dt*1.4);
+  if (destino){ Q.slerp(destino, 1-Math.exp(-dt*8)); if (Q.angleTo(destino) < .003){ Q.copy(destino); destino = null; } sucio = true; }
+  else if (auto && !dedos.size && !pulsado){
+    fase += dt;
+    if (ejes === 2){ yaw += dt*.5; pit += (.62 + .3*Math.sin(fase*.6) - pit)*dt*1.5; Q.copy(eul(yaw,pit)); }
+    else { Q.multiply(dq(Y,dt*.5)); Q.premultiply(dq(X,dt*.28)).premultiply(dq(Z,dt*.17)).normalize(); }
+    sucio = true;
+  }
+  if (sucio){ sucio = false; pintar(); }
+  requestAnimationFrame(paso);
+}
+function estado(){
+  $('auto').textContent = auto ? 'Parar giro' : 'Girar solo'; $('auto').setAttribute('aria-pressed', auto);
+  document.querySelectorAll('#ejes button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === ejes)); $('ladear').hidden = ejes === 2;
+  $('nombres').setAttribute('aria-pressed', nombres); $('medidas').setAttribute('aria-pressed', medidas); sucio = true;
+}
+// dedo o ratón: uno arrastra, dos acercan y ladean
+const dedos = new Map(); let pinza = null;
+const par = () => { const [a,b] = [...dedos.values()]; return {d:Math.hypot(a[0]-b[0],a[1]-b[1]), g:Math.atan2(b[1]-a[1],b[0]-a[0])}; };
+caj.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; caj.setPointerCapture(e.pointerId); dedos.set(e.pointerId,[e.clientX,e.clientY]); $('pista').hidden = true; pinza = dedos.size === 2 ? par() : null; });
+caj.addEventListener('pointermove', e => { const a = dedos.get(e.pointerId); if (!a) return; const n = [e.clientX,e.clientY]; dedos.set(e.pointerId, n);
+  if (dedos.size === 1){ const k = 3.4/Math.min(caj.clientWidth, caj.clientHeight); girar((n[0]-a[0])*k, (n[1]-a[1])*k); }
+  else if (dedos.size === 2 && pinza){ const p = par(); acercar(p.d/pinza.d); let g = p.g-pinza.g; if (g > Math.PI) g -= 2*Math.PI; if (g < -Math.PI) g += 2*Math.PI; if (ejes === 3) girar(0,0,-g); pinza = p; } });
+const suelto = e => { dedos.delete(e.pointerId); pinza = null; };
+caj.addEventListener('pointerup', suelto); caj.addEventListener('pointercancel', suelto);
+const acercar = f => { zoom = Math.max(.5, Math.min(4, zoom*f)); sucio = true; };
+caj.addEventListener('wheel', e => { e.preventDefault(); acercar(Math.exp(-e.deltaY*.0012)); }, {passive:false});
+caj.addEventListener('keydown', e => { if (e.target !== caj) return; const s = .12, k = {ArrowLeft:[-s,0,0],ArrowRight:[s,0,0],ArrowUp:[0,-s,0],ArrowDown:[0,s,0],q:[0,0,s],e:[0,0,-s]}[e.key];
+  if (k){ e.preventDefault(); girar(k[0],k[1],ejes===3?k[2]:0); } else if (e.key === '+') acercar(1.15); else if (e.key === '-') acercar(1/1.15); });
+document.querySelectorAll('[data-eje]').forEach(b => {
+  const v = {x:0,y:0,z:0}; v[b.dataset.eje] = +b.dataset.s;
+  b.addEventListener('pointerdown', () => { pulsado = v; destino = null; }); for (const f of ['pointerup','pointerleave','pointercancel']) b.addEventListener(f, () => pulsado = null);
+  b.addEventListener('click', e => { if (e.detail === 0) girar(v.y*.2, v.x*.2, v.z*.2); });
+  b.addEventListener('contextmenu', e => e.preventDefault());
+});
+$('vistas').innerHTML = VISTAS.map(([v,n]) => `<button id="v-${v}" data-v="${v}">${n}</button>`).join('');
+$('vistas').onclick = e => { const v = e.target.dataset.v; if (v){ vista = v; montar(); } };
+$('ejes').onclick = e => { const n = +e.target.dataset.n; if (!n) return; if (n === 2 && ejes === 3){ const f = Z.clone().applyQuaternion(Q.clone().invert()); yaw = Math.atan2(-f.x, f.z); pit = Math.max(-.35, Math.asin(Math.max(-1,Math.min(1,f.y)))); destino = eul(yaw,pit); } ejes = n; estado(); };
+$('auto').onclick = () => { auto = !auto; destino = null; $('pista').hidden = true; estado(); };
+$('mas').onclick = () => acercar(1.25); $('menos').onclick = () => acercar(1/1.25);
+$('arriba').onclick = () => ir(0, Math.PI/2); $('inicio').onclick = () => ir(YAW0, PIT0);
+$('nombres').onclick = () => { nombres = !nombres; estado(); }; $('medidas').onclick = () => { medidas = !medidas; estado(); };
+$('medidas').hidden = piso; $('lugar').textContent = [CASA.lugar, CASA.ref].filter(Boolean).join(' · '); $('aviso').textContent = CASA.aviso;
+new ResizeObserver(medir).observe(caj); montar(); estado(); requestAnimationFrame(paso);
+// Lo usa generar.js para sacar la imagen fija con el mismo modelo
+window.plano3d = {foto(v, y, p, hueco = .84, lente = 20){ cam.fov = lente; auto = false; destino = null; vista = v; montar(); Q.copy(eul(y,p)); zoom = 1; pintar();
+  cam.clearViewOffset(); const e = extremos(); zoom = hueco*2/Math.max(e[1]-e[0], e[3]-e[2]); pintar();
+  return {png:ren.domElement.toDataURL('image/png'), w:caj.clientWidth, h:caj.clientHeight, rotulos:[...document.querySelectorAll('#rotulos span')].filter(s => s.style.visibility === 'visible').map(s => ({html:s.innerHTML, t:s.style.transform}))}; }};
+}
+</script></body></html>
