@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Plano 3D El Parador</title>
+<meta name="claude:search" content="Plano 3D conceptual de una vivienda que se gira con el dedo o el ratón en dos o en tres ejes, con botón de giro automático, vistas por planta, nombres y zoom. Maqueta clara sobre fondo gris claro. También: maqueta virtual, plano giratorio, casa de muñecas 3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&display=swap">
+<style>
+/* Fondo gris muy claro (Rafa, 25/12); de la marca, azul #003087, noche #0C0F24 y amarillo #FFC400 en botones y rótulos. Igual en claro y oscuro. */
+:root{color-scheme:light;--fondo:#f1f2f4;--azul:#003087;--noche:#0c0f24;--sol:#ffc400;--suave:#4a5063;--raya:#a9aebb}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--fondo);color:var(--noche);font:16px/1.4 Archivo,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{padding:14px 20px 0;display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline}
+h1{font:400 clamp(28px,5vw,44px)/1.05 Anton,Impact,sans-serif;margin:0}
+header p{margin:0;font-size:17px;color:var(--suave)}
+#escena{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#escena:active{cursor:grabbing}
+#escena:focus-visible{outline:3px solid var(--azul);outline-offset:-4px}
+#escena canvas{display:block;position:absolute;inset:0}
+#rotulos span{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;font-weight:600;font-size:14px;line-height:1.2;padding:3px 8px;border-radius:4px;background:var(--noche);color:#fff;pointer-events:none}
+#rotulos .cota{display:none;font-weight:500}#rotulos.cotas .cota{display:block}#rotulos.sinnombre .n{display:none}
+#rotulos .planta{background:#fff;color:var(--noche);box-shadow:0 0 0 1px #c9ccd6}#rotulos.sinnombre .planta .n{display:block!important}
+#rotulos .medida{background:var(--sol);color:var(--noche)}
+#rotulos .ir{pointer-events:auto;cursor:pointer;background:var(--azul);text-decoration:underline;padding:9px 12px}
+#pista{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-size:14px;color:var(--suave);pointer-events:none}
+#zoom{position:absolute;right:14px;top:10px;display:grid;gap:8px}
+footer{background:#fff;border-top:1px solid #dcdee4;padding:12px 20px 14px}
+.fila{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.fila+.fila{margin-top:10px}
+.grupo{display:flex;flex-wrap:wrap;border:1px solid var(--raya);border-radius:8px;overflow:hidden}
+button{font:500 15px/1 Archivo,Arial,sans-serif;color:var(--noche);background:transparent;border:0;min-height:44px;min-width:44px;padding:0 13px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:hover{background:#0c0f2412}
+button:focus-visible{outline:3px solid var(--azul);outline-offset:-3px}
+.grupo button+button{border-left:1px solid var(--raya)}
+button[aria-pressed=true]{background:var(--azul);color:#fff}
+button.solo{border:1px solid var(--raya);border-radius:8px}
+#auto{background:var(--sol);color:var(--noche);border-color:var(--sol);font-weight:600}
+#zoom button{background:#fff;border:1px solid var(--raya);border-radius:8px;font-size:22px}
+.eje{display:flex;align-items:center}.eje b{font-weight:500;font-size:15px;padding:0 6px}
+#aviso{margin:10px 0 0;font-size:13px;color:var(--suave);max-width:110ch}
+[hidden]{display:none!important}
+#dentro{font-weight:600;font-size:15px;color:var(--noche);background:var(--sol);border-radius:8px;min-height:44px;padding:0 14px;display:flex;align-items:center;text-decoration:none}#dentro:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+#otros{display:none}
+#modos{display:flex;gap:10px;margin-left:auto}
+#estilo{font:500 15px/1 Archivo,Arial,sans-serif;color:var(--noche);background:#fff;border:1px solid var(--raya);border-radius:8px;min-height:44px;padding:0 10px;cursor:pointer;max-width:200px}
+#modos .grupo{background:#fff}#estilo.puesto{background:var(--azul);color:#fff}#estilo option{background:#fff;color:var(--noche)}#estilo:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+#propuesta{position:absolute;left:14px;top:10px;margin:0;background:var(--sol);font-weight:600;font-size:14px;padding:6px 10px;border-radius:6px;pointer-events:none}
+.piso #vistas{order:9}
+#hueco{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;min-height:44px}#hueco input{width:150px;accent-color:var(--azul);cursor:pointer}
+@media(max-width:600px){header{padding:12px 16px 0}#modos{width:100%;margin:6px 0 0;gap:8px}#estilo{font-size:14px;flex:1}.piso footer:not(.abierto) #vistas{display:none}footer{padding:10px 12px 12px}.fila{gap:8px}.fila+.fila{margin-top:8px}button{padding:0 10px;font-size:14px}.eje b{display:none}#plantas,#orden{max-width:100%;overflow-x:auto}#plantas button,#orden button{flex:none}#plantas button{padding:0 7px}#auto{order:-2}#hueco{font-size:14px;order:-1}#rotulos span{font-size:13px;padding:2px 6px}#aviso{margin-top:8px;font-size:12px}#otros{display:block}footer:not(.abierto) .extra{display:none}#rotulos.cotas span{font-size:11px;padding:1px 4px}#rotulos .ir,#rotulos.cotas .ir{font-size:12px;padding:6px 7px}}
+</style></head><body>
+<header><h1>Plano 3D</h1><p id="lugar"></p>
+<div id="modos" hidden><div class="grupo"></div><select id="estilo" aria-label="Redecora"></select><a id="dentro" hidden></a></div></header>
+<main id="escena" tabindex="0" role="application" aria-label="Plano en tres dimensiones. Flechas para girar e inclinar, Q y E para ladear, más y menos para acercar.">
+<div id="rotulos"></div>
+<div id="zoom"><button id="mas" aria-label="Acercar">+</button><button id="menos" aria-label="Alejar">−</button></div>
+<p id="propuesta" hidden>Propuesta de decoración</p>
+<p id="pista">Arrastra para girar</p>
+</main>
+<footer>
+<div class="fila">
+<button id="auto" class="solo" aria-pressed="false">Girar solo</button>
+<div class="grupo extra" id="ejes" role="group" aria-label="Ejes de giro"><button id="ejes2" data-n="2">2 ejes</button><button id="ejes3" data-n="3">3 ejes</button></div>
+<div class="grupo" id="plantas" role="group" aria-label="Plantas" hidden></div>
+<div class="grupo" id="orden" role="group" aria-label="Todas las plantas" hidden></div>
+<div class="grupo" id="terreno" role="group" aria-label="Terreno" hidden><button data-n="1">Toda la parcela</button><button data-n="0">Solo la casa</button></div>
+<label id="hueco" hidden><span>Separación</span><input type="range" min="0" max="100" aria-label="Separación"></label>
+<div class="grupo" id="vistas" role="group" aria-label="Qué se ve"></div>
+</div>
+<div class="fila">
+<div class="grupo eje extra" role="group" aria-label="Girar"><button data-eje="y" data-s="-1" aria-label="Girar a la izquierda">◀</button><b>Girar</b><button data-eje="y" data-s="1" aria-label="Girar a la derecha">▶</button></div>
+<div class="grupo eje extra" role="group" aria-label="Inclinar"><button data-eje="x" data-s="1" aria-label="Inclinar hacia delante">▲</button><b>Inclinar</b><button data-eje="x" data-s="-1" aria-label="Inclinar hacia atrás">▼</button></div>
+<div class="grupo eje extra" id="ladear" role="group" aria-label="Ladear"><button data-eje="z" data-s="1" aria-label="Ladear a la izquierda">↺</button><b>Ladear</b><button data-eje="z" data-s="-1" aria-label="Ladear a la derecha">↻</button></div>
+<button id="arriba" class="solo">Desde arriba</button>
+<button id="inicio" class="solo extra">Colocar</button>
+<button id="nombres" class="solo extra" aria-pressed="true">Nombres</button>
+<div class="grupo" id="muebles" role="group" aria-label="Muebles"><button data-n="1">Con muebles</button><button data-n="0">Sin muebles</button></div>
+<div class="grupo" id="medidas" role="group" aria-label="Medidas"><button data-n="1">Con medidas</button><button data-n="0">Sin medidas</button></div>
+<button id="otros" class="solo" aria-expanded="false">Más botones</button>
+
+</div>
+<p id="aviso"></p>
+</footer>
+<script src="../../lib/three.min.js"></script>
+<script>
+{
+// Idioma: ?lang=es, en, de, fr, ru, ar, it, pt, nl o zh. Los textos salen en español y se cambian con esta tabla.
+const IDIOMAS = ['en','de','fr','ru','ar','it','pt','nl','zh'], IDI = IDIOMAS.indexOf(new URLSearchParams(location.search).get('lang'));
+const TEXTOS = {"Sala de televisión":["TV room","Fernsehzimmer","Salon télé","Телевизионная","غرفة التلفاز","Sala TV","Sala de televisão","Tv-kamer","电视室"],"Salón comedor":["Living-dining room","Wohn-Esszimmer","Salon-salle à manger","Гостиная-столовая","غرفة معيشة وطعام","Soggiorno-pranzo","Sala de estar e jantar","Woon-eetkamer","客餐厅"],"Rampa al garaje":["Garage ramp","Garagenrampe","Rampe du garage","Въезд в гараж","منحدر المرآب","Rampa del garage","Rampa da garagem","Garageoprit","车库坡道"],"Entrada":["Entrance","Eingang","Entrée","Вход","المدخل","Ingresso","Entrada","Ingang","入口"],"Piscina":["Pool","Pool","Piscine","Бассейн","المسبح","Piscina","Piscina","Zwembad","泳池"],"Zona de piscina":["Pool area","Poolbereich","Espace piscine","Зона бассейна","منطقة المسبح","Zona piscina","Zona da piscina","Zwembadzone","泳池区"],"Baño 3":["Bathroom 3","Bad 3","Salle de bain 3","Ванная 3","حمام 3","Bagno 3","Banheiro 3","Badkamer 3","浴室3"],"Toda la parcela":["Whole plot","Ganzes Grundstück","Toute la parcelle","Весь участок","كامل الأرض","Tutto il lotto","Todo o terreno","Hele perceel","整个地块"],"Solo la casa":["House only","Nur das Haus","Maison seule","Только дом","المنزل فقط","Solo la casa","Só a casa","Alleen het huis","仅房屋"],"Sótano":["Basement","Untergeschoss","Sous-sol","Подвал","القبو","Seminterrato","Cave","Kelder","地下室"],"Dormitorio de servicio":["Staff bedroom","Personalzimmer","Chambre de service","Комната персонала","غرفة نوم الخدمة","Camera di servizio","Quarto de serviço","Personeelskamer","佣人房"],"Baño de servicio":["Staff bathroom","Personalbad","Salle de bain de service","Ванная персонала","حمام الخدمة","Bagno di servizio","Casa de banho de serviço","Personeelsbadkamer","佣人卫生间"],"Salón rústico":["Rustic living room","Rustikales Wohnzimmer","Salon rustique","Гостиная в деревенском стиле","صالون ريفي","Soggiorno rustico","Sala rústica","Rustieke woonkamer","乡村风客厅"],"Cocina rústica":["Rustic kitchen","Rustikale Küche","Cuisine rustique","Кухня в деревенском стиле","مطبخ ريفي","Cucina rustica","Cozinha rústica","Rustieke keuken","乡村风厨房"],"Patio inglés":["Sunken patio","Lichthof","Cour anglaise","Приямок","فناء منخفض","Cortiletto interrato","Pátio inglês","Verdiepte patio","下沉式天井"],"Patio de coches":["Car courtyard","Autohof","Cour pour voitures","Двор для машин","فناء السيارات","Cortile auto","Pátio para carros","Autoplaats","停车院"],"Terraza del salón":["Living room terrace","Wohnzimmerterrasse","Terrasse du salon","Терраса гостиной","شرفة الصالون","Terrazza del soggiorno","Terraço da sala","Terras woonkamer","客厅露台"],"Patio de servicio":["Service patio","Wirtschaftshof","Cour de service","Хозяйственный двор","فناء الخدمة","Cortile di servizio","Pátio de serviço","Dienstpatio","服务天井"],"Galería acristalada":["Glazed gallery","Wintergarten","Véranda","Застеклённая галерея","شرفة زجاجية","Veranda","Marquise","Serre","玻璃阳光房"],"Terraza con pérgola":["Terrace with pergola","Terrasse mit Pergola","Terrasse avec pergola","Терраса с перголой","شرفة مع برجولة","Terrazza con pergola","Terraço com pérgula","Terras met pergola","凉棚露台"],"Terraza de la piscina":["Pool deck","Poolterrasse","Terrasse de la piscine","Терраса у бассейна","شرفة المسبح","Terrazza della piscina","Terraço da piscina","Zwembadterras","泳池露台"],"Galería":["Gallery","Galerie","Galerie","Галерея","الرواق العلوي","Galleria","Galeria","Galerij","走廊"],"Despacho":["Study","Arbeitszimmer","Bureau","Кабинет","مكتب","Studio","Escritório","Werkkamer","书房"],"Dormitorio de matrimonio":["Master bedroom","Elternschlafzimmer","Suite parentale","Хозяйская спальня","غرفة النوم الكبرى","Camera matrimoniale","Suíte","Ouderslaapkamer","主人套房"],"Terraza de matrimonio":["Master terrace","Terrasse des Elternschlafzimmers","Terrasse de la suite","Терраса хозяйской спальни","شرفة الغرفة الكبرى","Terrazza della camera","Terraço da suíte","Terras ouderslaapkamer","主卧露台"],"Baño de matrimonio":["Master bathroom","Elternbad","Salle de bain de la suite","Хозяйская ванная","حمام الغرفة الكبرى","Bagno padronale","Casa de banho da suíte","Ouderbadkamer","主卧卫生间"],"Una al lado de otra":["Side by side","Nebeneinander","Côte à côte","Рядом","جنبًا إلى جنب","Affiancati","Lado a lado","Naast elkaar","并排"],"Una sobre otra":["Stacked","Übereinander","Superposés","Друг над другом","فوق بعضها","Sovrapposti","Sobrepostos","Boven elkaar","上下叠放"],"Separación":["Spacing","Abstand","Écart","Расстояние","التباعد","Distanza","Distância","Afstand","间距"],"Sala de estar":["Sitting room","Wohnstube","Petit salon","Гостиная","غرفة الجلوس","Soggiorno","Sala de estar","Zitkamer","起居室"],"Planta segunda":["Second floor","Zweites Obergeschoss","Deuxième étage","Третий этаж","الطابق الثاني","Secondo piano","Segundo andar","Tweede verdieping","三楼"],"Local":["Commercial space","Gewerberaum","Local commercial","Коммерческое помещение","محل تجاري","Locale commerciale","Espaço comercial","Bedrijfsruimte","商铺"],"Dormitorio principal":["Main bedroom","Hauptschlafzimmer","Chambre principale","Главная спальня","غرفة النوم الرئيسية","Camera principale","Quarto principal","Hoofdslaapkamer","主卧"],"Jardín":["Garden","Garten","Jardin","Сад","حديقة","Giardino","Jardim","Tuin","花园"],"Planta de garaje":["Garage floor","Garagenebene","Niveau du garage","Гаражный этаж","طابق المرآب","Piano garage","Piso da garagem","Garageverdieping","车库层"],"Planta principal":["Main floor","Hauptetage","Niveau principal","Основной этаж","الطابق الرئيسي","Piano principale","Piso principal","Hoofdverdieping","主层"],"Porche":["Porch","Veranda","Porche","Крыльцо","رواق","Portico","Alpendre","Veranda","门廊"],"Escalera":["Stairs","Treppe","Escalier","Лестница","الدرج","Scala","Escada","Trap","楼梯"],"Todas las plantas":["All floors","Alle Etagen","Tous les niveaux","Все этажи","كل الطوابق","Tutti i piani","Todos os pisos","Alle verdiepingen","全部楼层"],"Planta de entrada":["Entrance floor","Eingangsebene","Niveau d’entrée","Входной этаж","طابق المدخل","Piano d’ingresso","Piso de entrada","Entreeverdieping","入户层"],"Planta alta":["Upper floor","Obergeschoss","Étage supérieur","Верхний этаж","الطابق العلوي","Piano superiore","Piso superior","Bovenverdieping","上层"],"Plantas":["Floors","Etagen","Niveaux","Этажи","الطوابق","Piani","Pisos","Verdiepingen","楼层"],"Distribuidor":["Hallway","Flur","Dégagement","Холл","موزّع","Disimpegno","Hall","Overloop","过道"],"Trastero":["Storage","Abstellraum","Rangement","Кладовая","مخزن","Ripostiglio","Arrumos","Berging","储藏室"],"Aseo":["Toilet","Gäste-WC","Toilettes","Туалет","مرحاض","Bagno di servizio","Lavabo","Toilet","卫生间"],"Comedor":["Dining room","Esszimmer","Salle à manger","Столовая","غرفة الطعام","Sala da pranzo","Sala de jantar","Eetkamer","餐厅"],"Vestidor":["Dressing room","Ankleide","Dressing","Гардеробная","غرفة الملابس","Cabina armadio","Closet","Inloopkast","衣帽间"],"Despensa":["Pantry","Speisekammer","Cellier","Кладовая","خزانة المؤن","Dispensa","Despensa","Voorraadkast","食品储藏室"],"Balcón":["Balcony","Balkon","Balcon","Балкон","شرفة","Balcone","Varanda","Balkon","阳台"],"Plano 3D":["3D plan","3D-Grundriss","Plan 3D","3D-план","مخطط ثلاثي الأبعاد","Planimetria 3D","Planta 3D","3D-plattegrond","3D平面图"],"Arrastra para girar":["Drag to rotate","Zum Drehen ziehen","Faites glisser pour tourner","Потяните, чтобы повернуть","اسحب للتدوير","Trascina per ruotare","Arraste para rodar","Sleep om te draaien","拖动旋转"],"Acercar":["Zoom in","Vergrößern","Zoom avant","Приблизить","تكبير","Ingrandisci","Aproximar","Inzoomen","放大"],"Alejar":["Zoom out","Verkleinern","Zoom arrière","Отдалить","تصغير","Riduci","Afastar","Uitzoomen","缩小"],"Girar solo":["Auto-rotate","Automatisch drehen","Rotation auto","Автоповорот","دوران تلقائي","Rotazione auto","Rodar sozinho","Automatisch draaien","自动旋转"],"Parar giro":["Stop","Anhalten","Arrêter","Остановить","إيقاف","Ferma","Parar","Stoppen","停止旋转"],"2 ejes":["2 axes","2 Achsen","2 axes","2 оси","محوران","2 assi","2 eixos","2 assen","2轴"],"3 ejes":["3 axes","3 Achsen","3 axes","3 оси","3 محاور","3 assi","3 eixos","3 assen","3轴"],"Girar":["Rotate","Drehen","Tourner","Поворот","تدوير","Ruota","Rodar","Draaien","旋转"],"Inclinar":["Tilt","Neigen","Incliner","Наклон","إمالة","Inclina","Inclinar","Kantelen","倾斜"],"Ladear":["Roll","Kippen","Pencher","Крен","ميل جانبي","Rolla","Tombar","Rollen","侧倾"],"Desde arriba":["From above","Von oben","Vue de dessus","Сверху","من الأعلى","Dall'alto","De cima","Van boven","俯视"],"Colocar":["Reset","Zurücksetzen","Réinitialiser","Сбросить","إعادة الوضع","Ripristina","Repor","Herstellen","复位"],"Nombres":["Names","Namen","Noms","Названия","الأسماء","Nomi","Nomes","Namen","名称"],"Con muebles":["Furniture","Mit Möbeln","Avec meubles","С мебелью","مع الأثاث","Con mobili","Com móveis","Met meubels","有家具"],"Sin muebles":["No furniture","Ohne Möbel","Sans meubles","Без мебели","بدون أثاث","Senza mobili","Sem móveis","Zonder meubels","无家具"],"Con medidas":["Sizes","Mit Maßen","Avec mesures","С размерами","مع المقاسات","Con misure","Com medidas","Met maten","有尺寸"],"Sin medidas":["No sizes","Ohne Maße","Sans mesures","Без размеров","بدون مقاسات","Senza misure","Sem medidas","Zonder maten","无尺寸"],"Más botones":["More buttons","Mehr Tasten","Plus de boutons","Ещё кнопки","المزيد من الأزرار","Altri pulsanti","Mais botões","Meer knoppen","更多按钮"],"Menos botones":["Fewer buttons","Weniger Tasten","Moins de boutons","Меньше кнопок","أزرار أقل","Meno pulsanti","Menos botões","Minder knoppen","收起按钮"],"Paredes bajas":["Low walls","Niedrige Wände","Murs bas","Низкие стены","جدران منخفضة","Pareti basse","Paredes baixas","Lage muren","矮墙"],"Paredes altas":["Full walls","Hohe Wände","Murs hauts","Высокие стены","جدران كاملة","Pareti alte","Paredes altas","Hoge muren","高墙"],"Casa entera":["Whole house","Ganzes Haus","Maison entière","Весь дом","المنزل كاملاً","Casa intera","Casa inteira","Hele woning","整栋房屋"],"Separar plantas":["Split floors","Etagen trennen","Séparer les étages","Разделить этажи","فصل الطوابق","Separa i piani","Separar pisos","Verdiepingen los","分开楼层"],"Planta baja":["Ground floor","Erdgeschoss","Rez-de-chaussée","Первый этаж","الطابق الأرضي","Piano terra","Rés do chão","Begane grond","底层"],"Planta primera":["First floor","Obergeschoss","Premier étage","Второй этаж","الطابق الأول","Primo piano","Primeiro andar","Eerste verdieping","二层"],"Plano":["Plan","Grundriss","Plan","План","المخطط","Pianta","Planta","Plattegrond","平面图"],"Como está":["As it is","Ist-Zustand","État actuel","Как есть","كما هو","Com'è ora","Como está","Zoals het is","现状"],"Redecora":["Redecorate","Umgestalten","Redécorer","Новый стиль","أعد الديكور","Ridecora","Redecore","Herinrichten","换风格"],"Nórdico":["Nordic","Skandinavisch","Scandinave","Скандинавский","إسكندنافي","Nordico","Nórdico","Scandinavisch","北欧"],"Mediterráneo":["Mediterranean","Mediterran","Méditerranéen","Средиземноморский","متوسطي","Mediterraneo","Mediterrânico","Mediterraan","地中海"],"Lujo":["Luxury","Luxus","Luxe","Люкс","فاخر","Lusso","Luxo","Luxe","奢华"],"Salón":["Living room","Wohnzimmer","Séjour","Гостиная","غرفة المعيشة","Soggiorno","Sala","Woonkamer","客厅"],"Cocina":["Kitchen","Küche","Cuisine","Кухня","المطبخ","Cucina","Cozinha","Keuken","厨房"],"Lavadero":["Laundry","Waschraum","Buanderie","Прачечная","غرفة الغسيل","Lavanderia","Lavandaria","Wasruimte","洗衣间"],"Recibidor":["Hall","Diele","Entrée","Прихожая","المدخل","Ingresso","Entrada","Hal","门厅"],"Pasillo":["Corridor","Flur","Couloir","Коридор","الممر","Corridoio","Corredor","Gang","走廊"],"Baño":["Bathroom","Bad","Salle de bain","Ванная","الحمام","Bagno","Casa de banho","Badkamer","浴室"],"Terraza":["Terrace","Terrasse","Terrasse","Терраса","الشرفة","Terrazza","Terraço","Terras","露台"],"Dormitorio":["Bedroom","Schlafzimmer","Chambre","Спальня","غرفة نوم","Camera","Quarto","Slaapkamer","卧室"],"Vivienda":["Home","Wohnung","Habitation","Жильё","السكن","Abitazione","Habitação","Woning","住宅"],"Garaje":["Garage","Garage","Garage","Гараж","المرآب","Garage","Garagem","Garage","车库"],"Patio delantero":["Front patio","Vorderer Hof","Patio avant","Передний двор","الفناء الأمامي","Patio anteriore","Pátio da frente","Voorpatio","前院"],"Patio trasero":["Back patio","Hinterer Hof","Patio arrière","Задний двор","الفناء الخلفي","Patio posteriore","Pátio traseiro","Achterpatio","后院"],"Patio":["Patio","Hof","Patio","Двор","الفناء","Patio","Pátio","Patio","院子"],"Fachada":["Front","Fassade","Façade","Фасад","الواجهة","Facciata","Fachada","Gevel","正面"],"Fondo":["Depth","Tiefe","Profondeur","Глубина","العمق","Profondità","Profundidade","Diepte","进深"],"Norte":["North","Norden","Nord","Север","الشمال","Nord","Norte","Noord","北"],"Propuesta de decoración":["Decoration idea","Einrichtungsvorschlag","Proposition de décoration","Вариант оформления","اقتراح ديكور","Proposta d'arredo","Proposta de decoração","Inrichtingsvoorstel","装修建议"],"No está a escala. Las alturas y los muebles son supuestos.":["Not to scale. Heights and furniture are assumed.","Nicht maßstabsgetreu. Höhen und Möbel sind angenommen.","Pas à l'échelle. Les hauteurs et les meubles sont supposés.","Не в масштабе. Высота и мебель условные.","ليس بمقياس رسم. الارتفاعات والأثاث افتراضية.","Non in scala. Altezze e mobili sono ipotetici.","Não está à escala. As alturas e os móveis são supostos.","Niet op schaal. Hoogtes en meubels zijn aangenomen.","未按比例绘制，高度和家具均为假设。"],"Muebles y colores aproximados a los del tour virtual; pueden no estar incluidos. No está a escala.":["Furniture and colours approximate the virtual tour and may not be included. Not to scale.","Möbel und Farben sind dem virtuellen Rundgang nachempfunden und eventuell nicht enthalten. Nicht maßstabsgetreu.","Meubles et couleurs proches de la visite virtuelle ; ils peuvent ne pas être inclus. Pas à l'échelle.","Мебель и цвета приближены к виртуальному туру и могут не входить в стоимость. Не в масштабе.","الأثاث والألوان مقاربة للجولة الافتراضية وقد لا تكون مشمولة. ليس بمقياس رسم.","Mobili e colori simili a quelli del tour virtuale; potrebbero non essere inclusi. Non in scala.","Móveis e cores aproximados aos da visita virtual; podem não estar incluídos. Não está à escala.","Meubels en kleuren lijken op die in de virtuele tour en zijn mogelijk niet inbegrepen. Niet op schaal.","家具和颜色参照虚拟看房，可能不包含在内。未按比例绘制。"],"Es una propuesta de decoración, no el estado real de la vivienda. No está a escala.":["This is a decoration idea, not the current state of the home. Not to scale.","Dies ist ein Einrichtungsvorschlag, nicht der tatsächliche Zustand. Nicht maßstabsgetreu.","Ceci est une proposition de décoration, pas l'état réel du logement. Pas à l'échelle.","Это вариант оформления, а не реальное состояние жилья. Не в масштабе.","هذا اقتراح ديكور وليس الحالة الفعلية للمسكن. ليس بمقياس رسم.","È una proposta d'arredo, non lo stato reale della casa. Non in scala.","É uma proposta de decoração, não o estado real da casa. Não está à escala.","Dit is een inrichtingsvoorstel, niet de werkelijke staat van de woning. Niet op schaal.","这是装修建议，并非房屋实际状况。未按比例绘制。"],"Medidas aproximadas; pueden variar respecto a las reales.":["Approximate sizes; actual ones may vary.","Ungefähre Maße; Abweichungen möglich.","Mesures approximatives, pouvant différer de la réalité.","Размеры приблизительные и могут отличаться от реальных.","المقاسات تقريبية وقد تختلف عن الفعلية.","Misure approssimative; possono variare rispetto a quelle reali.","Medidas aproximadas; podem variar em relação às reais.","Maten bij benadering; de werkelijke kunnen afwijken.","尺寸为近似值，可能与实际不同。"],"Plano orientativo, no profesional: solo para conocer la distribución.":["Indicative plan, not a professional survey: only to show the layout.","Grundriss zur Orientierung, nicht professionell erstellt: Er zeigt nur die Aufteilung.","Plan indicatif, non professionnel : il sert seulement à montrer la distribution.","План ориентировочный, не профессиональный: он показывает только расположение комнат.","مخطط تقريبي غير احترافي، الغرض منه معرفة توزيع الغرف فقط.","Planimetria indicativa, non professionale: serve solo a conoscere la distribuzione.","Planta indicativa, não profissional: serve apenas para conhecer a distribuição.","Indicatieve plattegrond, niet door een vakman gemaakt: alleen om de indeling te tonen.","示意平面图，非专业测绘，仅供了解布局。"]};
+const tr = t => { if (IDI < 0 || !t) return t; if (TEXTOS[t]) return TEXTOS[t][IDI]; const m = t.match(/^(.+?) (\d.*)$/); return m && TEXTOS[m[1]] ? TEXTOS[m[1]][IDI] + ' ' + m[2] : t; };
+// Datos de la casa. Los escribe generar.js; el resto de la página es igual para todas.
+const CASA = {"tipo":"solar","lugar":"El Parador, Roquetas de Mar","ref":"RMI00073","aviso":"Plano orientativo, no profesional: solo para hacerse una idea del terreno. Medidas aproximadas; pueden variar respecto a las reales. Las alturas de los edificios vecinos son supuestas.","modos":[{"id":"solar","nombre":"El solar","aviso":"Plano orientativo, no profesional: solo para hacerse una idea del terreno. Medidas aproximadas; pueden variar respecto a las reales. Las alturas de los edificios vecinos son supuestas.","giro":[0.42,0.86],"marco":[-3,-19,15,5,3]},{"id":"edificio","nombre":"El edificio","rotulo":"Según anteproyecto de 2007","aviso":"Plano orientativo, no profesional: solo para hacerse una idea del terreno. Edificio dibujado a partir de un anteproyecto de 2007: 9 viviendas y 6 plazas de garaje. Hay que confirmar con el Ayuntamiento qué se permite construir hoy.","giro":[-0.6,0.42],"marco":[-3,-18,15,4,18]}],"solar":[{"k":"losa","p":[[-13,0],[21,0],[21,2],[-13,2]],"h":0.02,"g":0.25,"s":{"dibujo":"losa","colores":["#c9cbcf","#c4c6cb"],"junta":"#b2b5bb","n":5},"c":"#aeb1b8"},{"k":"losa","p":[[-13,2],[21,2],[21,9],[-13,9]],"h":-0.1,"g":0.2,"s":{"dibujo":"losa","colores":["#7d828b"],"junta":"#7d828b","n":1,"vetas":"rgba(60,64,72,.18)"},"c":"#6c7078"},{"k":"losa","p":[[-13,9],[21,9],[21,10.6],[-13,10.6]],"h":0.02,"g":0.25,"s":{"dibujo":"losa","colores":["#c9cbcf","#c4c6cb"],"junta":"#b2b5bb","n":5},"c":"#aeb1b8"},{"k":"losa","p":[[0,0],[0,-17.97],[12.2,-15.15],[12.2,0]],"h":0,"g":0.3,"s":{"dibujo":"losa","colores":["#b99f7c"],"junta":"#b99f7c","n":1,"vetas":"rgba(110,84,52,.35)"},"c":"#8f7757","en":["solar"]},{"k":"prisma","p":[[-12.1,0],[-0.1,0],[-0.1,-17.9],[-9.8,-20.1],[-12.1,-10]],"alto":3.2,"c":"#dadce1"},{"k":"tejado","p":[-11.8,-6.5,-0.4,-0.3],"z":3.2,"alto":1.2,"eje":"x","c":"#c79a7f"},{"k":"prisma","p":[[12.3,0],[19.9,0],[21,-2],[21,-17.4],[18.2,-22],[12.3,-15.2]],"alto":12.6,"c":"#dadce1"},{"k":"prisma","p":[[13,-1],[19.4,-1],[20,-3],[20,-16],[13,-14]],"z":12.6,"alto":0.5,"c":"#cfd2d9"},{"k":"prisma","p":[[-9.8,-20.15],[0,-18.05],[4.6,-17],[4.6,-20],[8.1,-19.2],[8.1,-16.15],[12.2,-15.2],[17.7,-24.9],[17,-27],[-9.6,-27]],"alto":13,"c":"#dadce1"},{"k":"huecos","a":[4.6,-20],"b":[8.1,-19.2],"l":[[1.2,2.3,4.2,5.4,"ventana"],[1.2,2.3,7.2,8.4,"ventana"],[1.2,2.3,10.2,11.399999999999999,"ventana"]]},{"k":"muro","p":[[0.1,-0.1],[7.2,-0.1]],"alto":2,"c":"#a9a299","en":["solar"]},{"k":"muro","p":[[8.2,-0.1],[12.1,-0.1]],"alto":2,"c":"#a9a299","en":["solar"]},{"k":"huecos","a":[7.3,-0.05],"b":[8.1,-0.05],"l":[[0,0.8,0,2,"puerta","#d8c3a8"]],"en":["solar"]},{"k":"poste","x":0.4,"y":-0.25,"alto":3.6,"c":"#8d9097","en":["solar"]},{"k":"poste","x":3.2,"y":-0.25,"alto":3.6,"c":"#8d9097","en":["solar"]},{"k":"poste","x":6.6,"y":-0.25,"alto":3.6,"c":"#8d9097","en":["solar"]},{"k":"poste","x":9.2,"y":-0.25,"alto":3.6,"c":"#8d9097","en":["solar"]},{"k":"poste","x":11.8,"y":-0.25,"alto":3.6,"c":"#8d9097","en":["solar"]},{"k":"mata","x":1,"y":-15.6,"r":0.4,"c":"#8d9a5a","en":["solar"]},{"k":"mata","x":2.2,"y":-16.3,"r":0.3,"c":"#a39c5c","en":["solar"]},{"k":"mata","x":10.9,"y":-13.6,"r":0.35,"c":"#8d9a5a","en":["solar"]},{"k":"mata","x":6,"y":-15.4,"r":0.25,"c":"#a39c5c","en":["solar"]},{"k":"mata","x":0.8,"y":-4,"r":0.3,"c":"#a39c5c","en":["solar"]},{"k":"mata","x":11.4,"y":-5,"r":0.28,"c":"#8d9a5a","en":["solar"]},{"k":"cota","a":[12.2,0],"b":[0,0],"sep":-2.6,"v":12.2,"en":["solar"]},{"k":"cota","a":[0,-17.97],"b":[0,0],"sep":-0.9,"v":17.9,"z":0.08,"en":["solar"]},{"k":"cota","a":[12.2,0],"b":[12.2,-15.15],"sep":-0.9,"v":15,"z":0.08,"en":["solar"]},{"k":"cota","a":[12.2,-15.15],"b":[0,-17.97],"sep":-0.9,"v":12.7,"z":0.08,"en":["solar"]},{"k":"texto","t":"Solar\n203 m²","x":6.1,"y":-8,"z":0.3,"en":["solar"]},{"k":"texto","t":"Calle","x":-9,"y":5.5,"z":0.1},{"k":"norte","x":-10.6,"y":4.2,"dir":[0.22,-0.97]},{"k":"persona","x":9.6,"y":1},{"k":"coche","x":1.5,"y":3.4,"giro":90,"c":"#c9ccd2"},{"k":"coche","x":15.5,"y":3.4,"giro":90,"c":"#6f7f95"},{"k":"farola","x":-1.6,"y":1.8,"brazo":-1.2},{"k":"losa","en":["edificio"],"p":[[3.46,-11.25],[3.46,-17.170393999999998],[8.75,-15.947875],[8.75,-11.25]],"h":0.05,"g":0.3,"s":{"dibujo":"losa","colores":["#dcd8d0","#d8d4cb"],"junta":"#c3beb4","n":2},"c":"#c9c5bc"},{"k":"prisma","en":["edificio"],"p":[[0,0],[0,-17.97],[3.46,-17.170393999999998],[3.46,-11.25],[8.75,-11.25],[8.75,-15.947875],[12.2,-15.15],[12.2,0]],"z":0,"alto":3,"c":"#f3efe6"},{"k":"prisma","en":["edificio"],"p":[[0,0],[0,-17.97],[3.46,-17.170393999999998],[3.46,-11.25],[8.75,-11.25],[8.75,-15.947875],[12.2,-15.15],[12.2,0]],"z":3,"alto":9,"c":"#f3efe6"},{"k":"prisma","en":["edificio"],"p":[[0,-2.7],[0,-17.97],[3.46,-17.170393999999998],[3.46,-11.25],[8.75,-11.25],[8.75,-15.947875],[12.2,-15.15],[12.2,-2.7]],"z":12,"alto":3,"c":"#f3efe6"},{"k":"caja","en":["edificio"],"p":[0,0,12.2,0.02],"z":2.97,"alto":0.05,"c":"#d3cdc0","borde":0},{"k":"caja","en":["edificio"],"p":[0,0,12.2,0.02],"z":5.97,"alto":0.05,"c":"#d3cdc0","borde":0},{"k":"caja","en":["edificio"],"p":[0,0,12.2,0.02],"z":8.97,"alto":0.05,"c":"#d3cdc0","borde":0},{"k":"caja","en":["edificio"],"p":[0,0,12.2,0.02],"z":11.97,"alto":0.05,"c":"#d3cdc0","borde":0},{"k":"caja","en":["edificio"],"p":[0,0,9,0.06],"z":0,"alto":0.95,"c":"#7e858f"},{"k":"caja","en":["edificio"],"p":[11.55,0,12.2,0.06],"z":0,"alto":0.95,"c":"#7e858f"},{"k":"huecos","en":["edificio"],"a":[0,0.02],"b":[12.2,0.02],"l":[[2.1,4.1,1,2.1,"lamas","#9aa0a8"],[4.1,6,1,2.1,"tapiado","#e9e6de"],[6.6,8,0.02,2.25,"ventana","#3d434d"],[9.1,11.5,0.02,2.3,"garaje","#8b9199"]]},{"k":"caja","en":["edificio"],"p":[6.4,0,8.2,0.9],"z":2.45,"alto":0.12,"c":"#3d434d"},{"k":"caja","en":["edificio"],"p":[2.22,0,5.31,0.64],"z":2.78,"alto":1.27,"c":"#7e858f"},{"k":"huecos","en":["edificio"],"a":[3.7649999999999997,0.62],"b":[5.31,0.62],"z":3,"l":[[0,1.545,1.05,2.05,"lamas","#c9ccd1"]]},{"k":"caja","en":["edificio"],"p":[3.7649999999999997,0,5.31,0.6],"z":4.05,"alto":1,"c":"#b9bdc4","borde":0},{"k":"huecos","en":["edificio"],"a":[2.22,0.02],"b":[3.7649999999999997,0.02],"z":3,"l":[[0.15,1.4,1.05,2.1,"ventana","#3d434d"]]},{"k":"caja","en":["edificio"],"p":[2.22,0,5.31,0.64],"z":5.05,"alto":0.73,"c":"#7e858f"},{"k":"caja","en":["edificio"],"p":[2.652,0.64,2.668,0.65],"z":2.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[3.092,0.64,3.108,0.65],"z":2.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[3.532,0.64,3.548,0.65],"z":2.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[3.9720000000000004,0.64,3.9880000000000004,0.65],"z":2.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[4.412,0.64,4.428,0.65],"z":2.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[4.852,0.64,4.868,0.65],"z":2.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[2.22,0.64,5.31,0.65],"z":3.4,"alto":0.016,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[2.22,0,5.31,0.64],"z":5.78,"alto":1.27,"c":"#7e858f"},{"k":"huecos","en":["edificio"],"a":[3.7649999999999997,0.62],"b":[5.31,0.62],"z":6,"l":[[0,1.545,1.05,2.05,"lamas","#c9ccd1"]]},{"k":"caja","en":["edificio"],"p":[3.7649999999999997,0,5.31,0.6],"z":7.05,"alto":1,"c":"#b9bdc4","borde":0},{"k":"huecos","en":["edificio"],"a":[2.22,0.02],"b":[3.7649999999999997,0.02],"z":6,"l":[[0.15,1.4,1.05,2.1,"ventana","#3d434d"]]},{"k":"caja","en":["edificio"],"p":[2.22,0,5.31,0.64],"z":8.05,"alto":0.73,"c":"#7e858f"},{"k":"caja","en":["edificio"],"p":[2.652,0.64,2.668,0.65],"z":5.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[3.092,0.64,3.108,0.65],"z":5.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[3.532,0.64,3.548,0.65],"z":5.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[3.9720000000000004,0.64,3.9880000000000004,0.65],"z":5.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[4.412,0.64,4.428,0.65],"z":5.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[4.852,0.64,4.868,0.65],"z":5.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[2.22,0.64,5.31,0.65],"z":6.4,"alto":0.016,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[2.22,0,5.31,0.64],"z":8.78,"alto":1.27,"c":"#7e858f"},{"k":"huecos","en":["edificio"],"a":[3.7649999999999997,0.62],"b":[5.31,0.62],"z":9,"l":[[0,1.545,1.05,2.05,"lamas","#c9ccd1"]]},{"k":"caja","en":["edificio"],"p":[3.7649999999999997,0,5.31,0.6],"z":10.05,"alto":1,"c":"#b9bdc4","borde":0},{"k":"huecos","en":["edificio"],"a":[2.22,0.02],"b":[3.7649999999999997,0.02],"z":9,"l":[[0.15,1.4,1.05,2.1,"ventana","#3d434d"]]},{"k":"caja","en":["edificio"],"p":[2.22,0,5.31,0.64],"z":11.05,"alto":1,"c":"#7e858f"},{"k":"caja","en":["edificio"],"p":[2.652,0.64,2.668,0.65],"z":8.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[3.092,0.64,3.108,0.65],"z":8.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[3.532,0.64,3.548,0.65],"z":8.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[3.9720000000000004,0.64,3.9880000000000004,0.65],"z":8.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[4.412,0.64,4.428,0.65],"z":8.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[4.852,0.64,4.868,0.65],"z":8.78,"alto":1.27,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[2.22,0.64,5.31,0.65],"z":9.4,"alto":0.016,"c":"#aab0b8","borde":0},{"k":"caja","en":["edificio"],"p":[6.87,0,9.96,0.64],"z":2.78,"alto":1.27,"c":"#f8f8f6"},{"k":"huecos","en":["edificio"],"a":[6.87,0.62],"b":[8.415000000000001,0.62],"z":3,"l":[[0,1.5450000000000008,1.05,2.05,"lamas","#c9ccd1"]]},{"k":"caja","en":["edificio"],"p":[6.87,0,8.415000000000001,0.6],"z":4.05,"alto":1,"c":"#b9bdc4","borde":0},{"k":"huecos","en":["edificio"],"a":[8.415000000000001,0.02],"b":[9.96,0.02],"z":3,"l":[[0.15,1.4,1.05,2.1,"ventana","#3d434d"]]},{"k":"caja","en":["edificio"],"p":[6.87,0,9.96,0.64],"z":5.05,"alto":0.73,"c":"#f8f8f6"},{"k":"caja","en":["edificio"],"p":[7.3020000000000005,0.64,7.3180000000000005,0.65],"z":2.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[7.742,0.64,7.758,0.65],"z":2.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[8.182,0.64,8.197999999999999,0.65],"z":2.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[8.622000000000002,0.64,8.638,0.65],"z":2.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[9.062000000000001,0.64,9.078,0.65],"z":2.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[9.502,0.64,9.517999999999999,0.65],"z":2.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[6.87,0.64,9.96,0.65],"z":3.4,"alto":0.016,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[6.87,0,9.96,0.64],"z":5.78,"alto":1.27,"c":"#f8f8f6"},{"k":"huecos","en":["edificio"],"a":[6.87,0.62],"b":[8.415000000000001,0.62],"z":6,"l":[[0,1.5450000000000008,1.05,2.05,"lamas","#c9ccd1"]]},{"k":"caja","en":["edificio"],"p":[6.87,0,8.415000000000001,0.6],"z":7.05,"alto":1,"c":"#b9bdc4","borde":0},{"k":"huecos","en":["edificio"],"a":[8.415000000000001,0.02],"b":[9.96,0.02],"z":6,"l":[[0.15,1.4,1.05,2.1,"ventana","#3d434d"]]},{"k":"caja","en":["edificio"],"p":[6.87,0,9.96,0.64],"z":8.05,"alto":0.73,"c":"#f8f8f6"},{"k":"caja","en":["edificio"],"p":[7.3020000000000005,0.64,7.3180000000000005,0.65],"z":5.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[7.742,0.64,7.758,0.65],"z":5.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[8.182,0.64,8.197999999999999,0.65],"z":5.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[8.622000000000002,0.64,8.638,0.65],"z":5.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[9.062000000000001,0.64,9.078,0.65],"z":5.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[9.502,0.64,9.517999999999999,0.65],"z":5.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[6.87,0.64,9.96,0.65],"z":6.4,"alto":0.016,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[6.87,0,9.96,0.64],"z":8.78,"alto":1.27,"c":"#f8f8f6"},{"k":"huecos","en":["edificio"],"a":[6.87,0.62],"b":[8.415000000000001,0.62],"z":9,"l":[[0,1.5450000000000008,1.05,2.05,"lamas","#c9ccd1"]]},{"k":"caja","en":["edificio"],"p":[6.87,0,8.415000000000001,0.6],"z":10.05,"alto":1,"c":"#b9bdc4","borde":0},{"k":"huecos","en":["edificio"],"a":[8.415000000000001,0.02],"b":[9.96,0.02],"z":9,"l":[[0.15,1.4,1.05,2.1,"ventana","#3d434d"]]},{"k":"caja","en":["edificio"],"p":[6.87,0,9.96,0.64],"z":11.05,"alto":1,"c":"#f8f8f6"},{"k":"caja","en":["edificio"],"p":[7.3020000000000005,0.64,7.3180000000000005,0.65],"z":8.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[7.742,0.64,7.758,0.65],"z":8.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[8.182,0.64,8.197999999999999,0.65],"z":8.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[8.622000000000002,0.64,8.638,0.65],"z":8.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[9.062000000000001,0.64,9.078,0.65],"z":8.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[9.502,0.64,9.517999999999999,0.65],"z":8.78,"alto":1.27,"c":"#d5d7da","borde":0},{"k":"caja","en":["edificio"],"p":[6.87,0.64,9.96,0.65],"z":9.4,"alto":0.016,"c":"#d5d7da","borde":0},{"k":"losa","en":["edificio"],"p":[[0.15,-2.7],[12.05,-2.7],[12.05,-0.1],[0.15,-0.1]],"h":12.06,"g":0.05,"s":{"dibujo":"losa","colores":["#dcd8d0","#d8d4cb"],"junta":"#c3beb4","n":2},"c":"#c9c5bc"},{"k":"caja","en":["edificio"],"p":[0,-2.7,0.18,0],"z":12,"alto":3,"c":"#f3efe6"},{"k":"caja","en":["edificio"],"p":[12.02,-2.7,12.2,0],"z":12,"alto":3,"c":"#f3efe6"},{"k":"caja","en":["edificio"],"p":[6,-2.7,6.18,0],"z":12,"alto":2.4,"c":"#f3efe6"},{"k":"reja","en":["edificio"],"p":[[0.18,-0.08],[6,-0.08]],"z":12.05,"alto":1.05,"vidrio":1},{"k":"reja","en":["edificio"],"p":[[6.18,-0.08],[12.02,-0.08]],"z":12.05,"alto":1.05,"vidrio":1},{"k":"huecos","en":["edificio"],"a":[0,-2.68],"b":[12.2,-2.68],"z":12.05,"l":[[2.3,3.2,0,2.1,"ventana","#3d434d"],[3.5,4.5,1,2.1,"ventana","#3d434d"],[7.7,8.7,1,2.1,"ventana","#3d434d"],[9,9.9,0,2.1,"ventana","#3d434d"]]},{"k":"caja","en":["edificio"],"p":[0,-0.2,12.2,0],"z":15,"alto":0.25,"c":"#f3efe6"},{"k":"caja","en":["edificio"],"p":[0.44299999999999995,-2.7,0.503,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[0.736,-2.7,0.796,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[1.029,-2.7,1.089,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[1.3219999999999998,-2.7,1.382,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[1.6149999999999998,-2.7,1.6749999999999998,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[1.908,-2.7,1.968,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[2.201,-2.7,2.2609999999999997,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[2.494,-2.7,2.554,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[2.7870000000000004,-2.7,2.847,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[3.08,-2.7,3.1399999999999997,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[3.373,-2.7,3.433,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[3.6660000000000004,-2.7,3.726,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[3.959,-2.7,4.019,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[4.251999999999999,-2.7,4.311999999999999,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[4.544999999999999,-2.7,4.6049999999999995,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[4.837999999999999,-2.7,4.898,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[5.130999999999999,-2.7,5.191,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[5.4239999999999995,-2.7,5.484,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[5.716999999999999,-2.7,5.776999999999999,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[6.009999999999999,-2.7,6.069999999999999,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[6.302999999999999,-2.7,6.3629999999999995,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[6.595999999999999,-2.7,6.656,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[6.888999999999999,-2.7,6.949,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[7.1819999999999995,-2.7,7.242,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[7.474999999999999,-2.7,7.534999999999999,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[7.767999999999999,-2.7,7.827999999999999,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[8.061,-2.7,8.120999999999999,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[8.354,-2.7,8.413999999999998,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[8.647,-2.7,8.706999999999999,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[8.94,-2.7,8.999999999999998,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[9.233,-2.7,9.293,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[9.526,-2.7,9.585999999999999,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[9.818999999999999,-2.7,9.878999999999998,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[10.112,-2.7,10.171999999999999,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[10.405,-2.7,10.464999999999998,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[10.698,-2.7,10.758,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[10.991,-2.7,11.050999999999998,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[11.283999999999999,-2.7,11.343999999999998,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[11.577,-2.7,11.636999999999999,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"caja","en":["edificio"],"p":[11.87,-2.7,11.929999999999998,-0.2],"z":15.05,"alto":0.16,"c":"#e7e2d6","borde":0},{"k":"mata","en":["edificio"],"x":1.6,"y":-0.7,"r":0.35,"z":12.06},{"k":"mata","en":["edificio"],"x":10.6,"y":-0.7,"r":0.35,"z":12.06},{"k":"caja","en":["edificio"],"p":[4.2,-1.6,5.2,-0.8],"z":12.06,"alto":0.72,"c":"#c9a27a"},{"k":"caja","en":["edificio"],"p":[7,-1.6,8,-0.8],"z":12.06,"alto":0.72,"c":"#c9a27a"},{"k":"caja","en":["edificio"],"p":[0,-17.9,0.15,-2.7],"z":15,"alto":0.5,"c":"#f3efe6","borde":0},{"k":"caja","en":["edificio"],"p":[12.05,-15.1,12.2,-2.7],"z":15,"alto":0.5,"c":"#f3efe6","borde":0},{"k":"caja","en":["edificio"],"p":[3.31,-17.1,3.46,-11.1],"z":15,"alto":0.5,"c":"#f3efe6","borde":0},{"k":"caja","en":["edificio"],"p":[8.75,-15.9,8.9,-11.1],"z":15,"alto":0.5,"c":"#f3efe6","borde":0},{"k":"caja","en":["edificio"],"p":[3.31,-11.25,8.9,-11.1],"z":15,"alto":0.5,"c":"#f3efe6","borde":0},{"k":"muro","en":["edificio"],"p":[[0.08,-17.871512],[3.4,-17.10426]],"z":15,"alto":0.5,"e":0.15,"c":"#f3efe6"},{"k":"muro","en":["edificio"],"p":[[8.8,-15.856319999999998],[12.1,-15.093689999999999]],"z":15,"alto":0.5,"e":0.15,"c":"#f3efe6"},{"k":"caja","en":["edificio"],"p":[0,-2.85,12.2,-2.7],"z":15,"alto":0.5,"c":"#f3efe6","borde":0},{"k":"prisma","en":["edificio"],"p":[[4.78,-11.2],[7.9,-11.2],[7.9,-3.15],[4.78,-3.15]],"z":15,"alto":2.6,"c":"#f3efe6"},{"k":"prisma","en":["edificio"],"p":[[4.68,-11.3],[8,-11.3],[8,-3.05],[4.68,-3.05]],"z":17.6,"alto":0.16,"c":"#d3cdc0"},{"k":"huecos","en":["edificio"],"a":[7.92,-5.2],"b":[7.92,-7],"z":15,"l":[[0,0.8,0,2,"puerta","#8b9199"]]},{"k":"caja","en":["edificio"],"p":[2.9,-5.6,3.5999999999999996,-4.9],"z":15,"alto":2.9,"c":"#f3efe6"},{"k":"caja","en":["edificio"],"p":[2.85,-5.65,3.65,-4.85],"z":17.9,"alto":0.3,"c":"#b3b7be"},{"k":"caja","en":["edificio"],"p":[9.5,-5.6,10.2,-4.9],"z":15,"alto":2.9,"c":"#f3efe6"},{"k":"caja","en":["edificio"],"p":[9.45,-5.65,10.25,-4.85],"z":17.9,"alto":0.3,"c":"#b3b7be"},{"k":"caja","en":["edificio"],"p":[0.7,-13.6,1.7,-12.5],"z":15.25,"alto":0.07,"c":"#28406b"},{"k":"caja","en":["edificio"],"p":[1.8,-13.6,2.8,-12.5],"z":15.25,"alto":0.07,"c":"#28406b"},{"k":"caja","en":["edificio"],"p":[0.7,-12,1.7,-10.9],"z":15.25,"alto":0.07,"c":"#28406b"},{"k":"caja","en":["edificio"],"p":[1.8,-12,2.8,-10.9],"z":15.25,"alto":0.07,"c":"#28406b"},{"k":"caja","en":["edificio"],"p":[0.7,-10.4,1.7,-9.3],"z":15.25,"alto":0.07,"c":"#28406b"},{"k":"caja","en":["edificio"],"p":[1.8,-10.4,2.8,-9.3],"z":15.25,"alto":0.07,"c":"#28406b"},{"k":"caja","en":["edificio"],"p":[0.7,-8.8,1.7,-7.700000000000001],"z":15.25,"alto":0.07,"c":"#28406b"},{"k":"caja","en":["edificio"],"p":[1.8,-8.8,2.8,-7.700000000000001],"z":15.25,"alto":0.07,"c":"#28406b"},{"k":"caja","en":["edificio"],"p":[9.8,-13,10.8,-12.4],"z":15,"alto":0.8,"c":"#c9ccd1"},{"k":"caja","en":["edificio"],"p":[9.8,-11.5,10.8,-10.9],"z":15,"alto":0.8,"c":"#c9ccd1"},{"k":"caja","en":["edificio"],"p":[9.8,-10,10.8,-9.4],"z":15,"alto":0.8,"c":"#c9ccd1"},{"k":"huecos","en":["edificio"],"a":[3.48,-11.3],"b":[3.48,-17],"z":0,"l":[[1.2,2.4,1,2.1,"ventana"],[4,5.2,1,2.1,"ventana"]]},{"k":"huecos","en":["edificio"],"a":[3.46,-11.27],"b":[8.75,-11.27],"z":0,"l":[]},{"k":"huecos","en":["edificio"],"a":[3.48,-11.3],"b":[3.48,-17],"z":3,"l":[[1.2,2.4,1,2.1,"ventana"],[4,5.2,1,2.1,"ventana"]]},{"k":"huecos","en":["edificio"],"a":[8.73,-15.9],"b":[8.73,-11.3],"z":3,"l":[[1.4,2.6,1,2.1,"ventana"]]},{"k":"huecos","en":["edificio"],"a":[3.46,-11.27],"b":[8.75,-11.27],"z":3,"l":[]},{"k":"huecos","en":["edificio"],"a":[3.48,-11.3],"b":[3.48,-17],"z":6,"l":[[1.2,2.4,1,2.1,"ventana"],[4,5.2,1,2.1,"ventana"]]},{"k":"huecos","en":["edificio"],"a":[8.73,-15.9],"b":[8.73,-11.3],"z":6,"l":[[1.4,2.6,1,2.1,"ventana"]]},{"k":"huecos","en":["edificio"],"a":[3.46,-11.27],"b":[8.75,-11.27],"z":6,"l":[]},{"k":"huecos","en":["edificio"],"a":[3.48,-11.3],"b":[3.48,-17],"z":9,"l":[[1.2,2.4,1,2.1,"ventana"],[4,5.2,1,2.1,"ventana"]]},{"k":"huecos","en":["edificio"],"a":[8.73,-15.9],"b":[8.73,-11.3],"z":9,"l":[[1.4,2.6,1,2.1,"ventana"]]},{"k":"huecos","en":["edificio"],"a":[3.46,-11.27],"b":[8.75,-11.27],"z":9,"l":[]},{"k":"huecos","en":["edificio"],"a":[3.48,-11.3],"b":[3.48,-17],"z":12,"l":[[1.2,2.4,1,2.1,"ventana"],[4,5.2,1,2.1,"ventana"]]},{"k":"huecos","en":["edificio"],"a":[8.73,-15.9],"b":[8.73,-11.3],"z":12,"l":[[1.4,2.6,1,2.1,"ventana"]]},{"k":"huecos","en":["edificio"],"a":[3.46,-11.27],"b":[8.75,-11.27],"z":12,"l":[]},{"k":"coche","x":10.3,"y":4.6,"giro":0,"c":"#3a4a63","en":["edificio"]},{"k":"texto","en":["edificio"],"t":"Ático con terraza","x":2.2,"y":-1,"z":14.2},{"k":"texto","en":["edificio"],"t":"3 plantas de viviendas","x":6.1,"y":0.7,"z":7.4},{"k":"texto","en":["edificio"],"t":"Portal","x":7.3,"y":0.9,"z":2.8},{"k":"texto","en":["edificio"],"t":"Entrada al garaje","x":10.6,"y":0.4,"z":2.7},{"k":"cota","en":["edificio"],"a":[-0.05,0.1],"b":[12.2,0.1],"sep":1.5,"v":12.2}],"marco":[-3,-19,15,5,3],"giro":[-0.55,0.62],"enlace":{"texto":"Ver las plantas por dentro","url":"plantas.html"}}, BASE = {...CASA}, MODOS = CASA.modos || [];   // cada modo (plano, como está, estilos) cambia muebles, suelos, paredes y colores
+
+const $ = id => document.getElementById(id), V = (x,y,z) => new THREE.Vector3(x,y,z);
+const ALTO = CASA.alto || 3, LOSA = .15, MURO = .2;
+const C = {muro:0xf0dcb8, corte:0xfffaf0, techo:0xe2cfae, vivienda:0xd9a877, garaje:0x9aa3b5, patio:0xc4b494, base:0x6c7280, negro:0x22252e,
+  puerta:0xffffff, vidrio:0x8fc7ea, madera:0x9a6b43, tela:0x5f7fa8, blanco:0xffffff, gris:0x7b8190, verde:0x4f8f45, bano:0xcfe3ea, baldosa:0xe9e0cf, terraza:0xc4b494,
+  pared:0xf5f3ef, canto:0x3d424e, roble:0xc9a27a, nogal:0x7d5a41, lino:0xcfc8bc, sofa:0xb8b0a3, petroleo:0x3f6066, alfombra:0xe4dfd5, carbon:0x2f333b, laca:0xf0eee9, piedra:0xdcd9d3, inox:0xb4b9bf, barro:0xb9805f, hoja:0x5f8a5a, hoja2:0x7ea36f, cristal:0xa9d3e6,
+  agua:0x4fb3cf, coche:0x3a4048, tronco:0x7b5c40, seto:0x5c8650, madera_ext:0x8d6f52, tapete:0x2f6a57, puerta_int:0xc9a27a, frente:0xf0eee9, encimera:0xdcd9d3, electro:0xf0eee9, marco:0xc9a27a, armario:0xf0eee9, cabecero:0xcfc8bc, colcha:0xcfc8bc, manta:0x3f6066, mesa:0xc9a27a, silla:0xcfc8bc, baranda:0x2f333b, peto:0xf5f3ef};
+const C0 = {...C}; let modo = null;
+function ponerModo(id){ modo = MODOS.find(m => m.id === id) || MODOS[0] || null; for (const k of ['muebles','suelos','paredes','colores','aviso','peto','cocina_muebles']) CASA[k] = modo?.[k] ?? BASE[k];
+  for (const k in C) if (!(k in C0)) delete C[k];
+  Object.assign(C, C0); for (const k in CASA.colores || {}) C[k] = parseInt(CASA.colores[k].slice(1), 16); }
+ponerModo(new URLSearchParams(location.search).get('modo'));
+const mats = {}, mat = c => mats[c] ||= new THREE.MeshLambertMaterial({color:new THREE.Color(c).convertSRGBToLinear(), side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1});
+for (const c of ['cristal']) mats[C[c]] = new THREE.MeshLambertMaterial({color:new THREE.Color(C[c]).convertSRGBToLinear(), side:THREE.DoubleSide, transparent:true, opacity:.5, depthWrite:false});
+const linea = new THREE.LineBasicMaterial({color:0x0c0f24, transparent:true, opacity:.55});
+let cuerpo, rotulos = [], muebles = [], conMuebles = true;
+const enTour = new URLSearchParams(location.search).has('tour') && parent !== window;   // abierto dentro del tour: cada nombre lleva a su foto 360
+
+function pieza(geo, color, padre, borde = true){
+  const m = new THREE.Mesh(geo, mat(color)); m.castShadow = m.receiveShadow = color !== C.cristal; padre.add(m);
+  if (borde) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), linea));
+  return m;
+}
+// caja por esquinas: x e z en planta, y en altura
+function caja(x1,z1,x2,z2,y,alto,color,padre,borde){
+  const g = new THREE.BoxGeometry(x2-x1, alto, z2-z1); g.translate((x1+x2)/2, y+alto/2, (z1+z2)/2);
+  return pieza(g, color, padre, borde);
+}
+// caja de esquinas redondas y canto suave, para los muebles
+function suave(x1,z1,x2,z2,y,alto,color,padre,radio = .06){
+  const w = x2-x1, d = z2-z1, b = Math.min(.025, alto/3), R = Math.max(.001, Math.min(radio, w/2-b-.001, d/2-b-.001)), f = new THREE.Shape(), X = w/2-b, Y = d/2-b;
+  f.moveTo(-X+R,-Y); f.lineTo(X-R,-Y); f.absarc(X-R,-Y+R,R,-Math.PI/2,0); f.lineTo(X,Y-R); f.absarc(X-R,Y-R,R,0,Math.PI/2); f.lineTo(-X+R,Y); f.absarc(-X+R,Y-R,R,Math.PI/2,Math.PI); f.lineTo(-X,-Y+R); f.absarc(-X+R,-Y+R,R,Math.PI,Math.PI*1.5);
+  const g = new THREE.ExtrudeGeometry(f, {depth:Math.max(.001, alto-2*b), bevelThickness:b, bevelSize:b, bevelSegments:2, curveSegments:6}); g.rotateX(-Math.PI/2); g.translate((x1+x2)/2, y+b, (z1+z2)/2);
+  return pieza(g, color, padre, false);
+}
+// suelos dibujados: tarima o baldosa, 2 x 2 m por repetición
+const dibujos = {};
+function suelos(pedido){       // nombre, o {dibujo:'tarima'|'losa', colores:[…], junta, n (losas en 2 m)}
+  const id = JSON.stringify(pedido), tipo = pedido.dibujo || pedido; if (dibujos[id]) return dibujos[id];
+  const l = document.createElement('canvas'); l.width = l.height = 512; const k = l.getContext('2d');
+  if (tipo === 'tarima'){ const t = pedido.colores || ['#d9b98f','#d3b185','#deC199','#cfab7e','#d7b58a'], j = pedido.junta || '#a9855b';
+    for (let i=0;i<10;i++){ const y = i*51.2, c = (i*197)%512; for (const [n,x] of [[0,c-512],[1,c-150],[2,c+212]]){ k.fillStyle = t[(i*3+n*2)%5]; k.fillRect(x,y,362,51.2); k.fillStyle = j; k.fillRect(x,y,1.5,51.2); } k.fillStyle = j; k.fillRect(0,y,512,1.5); } }
+  else { const [a,b,n] = {bano:['#dfe6e8','#c3ced2',4], baldosa:['#e8e4dc','#d0cabf',3.334], terraza:['#d3cabb','#b9ae9c',4], marmol:['#e9dccb','#cdbca6',4], cesped:['#5d8a48','#5d8a48',1], losa:[pedido.colores?.[0], pedido.junta, pedido.n || 4]}[tipo]; k.fillStyle = a; k.fillRect(0,0,512,512); k.fillStyle = b; const q = 512/Math.round(n); if (pedido.colores?.length > 1) for (let i=0;i<n;i++) for (let j=0;j<n;j++){ k.fillStyle = pedido.colores[(i*3+j*5+i*j)%pedido.colores.length]; k.fillRect(i*q,j*q,q,q); } k.fillStyle = b; for (let i=0;i<Math.round(n);i++){ k.fillRect(0,i*q,512,3); k.fillRect(i*q,0,3,512); }
+    if (tipo === 'marmol' || tipo === 'cesped' || pedido.vetas){ let z = 7; const az = () => (z = (z*16807)%2147483647)/2147483647;      // vetas o briznas, siempre iguales
+      if (tipo === 'cesped') for (let i=0;i<9000;i++){ k.fillStyle = ['#4f7b3c','#6b9a54','#567f42'][i%3]; k.fillRect(az()*512, az()*512, 2, 5); }
+      else { k.strokeStyle = pedido.vetas || 'rgba(178,146,112,.22)'; for (let i=0;i<46;i++){ const x = az()*512, y = az()*512; k.lineWidth = 1+az()*3; k.beginPath(); k.moveTo(x,y); k.quadraticCurveTo(x+40, y+az()*14-7, x+60+az()*70, y+az()*16-8); k.stroke(); } } } }
+  const x = new THREE.CanvasTexture(l); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.encoding = THREE.sRGBEncoding; x.anisotropy = 8;
+  return dibujos[id] = new THREE.MeshLambertMaterial({map:x});
+}
+// azulejo de pared: [color, junta, cenefa, alto y ancho de la pieza en m, altura de la cenefa, zócalo: [altura en m, pintura de encima]]
+const azulejos = {};
+function azulejo(a){
+  const id = JSON.stringify(a); if (azulejos[id]) return azulejos[id];
+  const [color, junta, cenefa, pz, h, zoc] = a, l = document.createElement('canvas'); l.width = 256; l.height = 640; const k = l.getContext('2d'), e = 256;   // 1 m x 2,5 m
+  k.fillStyle = color; k.fillRect(0,0,256,640); k.fillStyle = junta; for (let y=0; y<2.5; y+=pz) k.fillRect(0, 640-y*e, 256, 2); const n = Math.round(1/pz); for (let i=0;i<n;i++) k.fillRect(i*256/n,0,2,640);
+  if (cenefa){ const y = 640-(h+.08)*e; k.fillStyle = cenefa[0]; k.fillRect(0,y,256,20); k.fillStyle = cenefa[1]; for (let i=0;i<8;i++) k.fillRect(i*32+10,y+5,12,10); }
+  if (zoc){ k.fillStyle = zoc[1]; k.fillRect(0,0,256,640-zoc[0]*e); }
+  const x = new THREE.CanvasTexture(l); x.wrapS = THREE.RepeatWrapping; x.encoding = THREE.sRGBEncoding; x.anisotropy = 8;
+  return azulejos[id] = new THREE.MeshLambertMaterial({map:x, side:THREE.DoubleSide});
+}
+// tapable: se esconde cuando un muro lo tapa
+function rotulo(texto, x,y,z, padre, clase = '', tapable = false, cota = ''){ rotulos.push({texto, p:V(x,y,z), padre, clase, tapable, cota, escena:CASA.escenas?.[texto]}); }
+const suelta = o => o.traverse(n => n.geometry && n.geometry.dispose());
+
+// ---------- Casa por plantas (contornos). Polígonos en metros, fachada en y = 0 ----------
+const area = p => p.reduce((s,a,i) => { const b = p[(i+1)%p.length]; return s + a[0]*b[1] - b[0]*a[1]; }, 0)/2;
+function dentro(poli, d){           // mismo polígono, metido d metros hacia dentro
+  const p = area(poli) > 0 ? poli : [...poli].reverse(), n = p.length;
+  const r = p.map((a,i) => { const b = p[(i+1)%n], l = Math.hypot(b[0]-a[0], b[1]-a[1]), nx = -(b[1]-a[1])/l, ny = (b[0]-a[0])/l;
+    return {x:a[0]+nx*d, y:a[1]+ny*d, dx:(b[0]-a[0])/l, dy:(b[1]-a[1])/l}; });
+  return r.map((b,i) => { const a = r[(i+n-1)%n], k = a.dx*b.dy - a.dy*b.dx;
+    if (Math.abs(k) < 1e-3) return [b.x,b.y];
+    const t = ((b.x-a.x)*b.dy - (b.y-a.y)*b.dx)/k; return [a.x+a.dx*t, a.y+a.dy*t]; });
+}
+function prisma(poli, y, alto, color, padre, hueco){
+  const f = new THREE.Shape(poli.map(p => new THREE.Vector2(...p)));
+  if (hueco) for (const h of hueco[0][0].length ? hueco : [hueco]) f.holes.push(new THREE.Path(h.map(p => new THREE.Vector2(...p))));
+  const g = new THREE.ExtrudeGeometry(f, {depth:alto, bevelEnabled:false}); g.rotateX(-Math.PI/2); g.translate(0,y,0);
+  return pieza(g, color, padre);
+}
+const centroDe = p => { let a=0,x=0,y=0; p.forEach((q,i) => { const r=p[(i+1)%p.length], k=q[0]*r[1]-r[0]*q[1]; a+=k; x+=(q[0]+r[0])*k; y+=(q[1]+r[1])*k; }); return [x/(3*a), y/(3*a)]; };
+const m2 = n => Math.round(n) + ' m²', metros = n => n.toFixed(2).replace('.', ',') + ' m';
+
+// terraza con petos a los lados y, en la fachada (primer lado del polígono, en y = 0), muro con arco y balcón volado
+function terraza(t, y0, f, abierta){
+  const P = t.poligono, s = y0 + .18, p = t.peto, [a,b] = P, x1 = a[0], x2 = b[0];
+  prisma(P, y0, .17, C.techo, f);
+  const suelo = new THREE.ShapeGeometry(new THREE.Shape(P.map(q => new THREE.Vector2(...q)))), uv = suelo.attributes.uv, q = suelo.attributes.position;
+  for (let i=0; i<q.count; i++) uv.setXY(i, q.getX(i)/2, q.getY(i)/2);
+  suelo.rotateX(-Math.PI/2); suelo.translate(0, s, 0); const m = new THREE.Mesh(suelo, suelos('terraza')); m.receiveShadow = true; f.add(m);
+  const e = .15, [,,c,d] = P;                                   // c y d: esquinas pegadas a la casa
+  prisma([[b[0]-e,b[1]],b,c,[c[0]-e,c[1]]], s, p, C.muro, f); prisma([a,[a[0]+e,a[1]],[d[0]+e,d[1]],d], s, p, C.muro, f);
+  if (t.arco){
+    const [luz, arranque, alto] = t.arco, cx = (x1+x2)/2, w = new THREE.Shape([[x1,0],[x2,0],[x2,alto],[x1,alto]].map(v => new THREE.Vector2(...v))), h = new THREE.Path();
+    h.moveTo(cx-luz/2, .001); h.lineTo(cx+luz/2, .001); h.lineTo(cx+luz/2, arranque); h.absarc(cx, arranque, luz/2, 0, Math.PI, false); h.lineTo(cx-luz/2, .001); w.holes.push(h);
+    const g = new THREE.ExtrudeGeometry(w, {depth:MURO, bevelEnabled:false, curveSegments:20}); g.translate(0, s, -MURO); pieza(g, C.muro, f);
+  }
+  const v = t.vuelo || 0; if (v) caja(x1, 0, x2, v, y0-.08, .26, C.piedra, f);
+  const z = v - .06, hierro = (...k) => caja(...k, C.carbon, f, false);
+  hierro(x1+.04, z-.02, x2-.04, z+.02, s+p-.04, .04); hierro(x1+.04, z-.015, x2-.04, z+.015, s+.08, .03);
+  const n = Math.round((x2-x1-.1)/.13); for (let i=0; i<=n; i++){ const x = x1+.05+(x2-x1-.1)*i/n; hierro(x-.01, z-.01, x+.01, z+.01, s, p-.04); }
+  if (v) for (const x of [x1+.05, x2-.05]){ hierro(x-.02, 0, x+.02, z, s+p-.04, .04); for (let k=.13; k<z-.05; k+=.13) hierro(x-.01, k-.01, x+.01, k+.01, s, p-.04); }
+  rotulo('Terraza\n' + m2(t.superficie), ...(([x,y]) => [x, s+.4, -y])(centroDe(P)), f);
+  if (abierta) [[a,b],[b,c]].forEach(([i,j]) => rotulo(metros(Math.hypot(j[0]-i[0], j[1]-i[1])), (i[0]+j[0])/2, s+p, -(i[1]+j[1])/2, f, 'medida'));
+}
+function casaPorPlantas(vista){
+  const g = new THREE.Group(), par = CASA.parcela, abierta = vista !== 'todo';
+  const base = new THREE.Group(); g.add(base);
+  prisma(dentro(par, -.35), -.3, .24, C.base, base); prisma(par, -.06, .06, C.patio, base);
+  CASA.plantas.forEach((pl, i) => {
+    if (/^p\d/.test(vista) && vista !== 'p'+i) return;
+    const f = new THREE.Group(), y0 = i*ALTO; f.position.y = vista === 'separar' ? i*2.6 : /^p\d/.test(vista) ? -y0 : 0; g.add(f);
+    pl.locales.forEach(l => {
+      const alto = ALTO - LOSA, techo = !abierta;
+      prisma(l.poligono, y0, LOSA, techo ? C.muro : l.uso === 'Garaje' ? C.garaje : C.vivienda, f);
+      prisma(l.poligono, y0+LOSA, alto - (techo ? .001 : 0), C.muro, f, dentro(l.poligono, MURO));
+      const [x,y] = l.rotulo || centroDe(l.poligono), ultima = i === CASA.plantas.length-1;
+      if (techo && ultima) prisma(l.poligono, y0+ALTO, .18, C.techo, f);
+      if (abierta || ultima) rotulo((l.uso === 'Vivienda' && !/^p\d/.test(vista) ? pl.nombre + '\n' : '') + l.uso + (l.uso === 'Vivienda' ? ' ' : '\n') + m2(l.superficie), x, y0 + ALTO + (abierta ? 0 : .3), -y, f);
+      if (abierta) l.poligono.forEach((a,k) => { const b = l.poligono[(k+1)%l.poligono.length], d = Math.hypot(b[0]-a[0], b[1]-a[1]);
+        rotulo(metros(l.lados?.[k] ?? d), (a[0]+b[0])/2, y0+ALTO, -(a[1]+b[1])/2, f, 'medida'); });
+    });
+    (pl.cubiertas || []).forEach(c => { if (!abierta){ prisma(c.poligono, y0, .18, C.techo, f); rotulo(c.uso, c.rotulo[0], y0+.4, -c.rotulo[1], f); } });
+    (pl.terrazas || []).forEach(t => terraza(t, y0, f, abierta));
+    // puertas y ventanas vistas en la foto de fachada; [x1,x2,y del muro,alto desde,alto hasta,tipo]
+    (pl.fachada || []).forEach(([x1,x2,y,h1,h2,t]) => caja(x1, -y, x2, -y+.05, y0+h1, h2-h1, C[t], f));
+    (pl.tapias || []).forEach(([x1,x2,y,h]) => caja(x1, -y-.15, x2, -y, 0, h, C.muro, f));
+  });
+  if (vista !== 'p1') CASA.patios.forEach(p => rotulo(p.uso + '\n' + m2(p.superficie), p.centro[0], .2, -p.centro[1], base, '', true));
+  const [a,b,c] = par, mz = -(a[1]+c[1])/2;
+  if (vista === 'todo'){
+    rotulo('Fachada ' + metros(CASA.fachada.largo), a[0]/2, 0, .7, base, 'medida');
+    rotulo('Fondo ' + metros(Math.hypot(b[0]-a[0], b[1]-a[1])), b[0]+.7, 0, mz, base, 'medida');
+  }
+  // norte: rumbo de la fachada en grados; en planta la fachada mira hacia +z
+  const t = (180 - CASA.fachada.grados) * Math.PI/180 + 0, n = new THREE.Shape([[0,.9],[.45,-.6],[0,-.25],[-.45,-.6]].map(p => new THREE.Vector2(...p)));
+  const gn = new THREE.ShapeGeometry(n); gn.rotateX(-Math.PI/2); gn.rotateY(-t);
+  const fl = new THREE.Mesh(gn, new THREE.MeshBasicMaterial({color:0x003087, side:THREE.DoubleSide})); fl.position.set(-1.9, 0, 0); base.add(fl);
+  rotulo('Norte', -1.9 + Math.sin(t)*1.5, 0, -Math.cos(t)*1.5, base);
+  return g;
+}
+
+// ---------- Piso con tabiques (distribución dibujada). Rectángulos en cm, y hacia abajo ----------
+const suelo = n => (CASA.suelos || {})[n.replace(/^_/,'')] || (CASA.suelos || {}).resto || (n => /terraza|patio|balc|jard|porche|pisci/i.test(n) ? 'terraza' : /baño|aseo/i.test(n) ? 'bano' : /cocina|lavadero|garaje/i.test(n) ? 'baldosa' : 'tarima')(n);
+// Casa de varias plantas: «pisos» trae las paredes de cada una y los muebles de cada modo van por planta. Todas juntas salen de tres maneras (orden):
+// fila (una al lado de otra, con la fachada en línea), pila (una sobre otra, separadas) y bloque (la casa montada, con las paredes a su altura).
+// Para la pila y el bloque, las plantas comparten coordenadas: la escalera cae en el mismo sitio en todas.
+function pisosConTabiques(vista){
+  const g = new THREE.Group(), todos = CASA.muebles || {}, lado = (p,i) => [...p.rooms, ...(p.formas||[]).filter(f => !f.lejos || conParcela()).flatMap(f => f.p.map(([a,b]) => [0,a,b,a,b]))].map(r => r[i]/100); let x = 0;
+  CASA.pisos.forEach((p,i) => { if (planta !== 'todas' && planta !== p.id) return;
+    Object.assign(CASA, {puertas:[], correderas:[], ventanas:[], tapar:[], terraza_ciega:[], barandas:[], portones:[], huecos:[], macizos:[], setos:[], sin_medida:[], formas:[], trazos:[], escenas:{}, peto:0, reja:0}, p, {muebles:todos[p.id] || []});
+    const junta = planta === 'todas' && orden !== 'fila', bloque = junta && orden === 'bloque', gris = C.base, antes = rotulos.length; if (bloque && i) C.base = C.pared;
+    enBloque = bloque; const f = pisoConTabiques(vista), a = Math.min(...lado(p,1)), [b,z] = bloque ? [3,4].map(i => Math.max(...p.rooms.map(r => r[i]/100))) : [Math.max(...lado(p,3)), Math.max(...lado(p,4))]; g.add(f);
+    if (bloque){       // montada: tejado plano en lo que no lleva otra planta encima y terreno debajo de lo que no pisa la de abajo
+      const c = v => v/100; if (i < CASA.pisos.length-1) p.rooms.forEach(([n,x1,y1,x2,y2]) => { if (!/terraza|patio|balc|jard|porche|pisci|escalera/i.test(n) && !(p.sin_tejado||[]).includes(n)) caja(c(x1)-.09, c(y1)-.09, c(x2)+.09, c(y2)+.09, 2.515, .2, 0xe6e0d5, f, false); });
+      (p.terreno || []).forEach(([x1,y1,x2,y2]) => caja(c(x1)-.09, c(y1)-.09, c(x2)+.09, c(y2)+.09, -i*2.8-.3, i*2.8, 0xc9c1b2, f, false)); }
+    C.base = gris; if (bloque && i < CASA.pisos.length-1) rotulos.length = antes;      // montada solo se ve por dentro la última planta
+    if (junta){ f.userData.nivel = i; rotulo(p.nombre, bloque ? b + .3 : (a+b)/2, bloque ? 1.2 : 0, z + (bloque ? .3 : .9), f, 'planta'); }
+    else if (planta === 'todas'){ f.position.x = x - a; x += b - a + 1.6; rotulo(p.nombre, (a+b)/2, 0, z + .9, f, 'planta'); }
+  });
+  CASA.muebles = todos; enBloque = false; return g;
+}
+// Formas y trazos: lo que no es rectangular (parcela, terraza curva, piscina, rampa, pared curva). Puntos en cm; «lejos» = solo con toda la parcela a la vista.
+// forma: {n, p:[[x,y,(altura m)]…], h (altura de arriba, m), alto (grueso), alto_bloque, huecos:[[[x,y]…]…], color, rotulo:[x,y], lejos, suelta (no sale en la casa montada)}
+// trazo: {p:[[x,y]…], t:'muro'|'tabique'|'corredera'|'reja'|'seto'|'tapia'|'piedra'|'porton'|'peto', n (estancia que da la pintura), h, lejos, suelta}
+let enBloque = false;
+function formasYTrazos(g, H){
+  const u = v => v/100, ver = o => (!o.lejos || conParcela()) && !(o.suelta && enBloque);
+  (CASA.formas||[]).filter(ver).forEach(f => { const h = f.h ?? 0, P = f.p.map(([x,y]) => [u(x),-u(y)]), alto = enBloque && f.alto_bloque || f.alto || .24, tono = f.color ? C[f.color] ?? parseInt(f.color.slice(1),16) : null;
+    const plano = new THREE.Shape(P.map(q => new THREE.Vector2(...q))), hu = f.huecos && f.huecos.map(h => h.map(([x,y]) => [u(x),-u(y)])); for (const h of hu || []) plano.holes.push(new THREE.Path(h.map(q => new THREE.Vector2(...q))));
+    const sube = f.p.some(q => q[2]); if (!sube) prisma(P, h-alto, alto-.006, tono ?? C.base, g, hu);
+    const s = new THREE.ShapeGeometry(plano), q = s.attributes.position, t = s.attributes.uv; s.rotateX(-Math.PI/2);
+    for (let i=0; i<q.count; i++){ const k = sube ? f.p.find(([x,y]) => Math.abs(u(x)-q.getX(i)) + Math.abs(u(y)-q.getZ(i)) < .002)?.[2] || 0 : 0; q.setY(i, h+k); t.setXY(i, q.getX(i)/2, q.getZ(i)/2); }
+    s.computeVertexNormals(); const m = new THREE.Mesh(s, tono === null ? suelos(suelo(f.n)) : mat(tono)); m.receiveShadow = true; g.add(m);
+    if (f.rotulo) rotulo(f.n, u(f.rotulo[0]), h+.4, u(f.rotulo[1]), g, '', false, CASA.escala_medidas && f.m2 || ''); for (const [n,x,y] of f.rotulos || []) rotulo(n, u(x), h+.4, u(y), g); });
+  (CASA.trazos||[]).filter(ver).forEach(z => { const y0 = z.h ?? 0, pin = (CASA.paredes||{})[z.n], co = typeof pin === 'string' ? parseInt(pin.slice(1),16) : C.pared;
+    for (let i=0; i<z.p.length-1; i++){ const [a,b] = [z.p[i],z.p[i+1]], L = Math.hypot(b[0]-a[0], b[1]-a[1])/100, t = z.t, k = new THREE.Group(); k.position.set(u(a[0]), y0, u(a[1])); k.rotation.y = -Math.atan2(b[1]-a[1], b[0]-a[0]); g.add(k);
+      const tira = (e,y,al,c,m = 0,bo = false) => caja(-m,-e/2,L+m,e/2,y,al,c,k,bo);
+      if (t==='muro' || t==='tabique'){ const e = t==='muro' ? .2 : .1; tira(e,0,H-.012,co,e*.35); tira(e,H-.012,.012,C.canto,e*.35); }
+      else if (t==='corredera'){ tira(.04,0,Math.min(H,2.1)-.03,C.cristal); tira(.07,Math.min(H,2.1)-.03,.03,C.carbon); if (H>2.1) tira(.2,2.1,H-2.104,co); }
+      else if (t==='seto') tira(.5,0,z.alto ?? 1.2,z.color ? parseInt(z.color.slice(1),16) : C.seto,.12);
+      else if (t==='tapia') tira(.2,0,z.alto ?? .9,z.color ? C[z.color] : C.tapia ?? 0xe3cba8,.08);
+      else if (t==='piedra') tira(.4,0,z.alto ?? .35,0xb7a48a,.15);
+      else if (t==='peto') tira(.16,0,z.alto ?? .3,C.peto,.06);
+      else if (t==='porton') tira(.08,0,z.alto ?? 1.9,C.porton ?? C.gris);
+      else if (t==='reja'){ tira(.06,.93,.05,C.baranda,.02); tira(.04,.48,.03,C.baranda); tira(.18,0,.14,C.piedra,.05); const n = Math.max(1,Math.round(L/1.2)); for (let j=0;j<=n;j++) caja(L*j/n-.02,-.02,L*j/n+.02,.02,0,.95,C.baranda,k,false); } } });
+}
+function pisoConTabiques(vista){
+  const g = new THREE.Group(), R = CASA.rooms, H = vista === 'altas' ? 2.5 : 1.15, u = v => v/100;
+  formasYTrazos(g, H);
+  R.forEach(([n,x1,y1,x2,y2]) => {
+    if (!(CASA.huecos||[]).includes(n)){ caja(u(x1)-.1,u(y1)-.1,u(x2)+.1,u(y2)+.1,-.3,.24,C.base,g,false); {
+      const pl = new THREE.PlaneGeometry(u(x2-x1), u(y2-y1)), q = pl.attributes.position, t = pl.attributes.uv; pl.rotateX(-Math.PI/2); pl.translate(u(x1+x2)/2, 0, u(y1+y2)/2);
+      for (let i=0; i<q.count; i++) t.setXY(i, q.getX(i)/2, q.getZ(i)/2);
+      const m = new THREE.Mesh(pl, suelos(suelo(n))); m.receiveShadow = true; g.add(m);
+    } }
+    if (n[0] !== '_'){ const k = (CASA.sin_medida||[]).includes(n) ? 0 : CASA.escala_medidas, l = v => (v/100*k).toFixed(1).replace('.', ',');
+      rotulo(n, u(x1+x2)/2, .9, u(y1+y2)/2, g, '', false, k ? `${l(x2-x1)} × ${l(y2-y1)} m` : ''); }
+  });
+  // muros muy gruesos o roca entre estancias: bloque macizo a la altura de las paredes
+  (CASA.macizos||[]).forEach(([x1,y1,x2,y2]) => { caja(u(x1),u(y1),u(x2),u(y2),-.06,H+.054,C.pared,g,false); caja(u(x1),u(y1),u(x2),u(y2),H-.006,.012,C.canto,g,false); });
+  const terr = n => /terraza|patio|balc|jard|porche|pisci/i.test(n);
+  for (const o of ['v','h']){
+    const [ca,cb,ia,ib] = o === 'v' ? [1,3,2,4] : [2,4,1,3];
+    for (const c of new Set(R.flatMap(r => [r[ca], r[cb]]))){
+      const H1 = (CASA.puertas||[]).filter(p => p[0]===o && p[1]===c).map(p => [p[2]-40, p[2]+40, 'paso']);
+      const H2 = (CASA.correderas||[]).filter(p => p[0]===o && p[1]===c).map(p => [p[2]-p[3]/2, p[2]+p[3]/2, 'corredera']);
+      const H3 = (CASA.ventanas||[]).filter(p => p[0]===o && p[1]===c).map(p => [p[2]-p[3]/2, p[2]+p[3]/2, 'ventana']);
+      const H4 = (CASA.tapar||[]).filter(t => { const q = o==='v' ? [t[0],t[2]] : [t[1],t[3]]; return q[0]<=c && c<=q[1]; }).map(t => o==='v' ? [t[1],t[3],'nada'] : [t[0]-8,t[2]+8,'nada']);
+      const H5 = (CASA.barandas||[]).filter(p => p[0]===o && p[1]===c).map(p => [p[2]-p[3]/2, p[2]+p[3]/2, 'pasamanos']).concat((CASA.portones||[]).filter(p => p[0]===o && p[1]===c).map(p => [p[2]-p[3]/2, p[2]+p[3]/2, 'porton']));
+      const hu = [...H4,...H5,...H1,...H2,...H3], toca = R.filter(r => r[ca]===c || r[cb]===c);
+      const cortes = [...new Set([...toca.flatMap(r => [r[ia],r[ib]]), ...hu.flatMap(h => [h[0],h[1]])])].sort((a,b) => a-b), tramos = [];
+      for (let k=0; k<cortes.length-1; k++){
+        const a = cortes[k], b = cortes[k+1], m = (a+b)/2, lado = toca.filter(r => r[ia]<m && m<r[ib]); if (!lado.length) continue;
+        const h = hu.find(h => h[0]<m && m<h[1]), ext = lado.length < 2;
+        const ciega = (CASA.terraza_ciega||[]).some(q => q[0]===o && q[1]===c);
+        const tipo = h ? h[2] : ext && (CASA.setos||[]).some(q => q[0]===o && q[1]===c && (q[2] ?? -1e9) < m && m < (q[3] ?? 1e9)) ? 'seto' : ext && terr(lado[0][0]) && !ciega ? 'baranda' : ext ? 'fuera' : 'tabique', u0 = tramos[tramos.length-1];
+        if (u0 && u0[1]===a && u0[2]===tipo) u0[1] = b; else tramos.push([a,b,tipo]);
+      }
+      const barra = (a,b,e,y,alto,color) => o==='v' ? caja(u(c)-e/2,u(a),u(c)+e/2,u(b),y,alto,color,g) : caja(u(a),u(c)-e/2,u(b),u(c)+e/2,y,alto,color,g);
+      for (const [a,b,t] of tramos){
+        const canto = (a,b,e,y) => barra(a,b,e,y,.012,C.canto).children.length = 0;
+        // cara de la pared dentro de cada estancia, con su pintura o su azulejo
+        const cara = (a,b,e,y,alto) => toca.forEach(r => { const q = (P => P[r[0].replace(/^_/,'')+'|'+o+c] ?? P[r[0].replace(/^_/,'')])(CASA.paredes||{}), i = Math.max(a,r[ia]), j = Math.min(b,r[ib]); if (!q || j-i < 2) return;
+          const s = r[ca]===c ? 1 : -1, w = u(j-i), pl = new THREE.PlaneGeometry(w, alto), v = pl.attributes.uv; for (let k=0;k<v.count;k++) v.setXY(k, u(i)+v.getX(k)*w, (y+v.getY(k)*alto)/2.5);
+          if (o==='v') pl.rotateY(s*Math.PI/2); else if (s<0) pl.rotateY(Math.PI);
+          pl.translate(o==='v' ? u(c)+s*(e/2+.006) : u(i+j)/2, y+alto/2, o==='v' ? u(i+j)/2 : u(c)+s*(e/2+.006));
+          const m = new THREE.Mesh(pl, typeof q === 'string' ? mat(parseInt(q.slice(1),16)) : azulejo(q)); m.receiveShadow = true; g.add(m); });
+        const muro = (a,b,e,y,alto) => { cara(a,b,e,y,alto); barra(a,b,e,y,alto,C.pared).children.length = 0; if (y+alto > H-.02) canto(a,b,e,y+alto); };
+        if (t==='fuera') muro(a-9,b+9,.2,0,H);
+        else if (t==='tabique' && b-a < 9) continue;      // resto mínimo entre dos huecos
+        else if (t==='tabique') muro(a-(hu.some(h=>h[1]===a)?0:4),b+(hu.some(h=>h[0]===b)?0:4),.1,0,H-.004);
+        else if (t==='seto') barra(a,b,.45,0,1.05,C.seto).children.length = 0;
+        else if (t==='porton'){ barra(a,b,.07,0,Math.min(H,2.2)-.05,C.porton ?? C.gris); if (H>2.2) muro(a,b,.2,2.2,H-2.2); }
+        else if (t==='pasamanos' || (t==='baranda' && CASA.reja)){ const co = t==='baranda' ? C.baranda : C.pasamanos ?? C.roble, n = Math.max(1, Math.round((b-a)/14));
+          barra(a,b,.06,.93,.05,co); barra(a,b,.05,.05,.04,co); for (let i=0; i<=n; i++){ const k = a+(b-a)*i/n; barra(k-1.2,k+1.2,.024,.05,.9,co).children.length = 0; } }
+        else if (t==='baranda' && CASA.peto){ const p = CASA.peto; barra(a-6,b+6,.16,0,p,C.peto); for (const k of [.13,.24]) barra(a,b,.035,p+k,.035,C.baranda); barra(a,b,.07,p+.36,.045,C.baranda); }
+        else if (t==='baranda'){ barra(a,b,.04,.05,.95,C.cristal); barra(a,b,.07,1,.04,C.carbon); barra(a,b,.1,0,.06,C.carbon); }
+        else if (t==='ventana'){ muro(a,b,.2,0,.9); barra(a,b,.04,.9,Math.min(H,2.1)-.9,C.cristal); barra(a,b,.07,Math.min(H,2.1),.03,C.carbon); if (H>2.1) muro(a,b,.2,2.13,H-2.13); }
+        else if (t==='corredera'){ barra(a,b,.04,0,Math.min(H,2.1)-.03,C.cristal); barra(a,b,.07,Math.min(H,2.1)-.03,.03,C.carbon); if (H>2.1) muro(a,b,.1,2.1,H-2.1-.004); }
+        else if (t==='paso' && H>2.1) muro(a,b,.1,2.1,H-2.1-.004);
+      }
+    }
+  }
+  (CASA.puertas||[]).forEach(([,,,[hx,hy],[ox,oy]]) => { const x=[u(hx),u(ox)].sort((a,b)=>a-b), z=[u(hy),u(oy)].sort((a,b)=>a-b), e=.02;
+    caja(x[0]-(x[0]===x[1]?e:0), z[0]-(z[0]===z[1]?e:0), x[1]+(x[0]===x[1]?e:0), z[1]+(z[0]===z[1]?e:0), 0, Math.min(H,2.05), C.puerta_int, g); });
+  const grupo = new THREE.Group(); grupo.visible = conMuebles; g.add(grupo); muebles.push(grupo);
+  // op (opcional): colores solo de ese mueble y detalles: {sofa:'#…', inv:1 (placa y fregadero cambiados de lado), frente:1 (mampara delante)}
+  const CM = {...C};
+  (CASA.muebles||[]).forEach(([x,y,w,d,t,l,op = {}]) => { if (op.lejos && !conParcela()) return; let g = grupo; if (op.h){ g = new THREE.Group(); g.position.y = op.h; grupo.add(g); }
+    Object.assign(C, CM, {mesilla:CM.mesilla, lavabo:CM.lavabo, mesa_ext:CM.mesa_ext}); for (const k in op) if (op[k][0] === '#') C[k] = parseInt(op[k].slice(1), 16);
+    x=u(x); y=u(y); w=u(w); d=u(d);
+    // cada mueble se dibuja mirando desde su pared: a = a lo largo de la pared, f = hacia el centro de la estancia
+    const lado = l==='L' || l==='R', W = lado ? d : w, F = lado ? w : d;
+    const rect = (a1,f1,a2,f2) => l==='B' ? [x+a1,y+d-f2,x+a2,y+d-f1] : l==='L' ? [x+f1,y+a1,x+f2,y+a2] : l==='R' ? [x+w-f2,y+a1,x+w-f1,y+a2] : [x+a1,y+f1,x+a2,y+f2];
+    const m = (a1,f1,a2,f2,h,al,co,ra) => suave(...rect(a1,f1,a2,f2),h,al,co,g,ra);
+    const disco = (a,f,r1,h,al,co,r2 = r1) => { const [p,q] = rect(a,f,a,f), c = new THREE.CylinderGeometry(r1,r2,al,28); c.translate(p,h+al/2,q); return pieza(c,co,g,false); };
+    const bola = (a,f,h,r,co,ax = 1,af = 1) => { const [p,q] = rect(a,f,a,f), c = new THREE.SphereGeometry(r,14,10); c.scale(lado?af:ax,1,lado?ax:af); c.translate(p,h,q); return pieza(c,co,g,false); };
+    const alfombra = (a1,f1,a2,f2) => { const q = rect(a1,f1,a2,f2), e = .14, cx = x+w/2, cy = y+d/2, h = R.find(k => u(k[1])<=cx && cx<=u(k[3]) && u(k[2])<=cy && cy<=u(k[4]));
+      if (h) suave(Math.max(q[0],u(h[1])+e), Math.max(q[1],u(h[2])+e), Math.min(q[2],u(h[3])-e), Math.min(q[3],u(h[4])-e), .002, .02, C.alfombra, g, .05); };
+    const silla = (a,f,s) => { m(a-.21,f-.21,a+.21,f+.21,.42,.06,C.silla,.1); m(a-.2,s>0?f+.16:f-.21,a+.2,s>0?f+.21:f-.16,.46,.4,C.silla,.02); for (const i of [-.16,.16]) for (const j of [-.16,.16]) disco(a+i,f+j,.014,0,.42,C.carbon); };
+    if (t==='cama'){ if (!op.pelada) alfombra(-.42,.85,W+.42,F+.38);
+      m(-.05,0,W+.05,.09,.0,1.02,C.cabecero,.03); m(-.02,.08,W+.02,F,.08,.2,C.roble,.04); m(.02,.1,W-.02,F-.03,.28,.22,C.blanco,.08);
+      m(-.01,.72,W+.01,F-.01,.33,.21,C.colcha,.08); m(-.02,F-.62,W+.02,F-.18,.35,.215,C.manta,.05);
+      for (const a of [.08,W/2+.04]) m(a,.14,a+W/2-.12,.56,.49,.13,C.blanco,.12); m(W/2-.24,.5,W/2+.24,.74,.5,.14,C.manta,.08); }
+    else if (t==='mesilla'){ m(0,0,W,F,.1,.36,C.mesilla ?? C.roble,.05); disco(W/2,F/2,.06,.46,.02,C.carbon); disco(W/2,F/2,.012,.48,.14,C.carbon); disco(W/2,F/2,.09,.6,.16,C.blanco,.12); }
+    else if (t==='sofa'){ if (W > 1.2){ m(0,0,W,F,.1,.2,C.sofa,.08); m(0,0,W,.24,.28,.44,C.sofa,.08); m(0,0,.18,F,.28,.28,C.sofa,.07); m(W-.18,0,W,F,.28,.28,C.sofa,.07);
+        const n = Math.max(2, Math.round((W-.36)/.75)), z = (W-.36)/n; for (let i=0;i<n;i++){ m(.19+i*z,.22,.17+(i+1)*z,F+.01,.3,.16,C.lino,.06); m(.22+i*z,.2,.14+(i+1)*z,.36,.44,.32,C.lino,.06); }
+        m(.24,.32,.6,.46,.46,.32,C.petroleo,.06); m(W-.6,.32,W-.24,.46,.46,.32,C.barro,.06); }
+      else { m(0,-.06,W,F,.1,.2,C.sofa,.08); m(.02,-.06,W-.02,F-.02,.3,.16,C.lino,.08); } }
+    else if (t==='mesa_centro'){ alfombra(-.55,-.5,W+.55,F+.45); disco(W*.36,F/2,F*.52,.34,.035,C.nogal); disco(W*.36,F/2,.03,.02,.32,C.carbon); disco(W*.36,F/2,.2,.02,.015,C.carbon); disco(W*.84,F*.62,F*.34,.24,.03,C.piedra); disco(W*.84,F*.62,.025,.02,.22,C.carbon); disco(W*.36,F/2,.07,.375,.09,C.barro,.05); }
+    else if (t==='mueble_tv'){ m(-.2,.02,W+.2,F,.16,.3,C.nogal,.03); m(W/2-.62,.1,W/2+.62,.14,.52,.62,C.carbon,.01); m(W/2-.2,.06,W/2+.2,.2,.46,.02,C.carbon,.03); disco(W+.05,F/2,.06,.46,.16,C.barro,.045); }
+    else if (t==='comedor'){ m(0,0,W,F,.71,.035,C.mesa,.05); for (const a of [.14,W-.14]) for (const f of [.14,F-.14]) disco(a,f,.022,0,.71,C.carbon);
+      const ns = Math.max(2, Math.floor(W/.72)); for (let i=0;i<ns;i++){ const a = ns === 2 ? [W*.27,W*.73][i] : W*(i+.5)/ns; silla(a,-.12,-1); silla(a,F+.12,1); } disco(W/2,F/2,.1,.745,.1,C.petroleo,.06); for (const [i,j] of [[0,0],[.06,.04],[-.05,.05]]) bola(W/2+i,F/2+j,.9,.07,C.hoja2); }
+    else if (t==='planta'){ disco(W/2,F/2,.15,0,.3,C.piedra,.11); disco(W/2,F/2,.13,.29,.02,C.nogal);
+      for (let i=0;i<9;i++){ const g1 = i*2.4, q = i ? .13 : 0; bola(W/2+Math.cos(g1)*q, F/2+Math.sin(g1)*q, .46+(i%3)*.11, .1+(i%2)*.03, i%2 ? C.hoja : C.hoja2); } }
+    else if (t==='encimera'){ const n = Math.max(2, Math.round(W/.6)), pl = W*(op.inv ? .3 : .62), fr = W*(op.inv ? .72 : .25), lv = op.inv ? fr-1 : fr+.42; m(0,.05,W,F-.05,0,.1,C.carbon,.01); for (let i=0;i<n;i++) m(i*W/n+.004,0,(i+1)*W/n-.004,F-.02,.1,.76,C.frente,.005); m(0,0,W,F,.86,.035,C.encimera,.01);
+      if (op.solo !== 'pila' && op.solo !== 'nada'){ m(pl-.3,.07,pl+.3,F-.07,.893,.012,C.carbon,.03); for (const [i,j,r1] of [[-.15,.18,.08],[.14,.19,.065],[-.14,F-.2,.065],[.15,F-.2,.08]]) disco(pl+i,j,r1,.905,.004,C.gris); }
+      if (op.solo !== 'placa' && op.solo !== 'nada'){ m(fr-.28,.1,fr+.28,F-.12,.89,.01,C.inox,.05); m(fr-.24,.14,fr+.24,F-.16,.898,.006,C.gris,.05); disco(fr,.08,.014,.89,.26,C.carbon); m(fr-.012,.08,fr+.012,.27,1.13,.022,C.carbon,.005); }
+      if (CASA.cocina_muebles && op.solo !== 'pila' && !(op.solo === 'nada' && W < 1)){ const k = pl; m(k-.3,F-.03,k+.3,F-.005,.14,.7,C.carbon,.005); m(lv,F-.03,lv+.58,F-.005,.12,.73,C.blanco,.005);   // horno y lavavajillas
+        if (H > 2){ m(0,0,W*.3,.34,1.45,.72,C.frente,.01); m(W*.82,0,W,.34,1.4,.77,C.frente,.01); m(k-.42,.0,k+.42,.46,1.5,.1,C.carbon,.01); m(k-.14,0,k+.14,.26,1.6,.6,C.carbon,.01); } } }
+    else if (t==='vitrina'){ const al = Math.min(H,2.2)-.04, n = 3; m(0,0,W,F-.03,0,al,C.frente,.01); for (let i=0;i<n;i++) for (const [a,b] of al>1.5 ? [[.08,al*.48],[al*.52,al-.06]] : [[.08,al-.06]]) m(i*W/n+.05,F-.03,(i+1)*W/n-.05,F-.015,a,b-a,C.piedra,.005); }
+    else if (t==='sofa_u'){ const c = [C.sofa, C.lino], z = 1.0; m(0,0,W,z,.08,.3,c[0],.1); m(0,0,1.0,F,.08,.3,c[0],.16); m(W-1.0,0,W,F,.08,.3,c[0],.16); m(0,0,W,.24,.3,.42,c[0],.09); m(W-.2,.05,W,z,.34,.26,c[0],.08);
+      const n = 4, q = (W-.24)/n; for (let i=0;i<n;i++){ m(.03+i*q,.22,.01+(i+1)*q,z-.02,.36,.1,c[1],.08); m(.06+i*q,.2,-.02+(i+1)*q,.38,.46,.32,c[1],.08); } m(.03,z,.97,F-.03,.36,.08,c[1],.12); m(W-.97,z,W-.03,F-.03,.36,.08,c[1],.12); }
+    else if (t==='alfombra') m(0,0,W,F,.002,.02,C.alfombra,.05);
+    else if (t==='alfombra_r') disco(W/2,F/2,W/2,.002,.02,C.alfombra_r ?? C.alfombra);
+    else if (t==='butaca'){ m(0,.02,W,F,.16,.24,C.lino,.25); m(0,0,W,.2,.3,.45,C.lino,.09); m(0,.05,.16,F-.1,.3,.24,C.lino,.07); m(W-.16,.05,W,F-.1,.3,.24,C.lino,.07); }
+    else if (t==='silla') silla(W/2,F/2,-1);
+    else if (t==='redonda'){ disco(W/2,F/2,W/2,.42,.04,C.piedra); disco(W/2,F/2,.05,.04,.38,C.nogal); disco(W/2,F/2,W*.3,0,.04,C.nogal); }
+    else if (t==='piscina'){ m(0,0,W,F,-.28,.18,C.agua,.01); for (let i=0;i<(op.escalones||0);i++) m(.1,.05+i*.3,W-.1,.33+i*.3,-.12+(-.012*i),.03,i ? C.cristal : C.blanco,.02); }
+    else if (t==='tumbona'){ m(0,0,W,F,.2,.07,C.madera_ext,.04); for (const a of [.06,W-.06]) for (const f of [.15,F-.15]) disco(a,f,.025,0,.2,C.madera_ext); m(.03,.55,W-.03,F-.03,.27,.08,C.colchoneta ?? C.blanco,.05); m(.03,.04,W-.03,.55,.36,.08,C.colchoneta ?? C.blanco,.05); m(.12,.08,W-.12,.3,.44,.07,C.petroleo,.05); }
+    else if (t==='sombrilla'){ disco(W/2,F/2,.25,0,.05,C.carbon); disco(W/2,F/2,.025,.05,2.2,C.carbon); disco(W/2,F/2,.05,2,.38,C.blanco,W/2); }
+    else if (t==='coche'){ m(0,.05,W,F-.05,.2,.46,C.coche,.32); m(.12,F*.2,W-.12,F*.74,.6,.46,C.negro,.35); m(.2,F*.27,W-.2,F*.66,1.05,.05,C.coche,.25);      // el morro, hacia el centro
+      for (const a of [.02,W-.24]) for (const f of [F*.18,F*.8]){ const q = rect(a,f-.32,a+.22,f+.32), c = new THREE.CylinderGeometry(.32,.32,.22,20); lado ? c.rotateX(Math.PI/2) : c.rotateZ(Math.PI/2); c.translate((q[0]+q[2])/2,.32,(q[1]+q[3])/2); pieza(c,C.negro,g,false); }
+      for (const a of [.18,W-.5]){ m(a,F-.09,a+.32,F-.03,.45,.1,C.blanco,.03); m(a,.03,a+.32,.09,.48,.1,0xa33a34,.03); } }
+    else if (t==='arbol'){ disco(W/2,F/2,.11,0,1.5,C.tronco,.16); for (let i=0;i<8;i++){ const k = i*2.4, q = i ? W*.24 : 0; bola(W/2+Math.cos(k)*q, F/2+Math.sin(k)*q, 1.9+(i%3)*.28, W*.24+(i%2)*.08, i%2 ? C.hoja : C.hoja2); } }
+    else if (t==='palmera'){ disco(W/2,F/2,.1,0,2.3,C.tronco,.17); const [p,q] = rect(W/2,F/2,W/2,F/2);
+      for (let i=0;i<11;i++) for (let j=1;j<4;j++){ const c = new THREE.SphereGeometry(1,8,6); c.scale(.3,.05,.13); c.rotateZ(.45-j*.38); c.translate(j*.36, .22-(j-1.2)*(j-1.2)*.12, 0); c.rotateY(i*Math.PI*2/11); c.translate(p,2.35,q); pieza(c,i%2 ? C.hoja : C.hoja2,g,false); } }
+    else if (t==='matas'){ const n = Math.max(2,Math.round(W/.45)); for (let i=0;i<n;i++) bola((i+.5)*W/n,F/2,.22,.26+(i%2)*.05,i%2 ? C.hoja : C.hoja2); }
+    else if (t==='piano'){ const co = C.piano ?? C.negro; m(0,0,W,.42,.62,.12,co,.03); m(.08,.0,W-.08,.17,.745,.02,C.blanco,.005); m(0,.36,W,F*.62,.62,.3,co,.08); m(0,.5,W*.66,F,.62,.3,co,.3); for (const [a,f] of [[.12,.3],[W-.12,.3],[W*.33,F-.3]]) disco(a,f,.045,0,.62,co); m(W/2-.38,-.62,W/2+.38,-.26,.4,.1,C.lino,.05); for (const a of [W/2-.3,W/2+.3]) disco(a,-.44,.02,0,.4,co); }
+    else if (t==='billar'){ m(0,0,W,F,.62,.2,C.nogal,.06); m(.1,.1,W-.1,F-.1,.815,.012,C.tapete,.02); for (const a of [.18,W-.18]) for (const f of [.18,F-.18]) disco(a,f,.07,0,.62,C.nogal,.05); [[.3,.5,C.blanco],[.68,.45,C.barro],[.72,.58,C.petroleo],[.66,.6,C.negro]].forEach(([a,f,co]) => bola(W*a,F*f,.86,.035,co)); }
+    else if (t==='taburete'){ disco(W/2,F/2,W/2,.64,.06,C.taburete ?? C.silla); disco(W/2,F/2,.02,.03,.61,C.inox); disco(W/2,F/2,W*.45,0,.03,C.inox); }
+    else if (t==='pergola'){ const al = Math.min(H,2.4), e = .09; for (const a of [0,W-e]) for (const f of [0,F-e]) m(a,f,a+e,f+e,0,al-.01,C.inox,.01); if (H > 2){ for (let i=0;i<=5;i++) m((W-.06)*i/5,0,(W-.06)*i/5+.06,F,al-.02,.07,C.blanco,.01); caja(...rect(0,0,W,F),al+.06,.02,C.cristal,g,false); } }
+    else if (t==='caracol'){ const n = 12, al = Math.min(H*1.15,2.6), [p,q] = rect(W/2,F/2,W/2,F/2); disco(W/2,F/2,.05,0,al+.15,C.carbon); for (let i=0;i<n;i++){ const c = new THREE.BoxGeometry(W/2,.04,.24); c.translate(W/4,al*(i+1)/n,0); c.rotateY(-i*Math.PI*2/14); c.translate(p,0,q); pieza(c,C.carbon,g,false); } }
+    else if (t==='caseta'){ m(0,0,W,F,0,Math.min(H+.5,2.1),C.tapia ?? 0xe3cba8,.02); m(W*.55,F-.02,W*.9,F+.02,.02,Math.min(H,1.7),C.carbon,.01); }
+    else if (t==='casita'){ m(.08,.08,W-.08,F-.08,0,.5,0xa5523c,.02); for (const a of [.05,W-.13]) for (const f of [.05,F-.13]) m(a,f,a+.08,f+.08,0,1.5,0x7a2f25,.01); m(-.12,-.12,W+.12,F+.12,1.5,.14,0x5d6b62,.04); }
+    else if (t==='columna') m(0,0,W,F,0,H-.01,C.pared,.01);
+    else if (t==='escala'){          // escalera de mano: el pie en la pared de apoyo y la subida hacia el centro
+      const al = Math.min(H,2.3), n = 8; for (let i=1;i<=n;i++){ const k = i/(n+.5); m(.02,F*k-.03,W-.02,F*k+.03,al*k,.03,C.nogal,.005); }
+      for (const a of [.02,W-.02]){ const [p0,q0] = rect(a,0,a,0), [p1,q1] = rect(a,F,a,F), v = new THREE.Vector3(p1-p0,al,q1-q0), c = new THREE.CylinderGeometry(.025,.025,v.length(),8);
+        c.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0), v.clone().normalize()))); c.translate((p0+p1)/2,al/2,(q0+q1)/2); pieza(c,C.nogal,g,false); } }
+    else if (t==='chimenea'){        // en rincón: la pared de apoyo y la de la derecha
+      const tri = (e,h,al,co) => { const s = new THREE.Shape(), P = [[e,0],[W,0],[W,F-e]].map(([a,f]) => { const q = rect(a,f,a,f); return [q[0],-q[1]]; }); s.moveTo(...P[0]); s.lineTo(...P[1]); s.lineTo(...P[2]); s.closePath();
+        const c = new THREE.ExtrudeGeometry(s,{depth:al,bevelEnabled:false}); c.rotateX(-Math.PI/2); c.translate(0,h,0); pieza(c,co,g); };
+      tri(0,0,.42,C.ladrillo||'#b98f76'); tri(.1,.42,.42,C.carbon); tri(0,.84,.28,C.ladrillo||'#b98f76'); if (H > 1.3) tri(.12,1.12,Math.min(H,2.5)-1.12,'#d3bfa6'); }
+    else if (t==='mesita'){ m(0,0,W,F,.4,.025,C.carbon,.01); m(0,0,W,F,.1,.02,C.carbon,.01); for (const a of [.02,W-.02]) for (const f of [.02,F-.02]) disco(a,f,.014,0,.4,C.carbon); }
+    else if (t==='tv'){ m(0,.02,W,F,.22,.32,C.blanco,.01); m(0,.02,W,F,.54,.03,C.roble,.01); m(W/2-.66,.12,W/2+.66,.16,.62,.76,C.carbon,.01); m(W/2-.2,.06,W/2+.2,.24,.57,.02,C.carbon,.02); }
+    else if (t==='comoda'){ m(0,0,W,F,.04,.8,C.marco,.02); for (let i=0;i<4;i++) m(.05,F-.01,W-.05,F+.012,.1+i*.18,.16,C.armario,.005); }
+    else if (t==='espejo') m(0,0,W,.03,.03,Math.min(H,2)-.06,C.cristal,.005);
+    else if (t==='banera'){ m(0,0,W,F,0,.52,C.blanco,.03); m(.09,.09,W-.09,F-.09,.515,.012,C.piedra,.2); m(.16,.15,W-.16,F-.15,.522,.008,C.gris,.18); m(.13,.13,W-.13,F-.13,.524,.007,C.laca,.19); disco(.16,F/2,.018,.53,.16,C.inox); }
+    else if (t==='bide'){ m(.02,0,W-.02,F,0,.36,C.blanco,.17); m(.07,.12,W-.07,F-.06,.355,.012,C.gris,.13); m(.085,.135,W-.085,F-.075,.36,.01,C.laca,.12); disco(W/2,.08,.014,.36,.12,C.inox); }
+    else if (t==='ducha_r'){ const r1 = Math.min(W,F), al = Math.min(H,1.95)-.08, [p,q] = rect(W,0,W,0), sx = Math.sign(rect(0,0,0,0)[0]-p) || 1, a0 = sx < 0 ? Math.PI*1.5 : 0;   // plato de cuarto de círculo en la esquina (W,0)
+      const pl = new THREE.CylinderGeometry(r1,r1,.08,28,1,false,a0,Math.PI/2); pl.translate(p,.04,q); pieza(pl,C.blanco,g,false); const v = new THREE.CylinderGeometry(r1-.02,r1-.02,al,28,1,true,a0,Math.PI/2); v.translate(p,.08+al/2,q); pieza(v,C.cristal,g,false);
+      const ar = new THREE.CylinderGeometry(r1-.01,r1-.01,.03,28,1,true,a0,Math.PI/2); ar.translate(p,.08+al,q); pieza(ar,C.inox,g,false); disco(W-.1,.04,.012,.08,al,C.inox); }
+    else if (t==='termo'){ if (H > 2) disco(W/2,.2,.2,1.45,.7,C.blanco); }
+    else if (t==='mesa_baja'){ m(0,0,W,F,.36,.03,C.carbon,.03); m(.08,.08,W-.08,F-.08,.385,.01,C.cristal,.02); for (const a of [.06,W-.06]) for (const f of [.06,F-.06]) disco(a,f,.018,0,.36,C.carbon); }
+    else if (t==='mesa_ext'){ disco(W/2,F/2,W*.42,.7,.03,C.mesa_ext ?? C.laca); disco(W/2,F/2,.03,.02,.68,C.carbon); disco(W/2,F/2,.2,0,.02,C.carbon); silla(W/2,-.2,-1); silla(W/2,F+.2,1); }
+    else if (t==='armario'){ const n = Math.max(2, Math.round(W/.55)), al = Math.min(H,2.3)-.04; for (let i=0;i<n;i++){ m(i*W/n+.004,0,(i+1)*W/n-.004,F,.02,al,C.armario,.005); m((i+(i%2?.12:.88))*W/n-.008,F,(i+(i%2?.12:.88))*W/n+.008,F+.02,al*.4,al*.25,C.carbon,.004); } }
+    else if (t==='nevera'){ m(0,0,W,F-.03,0,Math.min(H,1.95)-.03,C.inox,.02); m(.02,F-.03,.045,F+.01,.5,Math.min(H,1.6)-.6,C.carbon,.005); }
+    else if (t==='lavadora'){ m(0,0,W,F-.02,0,.85,C.laca,.03); const [p,q] = rect(W/2,F-.02,W/2,F-.02), c = new THREE.CylinderGeometry(.19,.19,.03,28); lado ? c.rotateZ(Math.PI/2) : c.rotateX(Math.PI/2); c.translate(p,.45,q); pieza(c,C.carbon,g,false); }
+    else if (t==='escalera'){ const n = Math.max(2, Math.round(F/.27)), [de,a] = [op.de ?? 0, op.a ?? 1.4];   // sube hacia su pared, de la altura «de» a la altura «a»
+      for (let i=0; i<n; i++){ const h = de+(a-de)*(n-i)/n; m(0,F*i/n,W,F*(i+1)/n,h-(op.hueca ? .2 : h-Math.min(0,de)),op.hueca ? .2 : h-Math.min(0,de),C.peldano ?? C.piedra,.004); } }
+    else if (t==='rellano') m(0,0,W,F,op.hueca ? op.a-.2 : 0,op.hueca ? .2 : op.a,C.peldano ?? C.piedra,.004);
+    else if (t==='hogar'){ const al = Math.min(H,1.1); m(0,0,W,F,0,.28,C.ladrillo ?? C.barro,.01); m(0,0,.16,F-.06,.28,al-.28,C.ladrillo ?? C.barro,.01); m(W-.16,0,W,F-.06,.28,al-.28,C.ladrillo ?? C.barro,.01);   // chimenea recta contra la pared
+      m(.16,0,W-.16,.05,.28,al-.28,C.carbon,.005); m(.16,.05,W-.16,F-.06,al-.25,.25,C.ladrillo ?? C.barro,.01); m(-.04,0,W+.04,F,al-.02,.05,C.roble,.01); if (H > 2) m(.2,0,W-.2,F-.16,al+.03,H-al-.04,C.pared,.01); }
+    else if (t==='pila'){ m(0,0,W,F,0,.85,C.laca,.02); m(.05,.06,W-.05,F-.05,.845,.012,C.inox,.05); disco(W/2,.05,.012,.85,.22,C.carbon); }
+    else if (t==='ducha'){ m(0,0,W,F,0,.05,C.blanco,.02); disco(W/2,F/2,.05,.05,.004,C.gris); const al = Math.min(H,2)-.06; caja(...rect(op.frente ? 0 : W-.015,op.frente ? F-.015 : 0,W,F),.05,al,C.cristal,g,false); disco(.12,.05,.012,.05,al,C.carbon); }
+    else if (t==='wc'){ m(.02,0,W-.02,.17,.0,.8,C.blanco,.04); m(.04,.14,W-.04,F-.03,0,.38,C.blanco,.17); m(.03,.15,W-.03,F,.38,.045,C.laca,.18); m(.09,.23,W-.09,F-.06,.42,.008,C.piedra,.13); }
+    else if (t==='lavabo'){ m(0,0,W,F-.02,.12,.65,C.lavabo ?? C.roble,.02); m(-.01,0,W+.01,F,.77,.05,C.blanco,.02); bola(W/2,F*.56,.82,.17,C.piedra,1.15,.85).scale.set(1,1,1); disco(W/2,.07,.012,.82,.16,C.carbon); caja(...rect(.02,0,W-.02,.02),1,Math.max(.02,Math.min(H,1.8)-1.02),C.cristal,g,false); if (H > 2) m(.08,0,W-.08,.05,1.88,.05,C.blanco,.01); }
+    else if (t==='litera'){ const co = C.marco, al = Math.min(H,1.75);    // F = ancho de la cama, W = largo
+      for (const a1 of [0,W-.06]) for (const f of [0,F-.06]) m(a1,f,a1+.06,f+.06,0,al,co,.01);
+      for (const h of H > 1.6 ? [.22,1.22] : [.22]){ m(.02,.02,W-.02,F-.02,h,.1,co,.01); m(.06,.05,W-.06,F-.05,h+.1,.18,C.colcha,.06); m(.1,.1,.5,F-.1,h+.27,.1,C.manta,.06); }
+      if (H > 1.6){ m(0,F-.05,W*.78,F-.01,1.42,.24,co,.01); m(0,0,.05,F,1.42,.24,co,.01); m(W-.05,0,W,F,1.42,.24,co,.01); for (let i=0;i<5;i++) m(W*.8,F-.03,W-.04,F+.01,.3+i*.26,.04,co,.005); } }
+    else if (t==='consola'){ m(0,0,W,F,.78,.04,C.nogal,.01); m(.1,.02,.13,F-.04,.6,.18,C.carbon,.005); m(W-.13,.02,W-.1,F-.04,.6,.18,C.carbon,.005); disco(W*.8,F/2,.05,.82,.18,C.carbon); disco(W*.8,F/2,.11,.98,.12,C.barro,.05); if (H > 1.9){ const [p,q] = rect(W*.4,.03,W*.4,.03), c = new THREE.CylinderGeometry(.26,.26,.03,30); lado ? c.rotateZ(Math.PI/2) : c.rotateX(Math.PI/2); c.translate(p,1.5,q); pieza(c,C.cristal,g,false); } }
+    else if (t==='cuadro'){ const h = 1.15; if (H > 1.9){ m(0,0,W,.04,h,.8,C.carbon,.005); m(.07,.03,W-.07,.05,h+.07,.66,C.blanco,.005); m(W*.3,.045,W*.7,.056,h+.2,.36,C.barro,.02); } }
+    else if (t==='torre'){ const al = Math.min(H,2.15)-.03; m(0,0,W,F-.02,0,al,C.frente,.005); m(.03,F-.025,W-.03,F,.75,.55,C.electro,.01); m(.08,F-.005,W-.08,F+.008,.84,.3,C.carbon,.01); if (H > 1.8){ m(.03,F-.025,W-.03,F,1.36,.36,C.electro,.01); m(.08,F-.005,W-.18,F+.008,1.42,.24,C.carbon,.01); } }
+    else if (t==='chimenea_campana'){ const la = C.ladrillo ?? C.barro, pi = C.campana ?? C.piedra; m(-.04,0,W+.04,F+.05,0,.12,la,.01); m(0,0,W,F,.12,.62,la,.01); m(.14,F-.03,W-.14,F+.012,.18,.46,C.carbon,.01); m(-.07,0,W+.07,F+.07,.74,.09,la,.01);
+      if (H > 1.2) for (let i=0, n=6, h0=.83, hz=(H-.02-h0)/n; i<n; i++){ const k = .05+i*.055; m(k,0,W-k,F-i*.035,h0+i*hz,hz+.004,pi,.01); } }
+    else if (t==='lenera'){ const al = Math.min(H,1.95); m(0,0,.08,F,0,al,C.pared,.005); m(W-.08,0,W,F,0,al,C.pared,.005); if (H > 1){ m(.08,0,W-.08,F,.98,.07,C.pared,.005); m(W/2-.04,0,W/2+.04,F,0,.98,C.pared,.005); }
+      for (let i=0;i<7;i++) for (let j=0;j<3;j++) disco(.15+i*.075,F*(.25+j*.25),.032,0,.62+((i*3+j)%4)*.07,C.tronco); if (H > 1.8) m(-.05,0,W+.05,F+.1,al,.08,C.teja ?? C.barro,.03); }
+    else if (t==='vigas'){ const al = Math.min(H+.25,2.4), n = Math.max(3,Math.round(W/.5)); if (H > 2) for (let i=0;i<=n;i++) m((W-.09)*i/n,0,(W-.09)*i/n+.09,F,al,.1,C.viga ?? C.nogal,.02); }
+    else if (t==='cabina'){ m(0,0,W,F,0,.05,C.inox,.01); m(0,0,W,.05,0,Math.min(H,2.1),C.inox,.01); m(0,0,.05,F,0,Math.min(H,2.1),C.inox,.01); m(W-.05,0,W,F,0,Math.min(H,2.1),C.inox,.01); }
+    else if (t==='deposito'){ const r = Math.min(W,F)/2, c = new THREE.CylinderGeometry(r,r,Math.min(H,1.7),24); c.translate(r,Math.min(H,1.7)/2,r); const q = pieza(c,0x7fa0c4,g,false); q.position.set(x,0,y); }
+    else if (t==='barra'){ m(0,0,W,F,0,1.0,C.frente,.01); m(-.02,-.02,W+.02,F+.06,1.0,.04,C.encimera,.01); }
+    else m(0,0,W,F,0,.5,C.piedra);
+  });
+  Object.assign(C, CM);
+  return g;
+}
+
+// ---------- Solar o nave: terreno, calles, vecinos y lo que hay o podría haber encima ----------
+// CASA.solar es una lista de elementos en metros: x a la derecha, y hacia la calle de delante, alturas hacia arriba. «en» = modos en los que sale (sin él, en todos).
+const color = c => c[0] === '#' ? parseInt(c.slice(1),16) : C[c];
+function lona(poli, h, s, padre){       // cara de arriba con dibujo, 2 x 2 m por repetición
+  const g = new THREE.ShapeGeometry(new THREE.Shape(poli.map(([x,y]) => new THREE.Vector2(x,-y)))), q = g.attributes.position, t = g.attributes.uv; g.rotateX(-Math.PI/2);
+  for (let i=0;i<q.count;i++){ q.setY(i,h); t.setXY(i, q.getX(i)/2, q.getZ(i)/2); } g.computeVertexNormals(); const m = new THREE.Mesh(g, suelos(s)); m.receiveShadow = true; padre.add(m); }
+const HACER = {
+  losa(e,g){ const p = e.p.map(([x,y]) => [x,-y]), hu = e.huecos && e.huecos.map(h => h.map(([x,y]) => [x,-y])); prisma(p, (e.h||0)-(e.g||.2), (e.g||.2)-(e.s ? .004 : 0), color(e.c || '#8a8f99'), g, hu); if (e.s && !hu) lona(e.p, e.h||0, e.s, g); },
+  prisma(e,g){ prisma(e.p.map(([x,y]) => [x,-y]), e.z||0, e.alto, color(e.c), g); },
+  caja(e,g){ caja(e.p[0],e.p[1],e.p[2],e.p[3], e.z||0, e.alto, color(e.c), g, e.borde !== 0); },
+  tejado(e,g){ // a dos aguas sobre un rectángulo; cumbrera a lo largo de x (eje 'x') o de y
+    const [x1,y1,x2,y2] = e.p, z = e.z, a = e.alto, v = .3, S = e.eje === 'y' ? [[x1-v,0],[(x1+x2)/2,a],[x2+v,0]] : [[y1-v,0],[(y1+y2)/2,a],[y2+v,0]], d = .12, L = e.eje === 'y' ? y2-y1+2*v : x2-x1+2*v;
+    const s = new THREE.Shape([...S, ...[...S].reverse().map(([u,w]) => [u,w+d])].map(q => new THREE.Vector2(...q))), t = new THREE.ExtrudeGeometry(s,{depth:L, bevelEnabled:false});
+    if (e.eje === 'y') t.translate(0,z,y1-v); else { t.rotateY(-Math.PI/2); t.translate(x2+v,z,0); } pieza(t, color(e.c), g); },
+  // pared con huecos de verdad: de a (izquierda) a b (derecha) vista desde fuera; perfil opcional [[u,altura]…] para los hastiales
+  pared(e,g){ const [a,b] = [e.a,e.b], L = Math.hypot(b[0]-a[0],b[1]-a[1]), k = new THREE.Group(), gr = e.e || .2; k.position.set(a[0], e.z||0, a[1]); k.rotation.y = -Math.atan2(b[1]-a[1], b[0]-a[0]); g.add(k);
+    const s = new THREE.Shape([[0,0],[L,0],...(e.perfil ? [...e.perfil].reverse() : [[L,e.alto],[0,e.alto]])].map(q => new THREE.Vector2(...q)));
+    for (const [u0,u1,v0,v1] of e.huecos || []) s.holes.push(new THREE.Path([[u0,v0],[u1,v0],[u1,v1],[u0,v1]].map(q => new THREE.Vector2(...q))));
+    const t = new THREE.ExtrudeGeometry(s,{depth:gr, bevelEnabled:false}); t.translate(0,0,-gr); pieza(t, color(e.c), k); hojas(e.huecos || [], k, -gr/2-.03, e); for (const [u,v,w,h,c] of e.manchas || []) caja(u,0,u+w,.012,v,h,color(c),k,false); },
+  // puertas y ventanas pegadas a un volumen macizo
+  huecos(e,g){ const [a,b] = [e.a,e.b], k = new THREE.Group(); k.position.set(a[0], e.z||0, a[1]); k.rotation.y = -Math.atan2(b[1]-a[1], b[0]-a[0]); g.add(k); hojas(e.l, k, 0, e); },
+  muro(e,g){ const w = (e.e||.2)/2; e.p.slice(1).forEach((b,i) => { const a = e.p[i], L = Math.hypot(b[0]-a[0],b[1]-a[1]), k = new THREE.Group(); k.position.set(a[0], e.z||0, a[1]); k.rotation.y = -Math.atan2(b[1]-a[1], b[0]-a[0]); g.add(k); caja(-w,-w,L+w,w,0,e.alto,color(e.c),k); }); },
+  reja(e,g){ e.p.slice(1).forEach((b,i) => { const a = e.p[i], L = Math.hypot(b[0]-a[0],b[1]-a[1]), k = new THREE.Group(), al = e.alto||1, co = color(e.c||'carbon'); k.position.set(a[0], e.z||0, a[1]); k.rotation.y = -Math.atan2(b[1]-a[1], b[0]-a[0]); g.add(k);
+    caja(0,-.025,L,.025,al-.05,.05,co,k,false); if (e.vidrio) caja(0,-.012,L,.012,.05,al-.12,C.cristal,k,false); const n = Math.max(1,Math.round(L/(e.paso || (e.vidrio ? 1.2 : .14)))); for (let j=0;j<=n;j++) caja(L*j/n-.012,-.012,L*j/n+.012,.012,0,al,co,k,false); }); },
+  arbol(e,g){ const r = e.r||1.2, al = e.alto||3.4, c = new THREE.CylinderGeometry(.09,.13,al-r,8); c.translate(e.x,(al-r)/2+(e.z||0),e.y); pieza(c,C.tronco,g,false);
+    [[0,0,0,1],[.55,-.25,.2,.62],[-.5,-.2,-.25,.66],[.1,.35,-.3,.6]].forEach(([i,j,k,s],n) => { const b = new THREE.IcosahedronGeometry(r*s*.8,2); b.translate(e.x+i*r,al-r*.35+j*r+(e.z||0),e.y+k*r); pieza(b,n%2?C.hoja2:C.hoja,g,false); }); },
+  palmera(e,g){ const al = e.alto||5, z = e.z||0, c = new THREE.CylinderGeometry(.13,.2,al,8); c.translate(e.x,al/2+z,e.y); pieza(c,C.tronco,g,false);
+    for (let i=0;i<11;i++){ const k = new THREE.Group(); k.position.set(e.x,al+z,e.y); k.rotation.y = i*Math.PI*2/11; g.add(k); const s = new THREE.Shape(); s.moveTo(0,0); s.quadraticCurveTo(.9,.75,2,-.5-(i%2)*.3); s.quadraticCurveTo(.9,.35,0,-.12); const t = new THREE.ExtrudeGeometry(s,{depth:.16,bevelEnabled:false}); t.translate(0,0,-.08); pieza(t,i%2?C.hoja:C.hoja2,k,false); } },
+  mata(e,g){ const r = e.r||.45; [[0,0,1],[.7,.25,.7],[-.6,.3,.75]].forEach(([i,j,s],n) => { const b = new THREE.IcosahedronGeometry(r*s,1); b.scale(1,.75,1); b.translate(e.x+i*r,r*s*.55+(e.z||0),e.y+j*r); pieza(b,e.c ? color(e.c) : n%2?C.hoja2:C.hoja,g,false); }); },
+  coche(e,g){ const k = new THREE.Group(); k.position.set(e.x,e.z||0,e.y); k.rotation.y = (e.giro||0)*Math.PI/180; g.add(k); const c = color(e.c||'#b9bec6'); suave(-.9,-2.15,.9,2.15,.28,.55,c,k,.3); suave(-.78,-1.05,.78,1.35,.82,.5,0x2b3038,k,.3); suave(-.7,-.9,.7,1.2,1.3,.06,c,k,.25);
+    for (const x of [-.82,.82]) for (const y of [-1.35,1.35]){ const r = new THREE.CylinderGeometry(.32,.32,.2,14); r.rotateZ(Math.PI/2); r.translate(x,.32,y); pieza(r,0x22252e,k,false); } },
+  persona(e,g){ const z = e.z||0, c = new THREE.CylinderGeometry(.15,.2,1.45,10); c.translate(e.x,.73+z,e.y); pieza(c,0x003087,g,false); const b = new THREE.SphereGeometry(.13,10,8); b.translate(e.x,1.6+z,e.y); pieza(b,0x003087,g,false); },
+  farola(e,g){ caja(e.x-.05,e.y-.05,e.x+.05,e.y+.05,0,e.alto||5,C.gris,g,false); caja(e.x-.12,e.y-(e.brazo ?? .9),e.x+.12,e.y+.05,e.alto||5,.07,C.gris,g,false); },
+  poste(e,g){ const c = new THREE.CylinderGeometry(.09,.15,e.alto||8,8); c.translate(e.x,(e.alto||8)/2,e.y); pieza(c,color(e.c||'#a99c88'),g,false); },
+  texto(e,g){ rotulo(e.t, e.x, e.z ?? .4, e.y, g, '', !!e.tapable); },
+  // medida de un lado: raya con topes a «sep» metros por fuera (a la derecha según se va de a a b) y su rótulo
+  cota(e,g){ const [a,b] = [e.a,e.b], L = Math.hypot(b[0]-a[0],b[1]-a[1]), s = e.sep ?? .8, nx = -(b[1]-a[1])/L*s, ny = (b[0]-a[0])/L*s, k = new THREE.Group(), z = e.z ?? .06; k.position.set(a[0]+nx, z, a[1]+ny); k.rotation.y = -Math.atan2(b[1]-a[1], b[0]-a[0]); k.userData.cota = true; g.add(k);
+    caja(0,-.04,L,.04,0,.02,0x003087,k,false); for (const u of [0,L]) caja(u-.04,-.3,u+.04,.3,0,.02,0x003087,k,false); rotulo(metros(e.v ?? L), (a[0]+b[0])/2+nx, z+.15, (a[1]+b[1])/2+ny, g, 'medida'); },
+  norte(e,g){ const [dx,dy] = e.dir, s = new THREE.Shape([[0,1.3],[.62,-.85],[0,-.35],[-.62,-.85]].map(p => new THREE.Vector2(...p))), t = new THREE.ShapeGeometry(s); t.rotateX(-Math.PI/2); t.rotateY(-Math.atan2(dx,-dy)); t.translate(e.x,.09,e.y);
+    g.add(new THREE.Mesh(t, new THREE.MeshBasicMaterial({color:0x003087, side:THREE.DoubleSide}))); const l = Math.hypot(dx,dy); rotulo('Norte', e.x+dx/l*2.1, .3, e.y+dy/l*2.1, g); },
+};
+// hojas de los huecos: [u0,u1,v0,v1,tipo,color]
+function hojas(l, k, z, e){ for (const [a,b,c,d,t,co] of l){ const marco = color(co || e.marco || '#3d424e'), W = b-a, m = (u0,u1,v0,v1,p,q,cc,bo=false) => caja(u0,z+p,u1,z+q,v0,v1-v0,cc,k,bo);
+  if (!t || t === 'vacio') continue;
+  if (t === 'puerta'){ m(a,b,c,d,0,.05,marco,true); m(b-.16,b-.1,c+.95,c+1.1,.05,.1,0xd8d8d4); continue; }
+  if (t === 'garaje'){ m(a,b,c,d,0,.04,marco,true); for (let y=c+.3;y<d-.05;y+=.3) m(a,b,y,y+.025,.04,.055,0x9aa0a8); continue; }
+  if (t === 'lamas'){ m(a,b,c,d,0,.02,0x5a606b); for (let y=c+.04;y<d-.03;y+=.11) m(a,b,y,y+.055,.02,.07,marco); continue; }
+  if (t === 'tapiado'){ m(a,b,c,d,0,.03,marco,true); continue; }
+  m(a,b,c,d,.0,.03,0x5f7f96); const n = Math.max(1, Math.round(W/1.1)); m(a,b,d-.06,d,.03,.07,marco); m(a,b,c,c+.06,.03,.07,marco); for (let i=0;i<=n;i++){ const u = a+(W-.06)*i/n; m(u,u+.06,c,d,.03,.07,marco); } } }
+function escenaSolar(){ const g = new THREE.Group(); for (const e of CASA.solar) if (!e.en || e.en.includes(modo?.id)) HACER[e.k](e, g); return g; }
+
+// ---------- Escena ----------
+const caj = $('escena');
+let ren;
+try { ren = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true}); }
+catch (e){ $('pista').textContent = 'Este navegador no puede mostrar el plano 3D. Prueba con otro.'; throw e; }
+ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.outputEncoding = THREE.sRGBEncoding;
+ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; caj.prepend(ren.domElement);
+const esc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(20, 1, .5, 900), giro = new THREE.Group(); esc.add(giro);
+esc.add(new THREE.HemisphereLight(0xffffff, 0xb9b2b0, .74));
+const luz = new THREE.DirectionalLight(0xfff4e0, .5); esc.add(luz); luz.castShadow = true; luz.shadow.mapSize.set(2048,2048); luz.shadow.radius = 3; luz.shadow.bias = -.0008; luz.shadow.normalBias = .03;
+
+const piso = CASA.tipo === 'piso'; document.body.classList.toggle('piso', piso);
+const VISTAS = CASA.solar ? [['solar','']] : piso ? [['bajas','Paredes bajas'],['altas','Paredes altas']]
+  : [['todo','Casa entera'],['separar','Separar plantas'], ...CASA.plantas.map((p,i) => ['p'+i, p.nombre])];
+let planta = 'todas', orden = new URLSearchParams(location.search).get('orden') || 'fila', separa = .5, vista = VISTAS[0][0], ejes = 3, auto = false, nombres = true, medidas = !!CASA.solar, radio = 10, medio = V(1,1,1), zoom = 1, sucio = true;
+let parcela = null; const conParcela = () => parcela ?? (planta !== 'todas' ? !!CASA.pisos?.find(p => p.id === planta)?.abre_parcela : orden === 'bloque');   // con toda la parcela, o solo la casa
+const junto = () => !!CASA.pisos && planta === 'todas' && orden !== 'fila';
+const inicio = () => CASA.solar ? modo?.giro || CASA.giro || [-.5,.6] : junto() ? [.6, orden === 'pila' ? .5 : .62] : [CASA.pisos ? .28 : piso ? .5 : -.62, piso ? .95 : .55];
+let [yaw, pit] = inicio(), destino = null, fase = 0;
+const Q = giro.quaternion, eul = (y,p) => new THREE.Quaternion().setFromEuler(new THREE.Euler(p, y, 0, 'XYZ'));
+const X = V(1,0,0), Y = V(0,1,0), Z = V(0,0,1), dq = (e,a) => new THREE.Quaternion().setFromAxisAngle(e, a);
+Q.copy(eul(yaw,pit));
+
+function encuadrar(){                 // coloca las plantas en altura, centra el dibujo y ajusta la luz
+  const niveles = cuerpo.children.filter(f => f.userData.nivel !== undefined);
+  if (niveles.length){ const fondo = Math.max(...CASA.pisos.map(p => (Math.max(...p.rooms.map(r => r[4])) - Math.min(...p.rooms.map(r => r[2])))/100)), salto = orden === 'bloque' ? 2.8 : 2.8 + separa*fondo*.7;
+    for (const f of niveles) f.position.y = f.userData.nivel*salto; }
+  const b = new THREE.Box3(); cuerpo.position.set(0,0,0); const q = Q.clone(); Q.identity(); giro.updateMatrixWorld(true); b.setFromObject(cuerpo); Q.copy(q);
+  if (CASA.solar){ const [x1,y1,x2,y2,h] = modo?.marco || CASA.marco; b.set(V(x1,0,y1), V(x2,h,y2)); }
+  const c = b.getCenter(V()), t = b.getSize(V()); cuerpo.position.copy(c.negate()); radio = t.length()/2; medio = t.multiplyScalar(.5);
+  Object.assign(luz.shadow.camera, {left:-radio, right:radio, top:radio, bottom:-radio, near:1, far:radio*5}); luz.shadow.camera.updateProjectionMatrix();
+  luz.position.set(-.45,.8,1.5).normalize().multiplyScalar(radio*2.5);
+}
+function montar(){
+  if (cuerpo){ giro.remove(cuerpo); suelta(cuerpo); }
+  rotulos = []; muebles = []; cuerpo = CASA.solar ? escenaSolar() : CASA.pisos ? pisosConTabiques(junto() && orden === 'bloque' ? 'altas' : vista) : piso ? pisoConTabiques(vista) : casaPorPlantas(vista); giro.add(cuerpo);
+  encuadrar();
+  $('rotulos').replaceChildren(...rotulos.map(r => { const s = document.createElement('span'); s.className = r.clase; const n = s.appendChild(document.createElement('div')); n.className = 'n'; r.texto.split('\n').forEach((x,i) => { if (i) n.append(document.createElement('br')); n.append(tr(x)); });
+    if (r.cota){ const c = s.appendChild(document.createElement('div')); c.className = 'cota'; c.textContent = r.cota; }
+    if (enTour && r.escena){ s.classList.add('ir'); s.setAttribute('role','button'); s.onclick = () => parent.postMessage({escena:r.escena}, location.origin); }
+    r.el = s; return s; }));
+  document.querySelectorAll('#plantas button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === planta));
+  document.querySelectorAll('#orden button').forEach(b => b.setAttribute('aria-pressed', b.dataset.o === orden));
+  $('orden').hidden = !CASA.pisos || planta !== 'todas'; if (CASA.sin_bloque) $('orden').querySelector('[data-o=bloque]').hidden = true; $('hueco').hidden = !junto() || orden !== 'pila'; $('vistas').hidden = !!CASA.solar || junto() && orden === 'bloque';
+  document.querySelectorAll('#vistas button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === vista));
+  $('terreno').hidden = !(CASA.pisos || [CASA]).some(p => (planta === 'todas' || p.id === planta) && (p.formas || []).some(f => f.lejos)); for (const b of $('terreno').children) b.setAttribute('aria-pressed', !!+b.dataset.n === conParcela());
+  medir();
+}
+function medir(){ const w = caj.clientWidth, h = caj.clientHeight; if (!w || !h) return; ren.setSize(w,h); cam.aspect = w/h; sucio = true; }
+function extremos(){                  // hueco que ocupa en pantalla: x menor, x mayor, y menor, y mayor (de -1 a 1)
+  const r = [9,-9,9,-9];
+  for (const a of [-1,1]) for (const b of [-1,1]) for (const c of [-1,1]){ const p = V(a*medio.x, b*medio.y, c*medio.z).applyQuaternion(Q).project(cam); r[0]=Math.min(r[0],p.x); r[1]=Math.max(r[1],p.x); r[2]=Math.min(r[2],p.y); r[3]=Math.max(r[3],p.y); }
+  return r;
+}
+function pintar(){
+  const mitad = Math.tan(cam.fov*Math.PI/360), ajuste = Math.min(1, cam.aspect);
+  const w = caj.clientWidth, h = caj.clientHeight;
+  cam.position.set(0,0, radio*1.04/(mitad*ajuste)/zoom); cam.clearViewOffset(); cam.updateMatrixWorld(); giro.updateMatrixWorld(true);
+  const e = extremos(); cam.setViewOffset(w, h, (e[0]+e[1])/4*w, -(e[2]+e[3])/4*h, w, h);   // la perspectiva descentra el dibujo: se vuelve a centrar
+  ren.render(esc, cam);
+  const rayo = new THREE.Raycaster(), up = V(0,1,0).applyQuaternion(Q), puestos = [];
+  for (const r of rotulos){
+    const p = r.p.clone(); r.padre.localToWorld(p); const mundo = p.clone(); p.project(cam);
+    let ver = (r.clase === 'planta' ? true : CASA.pisos && planta === 'todas' && w < 600 && !medidas ? false : r.clase ? medidas : nombres || (medidas && r.cota)) && up.z > .02 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1;
+    r.el.style.visibility = 'hidden';
+    if (!ver) continue;
+    if (r.tapable){ const d = mundo.clone().sub(cam.position), l = d.length(); rayo.set(cam.position, d.normalize()); rayo.far = l-.4; if (rayo.intersectObject(cuerpo, true).some(o => o.object.isMesh)) continue; }
+    const a = r.el.offsetWidth, l = r.el.offsetHeight, x0 = (p.x+1)/2*w - a/2, y0 = (1-p.y)/2*h - l/2;
+    const sitio = [[0,0],[0,.55],[0,-.55],[.35,0],[-.35,0],[.35,.6],[-.35,.6],[.35,-.6],[-.35,-.6],[.7,0],[-.7,0],[0,1.1],[0,-1.1],[.6,1.1],[.6,-1.1],[-.6,1.1],[-.6,-1.1]].slice(0, piso || CASA.solar ? 17 : 1).map(([i,j]) => [x0+i*a, y0+j*l]).find(([x,y]) => !puestos.some(o => x < o[2]+2 && x+a+2 > o[0] && y < o[3]+2 && y+l+2 > o[1]));
+    if (!sitio) continue; const [x,y] = sitio;
+    puestos.push([x,y,x+a,y+l]); r.el.style.transform = `translate(${x}px,${y}px)`; r.el.style.visibility = 'visible';
+  }
+}
+function girar(ey, ex, ez = 0){       // radianes sobre cada eje
+  destino = null;
+  if (ejes === 2){ yaw += ey; pit = Math.max(-.35, Math.min(Math.PI/2, pit+ex)); Q.copy(eul(yaw,pit)); }
+  else Q.premultiply(dq(Y,ey)).premultiply(dq(X,ex)).premultiply(dq(Z,ez)).normalize();
+  sucio = true;
+}
+function ir(y, p){ auto = false; yaw = y; pit = p; destino = eul(y,p); zoom = 1; estado(); }
+let antes = performance.now(), pulsado = null;
+function paso(t){
+  const dt = Math.min(.05, (t-antes)/1000); antes = t;
+  if (pulsado) girar(pulsado.y*dt*1.4, pulsado.x*dt*1.4, pulsado.z*dt*1.4);
+  if (destino){ Q.slerp(destino, 1-Math.exp(-dt*8)); if (Q.angleTo(destino) < .003){ Q.copy(destino); destino = null; } sucio = true; }
+  else if (auto && !dedos.size && !pulsado){
+    fase += dt;
+    if (ejes === 2){ yaw += dt*.5; pit += (.62 + .3*Math.sin(fase*.6) - pit)*dt*1.5; Q.copy(eul(yaw,pit)); }
+    else { Q.multiply(dq(Y,dt*.5)); Q.premultiply(dq(X,dt*.28)).premultiply(dq(Z,dt*.17)).normalize(); }
+    sucio = true;
+  }
+  if (sucio){ sucio = false; pintar(); }
+  requestAnimationFrame(paso);
+}
+// aviso: la primera frase es fija; la segunda cambia con lo que se está viendo
+function avisos(){ if (IDI < 0) return CASA.aviso; const f = (CASA.aviso || '').match(/[^.]+\.\s*/g) || [], todo = f.slice(1).join('').trim(); return tr('Plano orientativo, no profesional: solo para conocer la distribución.') + ' ' + tr(TEXTOS[todo] ? todo : piso ? 'No está a escala. Las alturas y los muebles son supuestos.' : 'Medidas aproximadas; pueden variar respecto a las reales.'); }
+const hayMuebles = () => CASA.pisos ? !!CASA.muebles : !!CASA.muebles?.length;
+function estado(){
+  $('auto').textContent = tr(auto ? 'Parar giro' : 'Girar solo'); $('auto').setAttribute('aria-pressed', auto);
+  document.querySelectorAll('#ejes button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === ejes)); $('ladear').hidden = ejes === 2;
+  $('nombres').setAttribute('aria-pressed', nombres); for (const [id,v] of [['medidas',medidas],['muebles',conMuebles]]) for (const b of $(id).children) b.setAttribute('aria-pressed', !!+b.dataset.n === v);
+  for (const m of muebles) m.visible = conMuebles; $('rotulos').classList.toggle('cotas', medidas); $('rotulos').classList.toggle('sinnombre', !nombres);
+  $('aviso').textContent = avisos() + (medidas && CASA.aviso_medidas ? ' ' + (IDI < 0 ? CASA.aviso_medidas : tr('Medidas aproximadas; pueden variar respecto a las reales.')) : '');
+  for (const b of $('modos').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.m === modo?.id);
+  $('estilo').value = modo?.estilo ? modo.id : ''; $('estilo').classList.toggle('puesto', !!modo?.estilo); $('propuesta').hidden = !modo?.estilo && !modo?.rotulo; $('propuesta').textContent = tr(modo?.rotulo || 'Propuesta de decoración'); if (cuerpo) cuerpo.traverse(o => { if (o.userData.cota) o.visible = medidas; }); $('muebles').hidden = !hayMuebles(); sucio = true;
+}
+// dedo o ratón: uno arrastra, dos acercan y ladean
+const dedos = new Map(); let pinza = null;
+const par = () => { const [a,b] = [...dedos.values()]; return {d:Math.hypot(a[0]-b[0],a[1]-b[1]), g:Math.atan2(b[1]-a[1],b[0]-a[0])}; };
+caj.addEventListener('pointerdown', e => { if (e.target.closest('button,.ir')) return; caj.setPointerCapture(e.pointerId); dedos.set(e.pointerId,[e.clientX,e.clientY]); $('pista').hidden = true; pinza = dedos.size === 2 ? par() : null; });
+caj.addEventListener('pointermove', e => { const a = dedos.get(e.pointerId); if (!a) return; const n = [e.clientX,e.clientY]; dedos.set(e.pointerId, n);
+  if (dedos.size === 1){ const k = 3.4/Math.min(caj.clientWidth, caj.clientHeight); girar((n[0]-a[0])*k, (n[1]-a[1])*k); }
+  else if (dedos.size === 2 && pinza){ const p = par(); acercar(p.d/pinza.d); let g = p.g-pinza.g; if (g > Math.PI) g -= 2*Math.PI; if (g < -Math.PI) g += 2*Math.PI; if (ejes === 3) girar(0,0,-g); pinza = p; } });
+const suelto = e => { dedos.delete(e.pointerId); pinza = null; };
+caj.addEventListener('pointerup', suelto); caj.addEventListener('pointercancel', suelto);
+const acercar = f => { zoom = Math.max(.5, Math.min(4, zoom*f)); sucio = true; };
+caj.addEventListener('wheel', e => { e.preventDefault(); acercar(Math.exp(-e.deltaY*.0012)); }, {passive:false});
+caj.addEventListener('keydown', e => { if (e.target !== caj) return; const s = .12, k = {ArrowLeft:[-s,0,0],ArrowRight:[s,0,0],ArrowUp:[0,-s,0],ArrowDown:[0,s,0],q:[0,0,s],e:[0,0,-s]}[e.key];
+  if (k){ e.preventDefault(); girar(k[0],k[1],ejes===3?k[2]:0); } else if (e.key === '+') acercar(1.15); else if (e.key === '-') acercar(1/1.15); });
+document.querySelectorAll('[data-eje]').forEach(b => {
+  const v = {x:0,y:0,z:0}; v[b.dataset.eje] = +b.dataset.s;
+  b.addEventListener('pointerdown', () => { pulsado = v; destino = null; }); for (const f of ['pointerup','pointerleave','pointercancel']) b.addEventListener(f, () => pulsado = null);
+  b.addEventListener('click', e => { if (e.detail === 0) girar(v.y*.2, v.x*.2, v.z*.2); });
+  b.addEventListener('contextmenu', e => e.preventDefault());
+});
+$('vistas').innerHTML = VISTAS.map(([v,n]) => `<button id="v-${v}" data-v="${v}">${tr(n)}</button>`).join('');
+if (CASA.pisos){ $('plantas').hidden = false; $('plantas').innerHTML = [{id:'todas', nombre:'Todas las plantas'}, ...CASA.pisos].map(p => `<button data-p="${p.id}">${tr(p.nombre)}</button>`).join('');
+  $('plantas').onclick = e => { const p = e.target.dataset.p; if (p){ const j = junto(); planta = p; zoom = 1; montar(); if (j || junto()) ir(...inicio()); } };
+  $('orden').innerHTML = [['fila','Una al lado de otra'],['pila','Una sobre otra'],['bloque','Casa entera']].map(([o,n]) => `<button data-o="${o}">${tr(n)}</button>`).join('');
+  $('orden').onclick = e => { const o = e.target.dataset.o; if (o){ orden = o; montar(); ir(...inicio()); } };
+  const r = $('hueco').querySelector('input'); r.value = separa*100; r.oninput = () => { separa = r.value/100; encuadrar(); sucio = true; }; }
+$('terreno').onclick = e => { if (e.target.dataset.n){ parcela = !!+e.target.dataset.n; zoom = 1; montar(); estado(); } }; for (const b of $('terreno').children) b.textContent = tr(b.textContent);
+$('vistas').onclick = e => { const v = e.target.dataset.v; if (v){ vista = v; montar(); } };
+$('ejes').onclick = e => { const n = +e.target.dataset.n; if (!n) return; if (n === 2 && ejes === 3){ const f = Z.clone().applyQuaternion(Q.clone().invert()); yaw = Math.atan2(-f.x, f.z); pit = Math.max(-.35, Math.asin(Math.max(-1,Math.min(1,f.y)))); destino = eul(yaw,pit); } ejes = n; estado(); };
+$('auto').onclick = () => { auto = !auto; destino = null; $('pista').hidden = true; estado(); };
+$('mas').onclick = () => acercar(1.25); $('menos').onclick = () => acercar(1/1.25);
+$('arriba').onclick = () => ir(0, Math.PI/2); $('inicio').onclick = () => ir(...inicio());
+$('nombres').onclick = () => { nombres = !nombres; estado(); }; $('medidas').onclick = e => { if (e.target.dataset.n){ medidas = !!+e.target.dataset.n; estado(); } };
+$('otros').onclick = () => { const a = document.querySelector('footer').classList.toggle('abierto'); $('otros').textContent = tr(a ? 'Menos botones' : 'Más botones'); $('otros').setAttribute('aria-expanded', a); };
+$('muebles').onclick = e => { if (e.target.dataset.n){ conMuebles = !!+e.target.dataset.n; estado(); } };
+$('medidas').hidden = piso && !CASA.escala_medidas; $('muebles').hidden = !hayMuebles(); $('lugar').textContent = [CASA.lugar, CASA.ref].filter(Boolean).join(' · ');
+$('modos').hidden = !MODOS.length; const estilos = MODOS.filter(m => m.estilo);
+$('modos').querySelector('.grupo').innerHTML = MODOS.filter(m => !m.estilo).map(m => `<button data-m="${m.id}">${tr(m.nombre)}</button>`).join('');
+$('estilo').hidden = !estilos.length; $('estilo').innerHTML = `<option value="" disabled>${tr('Redecora')}</option>` + estilos.map(m => `<option value="${m.id}">${tr(m.nombre)}</option>`).join('');
+const cambiar = id => { ponerModo(id); montar(); if (CASA.solar){ Q.copy(eul(...[yaw,pit] = inicio())); destino = null; zoom = 1; } estado(); };
+if (CASA.enlace){ const a = $('dentro'); a.hidden = false; a.href = CASA.enlace.url; a.textContent = tr(CASA.enlace.texto); }
+$('modos').onclick = e => { if (e.target.dataset.m) cambiar(e.target.dataset.m); }; $('estilo').onchange = e => cambiar(e.target.value);
+if (IDI >= 0){ document.documentElement.lang = IDIOMAS[IDI]; if (IDIOMAS[IDI] === 'ar') for (const e of document.querySelectorAll('header,footer')) e.dir = 'rtl';
+  const nodos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode:n => n.parentNode.tagName === 'SCRIPT' ? 2 : 1}); while (nodos.nextNode()){ const n = nodos.currentNode, t = n.data.trim(); if (TEXTOS[t]) n.data = tr(t); }
+  document.querySelectorAll('[aria-label]').forEach(e => e.setAttribute('aria-label', tr(e.getAttribute('aria-label')))); $('escena').setAttribute('aria-label', tr('Plano 3D')); document.title = [tr('Plano 3D'), CASA.lugar, CASA.ref].filter(Boolean).join(' · '); }
+new ResizeObserver(medir).observe(caj); montar(); estado(); requestAnimationFrame(paso);
+// Lo usa generar.js para sacar la imagen fija con el mismo modelo
+window.plano3d = {modos:MODOS.map(m => m.id), modo:cambiar, orden(o){ orden = o; }, parcela(v){ parcela = v; }, foto(v, y, p, hueco = .84, lente = 20, piso = planta){ planta = piso; cam.fov = lente; auto = false; destino = null; vista = v; montar(); Q.copy(eul(y,p)); zoom = 1; pintar();
+  cam.clearViewOffset(); const e = extremos(); zoom = hueco*2/Math.max(e[1]-e[0], e[3]-e[2]); pintar();
+  return {png:ren.domElement.toDataURL('image/png'), w:caj.clientWidth, h:caj.clientHeight, rotulos:[...document.querySelectorAll('#rotulos span')].filter(s => s.style.visibility === 'visible').map(s => ({html:[...s.children].filter(x => x.offsetWidth).map(x => x.innerHTML).join('<br>'), t:s.style.transform}))}; }};
+}
+</script></body></html>
