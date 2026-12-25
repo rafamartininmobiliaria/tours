@@ -5,7 +5,7 @@
  </kyero>
  <property>
   <id>RMI00033</id>
-  <date>2026-12-24 05:41:55</date>
+  <date>2026-12-25 05:42:01</date>
   <ref>EXP14053</ref>
   <price>75000</price>
   <currency>EUR</currency>
@@ -52,142 +52,97 @@
   </features>
   <images>
    <image id="1">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-1.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-1.jpg</url>
    </image>
    <image id="2">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-2.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-2.jpg</url>
    </image>
    <image id="3">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-3.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-3.jpg</url>
    </image>
    <image id="4">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-4.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-4.jpg</url>
    </image>
    <image id="5">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-5.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-5.jpg</url>
    </image>
    <image id="6">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-6.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-6.jpg</url>
    </image>
    <image id="7">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-7.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-7.jpg</url>
    </image>
    <image id="8">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-8.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-8.jpg</url>
    </image>
    <image id="9">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-9.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-9.jpg</url>
    </image>
    <image id="10">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-10.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-10.jpg</url>
    </image>
    <image id="11">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-11.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-11.jpg</url>
    </image>
    <image id="12">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-12.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-12.jpg</url>
    </image>
    <image id="13">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-13.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-13.jpg</url>
    </image>
    <image id="14">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-14.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-14.jpg</url>
    </image>
    <image id="15">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-15.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-15.jpg</url>
    </image>
    <image id="16">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-16.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-16.jpg</url>
    </image>
    <image id="17">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-17.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-17.jpg</url>
    </image>
    <image id="18">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-18.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-18.jpg</url>
    </image>
    <image id="19">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-19.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-19.jpg</url>
    </image>
    <image id="20">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-20.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-20.jpg</url>
    </image>
    <image id="21">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-21.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-21.jpg</url>
    </image>
    <image id="22">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-22.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-22.jpg</url>
    </image>
    <image id="23">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-23.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-23.jpg</url>
    </image>
    <image id="24">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-24.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-24.jpg</url>
    </image>
    <image id="25">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-25.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-25.jpg</url>
    </image>
    <image id="26">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-26.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-26.jpg</url>
    </image>
    <image id="27">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-27.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-27.jpg</url>
    </image>
    <image id="28">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-28.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-28.jpg</url>
    </image>
    <image id="29">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-29.jpg</url>
-   </image>
-   <image id="30">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-30.jpg</url>
-   </image>
-   <image id="31">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-31.jpg</url>
-   </image>
-   <image id="32">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-32.jpg</url>
-   </image>
-   <image id="33">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-33.jpg</url>
-   </image>
-   <image id="34">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-34.jpg</url>
-   </image>
-   <image id="35">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-35.jpg</url>
-   </image>
-   <image id="36">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-36.jpg</url>
-   </image>
-   <image id="37">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-37.jpg</url>
-   </image>
-   <image id="38">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-38.jpg</url>
-   </image>
-   <image id="39">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-39.jpg</url>
-   </image>
-   <image id="40">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-40.jpg</url>
-   </image>
-   <image id="41">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-41.jpg</url>
-   </image>
-   <image id="42">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-42.jpg</url>
-   </image>
-   <image id="43">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-43.jpg</url>
-   </image>
-   <image id="44">
-    <url>https://fotos15.apinmo.com/8930/28838125/43-44.jpg</url>
+    <url>https://fotos15.apinmo.com/8930/28838125/109-29.jpg</url>
    </image>
   </images>
  </property>
  <property>
   <id>RMI00035</id>
-  <date>2026-12-24 05:41:55</date>
+  <date>2026-12-25 05:42:01</date>
   <ref>EXP14081</ref>
   <price>225000</price>
   <currency>EUR</currency>
@@ -212,16 +167,16 @@
   </surface_area>
   <energy_rating>
    <consumption>E</consumption>
-   <consumption_value>161.91</consumption_value>
+   <consumption_value>161.9</consumption_value>
    <emissions>E</emissions>
-   <emissions_value>30.97</emissions_value>
+   <emissions_value>31</emissions_value>
    <efficiency_grade>E</efficiency_grade>
   </energy_rating>
   <contact_number>+34644106124</contact_number>
   <url>
    <es>https://www.rafamartininmobiliaria.es/propiedades/28856209&amp;vendor=inmovilla</es>
   </url>
-  <video_url>https://www.youtube.com/watch?v=djEZJNDDL4M</video_url>
+  <video_url>https://www.youtube.com/watch?v=9jl0Krv7fkM</video_url>
   <virtual_tour_url>https://tours.rafamartininmobiliaria.es/EXP14081-vicar-vera/</virtual_tour_url>
   <desc>
    <es>Casa con local y garaje para cuatro coches en Puebla de Vícar&#13;&#13;Vivienda arriba y local abajo, en la misma casa. Si llevas tiempo pagando un alquiler para trabajar, aquí te interesa hacer cuentas.&#13;&#13;Para vivir&#13;La planta de arriba tiene tres dormitorios, dos de ellos con balcón, un baño con ducha y un patio interior. La cocina se abre al salón, y el salón da a una terraza acristalada con árboles enfrente.&#13;&#13;Para trabajar&#13;En la planta baja hay un local con su baño, que puede ser taller, almacén o despacho. Al lado, un garaje donde caben hasta cuatro vehículos grandes. Si tienes una actividad en mente, antes de comprar te digo qué hay que preguntar en el Ayuntamiento.&#13;&#13;Conviene saberlo&#13;Son 221 m² construidos y 172 m² útiles. La construcción es de 1990. La casa está cuidada y puedes entrar a vivir tal como está; los acabados son los de su época. Son dos fincas registrales que se venden juntas, y se entrega vacía. Algunas fotos muestran una propuesta de reforma: van señaladas y esa obra no entra en el precio. Tienes cerca el Bulevar Ciudad de Vícar, colegios y autobús, y el mar queda a unos 7 km.&#13;&#13;La visita&#13;Cuéntame a qué te dedicas y vemos juntos si el local te sirve. Llámame o escríbeme al (+34) 644 106 124. Si ya tienes una cifra pensada, mándame tu propuesta de precio. Soy Rafa Martín.&#13;&#13;Gastos e impuestos de la compra: https://tepuedeinteresar.com/rmi-gastos-impuestos</es>
