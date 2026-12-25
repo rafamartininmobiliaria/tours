@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Plano 3D · Abrucena</title>
+<meta name="claude:search" content="Plano 3D conceptual de una vivienda que se gira con el dedo o el ratón en dos o en tres ejes, con botón de giro automático, vistas por planta, nombres y zoom. Maqueta clara sobre fondo gris claro. También: maqueta virtual, plano giratorio, casa de muñecas 3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&display=swap">
+<style>
+/* Fondo gris muy claro (Rafa, 25/12); de la marca, azul #003087, noche #0C0F24 y amarillo #FFC400 en botones y rótulos. Igual en claro y oscuro. */
+:root{color-scheme:light;--fondo:#f1f2f4;--azul:#003087;--noche:#0c0f24;--sol:#ffc400;--suave:#4a5063;--raya:#a9aebb}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--fondo);color:var(--noche);font:16px/1.4 Archivo,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{padding:14px 20px 0;display:flex;flex-wrap:wrap;gap:2px 20px;align-items:baseline}
+h1{font:400 clamp(28px,5vw,44px)/1.05 Anton,Impact,sans-serif;margin:0}
+header p{margin:0;font-size:17px;color:var(--suave)}
+#escena{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#escena:active{cursor:grabbing}
+#escena:focus-visible{outline:3px solid var(--azul);outline-offset:-4px}
+#escena canvas{display:block;position:absolute;inset:0}
+#rotulos span{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;font-weight:600;font-size:14px;line-height:1.2;padding:3px 8px;border-radius:4px;background:var(--noche);color:#fff;pointer-events:none}
+#rotulos .cota{display:none;font-weight:500}#rotulos.cotas .cota{display:block}#rotulos.sinnombre .n{display:none}
+#rotulos .planta{background:#fff;color:var(--noche);box-shadow:0 0 0 1px #c9ccd6}#rotulos.sinnombre .planta .n{display:block!important}
+#rotulos .medida{background:var(--sol);color:var(--noche)}
+#rotulos .ir{pointer-events:auto;cursor:pointer;background:var(--azul);text-decoration:underline;padding:9px 12px}
+#pista{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-size:14px;color:var(--suave);pointer-events:none}
+#zoom{position:absolute;right:14px;top:10px;display:grid;gap:8px}
+footer{background:#fff;border-top:1px solid #dcdee4;padding:12px 20px 14px}
+.fila{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.fila+.fila{margin-top:10px}
+.grupo{display:flex;border:1px solid var(--raya);border-radius:8px;overflow:hidden}
+button{font:500 15px/1 Archivo,Arial,sans-serif;color:var(--noche);background:transparent;border:0;min-height:44px;min-width:44px;padding:0 13px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:hover{background:#0c0f2412}
+button:focus-visible{outline:3px solid var(--azul);outline-offset:-3px}
+.grupo button+button{border-left:1px solid var(--raya)}
+button[aria-pressed=true]{background:var(--azul);color:#fff}
+button.solo{border:1px solid var(--raya);border-radius:8px}
+#auto{background:var(--sol);color:var(--noche);border-color:var(--sol);font-weight:600}
+#zoom button{background:#fff;border:1px solid var(--raya);border-radius:8px;font-size:22px}
+.eje{display:flex;align-items:center}.eje b{font-weight:500;font-size:15px;padding:0 6px}
+#aviso{margin:10px 0 0;font-size:13px;color:var(--suave);max-width:110ch}
+[hidden]{display:none!important}
+#otros{display:none}
+#modos{display:flex;gap:10px;margin-left:auto}
+#estilo{font:500 15px/1 Archivo,Arial,sans-serif;color:var(--noche);background:#fff;border:1px solid var(--raya);border-radius:8px;min-height:44px;padding:0 10px;cursor:pointer;max-width:200px}
+#modos .grupo{background:#fff}#estilo.puesto{background:var(--azul);color:#fff}#estilo option{background:#fff;color:var(--noche)}#estilo:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+#propuesta{position:absolute;left:14px;top:10px;margin:0;background:var(--sol);font-weight:600;font-size:14px;padding:6px 10px;border-radius:6px;pointer-events:none}
+.piso #vistas{order:9}
+@media(max-width:600px){header{padding:12px 16px 0}#modos{width:100%;margin:6px 0 0;gap:8px}#estilo{font-size:14px;flex:1}.piso footer:not(.abierto) #vistas{display:none}footer{padding:10px 12px 12px}.fila{gap:8px}.fila+.fila{margin-top:8px}button{padding:0 10px;font-size:14px}.eje b{display:none}#rotulos span{font-size:13px;padding:2px 6px}#aviso{margin-top:8px;font-size:12px}#otros{display:block}footer:not(.abierto) .extra{display:none}#rotulos.cotas span{font-size:11px;padding:1px 4px}#rotulos .ir,#rotulos.cotas .ir{font-size:12px;padding:6px 7px}}
+</style></head><body>
+<header><h1>Plano 3D</h1><p id="lugar"></p>
+<div id="modos" hidden><div class="grupo"></div><select id="estilo" aria-label="Redecora"></select></div></header>
+<main id="escena" tabindex="0" role="application" aria-label="Plano en tres dimensiones. Flechas para girar e inclinar, Q y E para ladear, más y menos para acercar.">
+<div id="rotulos"></div>
+<div id="zoom"><button id="mas" aria-label="Acercar">+</button><button id="menos" aria-label="Alejar">−</button></div>
+<p id="propuesta" hidden>Propuesta de decoración</p>
+<p id="pista">Arrastra para girar</p>
+</main>
+<footer>
+<div class="fila">
+<button id="auto" class="solo" aria-pressed="false">Girar solo</button>
+<div class="grupo extra" id="ejes" role="group" aria-label="Ejes de giro"><button id="ejes2" data-n="2">2 ejes</button><button id="ejes3" data-n="3">3 ejes</button></div>
+<div class="grupo" id="plantas" role="group" aria-label="Plantas" hidden></div>
+<div class="grupo" id="vistas" role="group" aria-label="Qué se ve"></div>
+</div>
+<div class="fila">
+<div class="grupo eje extra" role="group" aria-label="Girar"><button data-eje="y" data-s="-1" aria-label="Girar a la izquierda">◀</button><b>Girar</b><button data-eje="y" data-s="1" aria-label="Girar a la derecha">▶</button></div>
+<div class="grupo eje extra" role="group" aria-label="Inclinar"><button data-eje="x" data-s="1" aria-label="Inclinar hacia delante">▲</button><b>Inclinar</b><button data-eje="x" data-s="-1" aria-label="Inclinar hacia atrás">▼</button></div>
+<div class="grupo eje extra" id="ladear" role="group" aria-label="Ladear"><button data-eje="z" data-s="1" aria-label="Ladear a la izquierda">↺</button><b>Ladear</b><button data-eje="z" data-s="-1" aria-label="Ladear a la derecha">↻</button></div>
+<button id="arriba" class="solo">Desde arriba</button>
+<button id="inicio" class="solo extra">Colocar</button>
+<button id="nombres" class="solo extra" aria-pressed="true">Nombres</button>
+<div class="grupo" id="muebles" role="group" aria-label="Muebles"><button data-n="1">Con muebles</button><button data-n="0">Sin muebles</button></div>
+<div class="grupo" id="medidas" role="group" aria-label="Medidas"><button data-n="1">Con medidas</button><button data-n="0">Sin medidas</button></div>
+<button id="otros" class="solo" aria-expanded="false">Más botones</button>
+
+</div>
+<p id="aviso"></p>
+</footer>
+<script src="../../lib/three.min.js"></script>
+<script>
+{
+// Idioma: ?lang=es, en, de, fr, ru, ar, it, pt, nl o zh. Los textos salen en español y se cambian con esta tabla.
+const IDIOMAS = ['en','de','fr','ru','ar','it','pt','nl','zh'], IDI = IDIOMAS.indexOf(new URLSearchParams(location.search).get('lang'));
+const TEXTOS = {"Sala de estar":["Sitting room","Wohnstube","Petit salon","Гостиная","غرفة الجلوس","Soggiorno","Sala de estar","Zitkamer","起居室"],"Planta segunda":["Second floor","Zweites Obergeschoss","Deuxième étage","Третий этаж","الطابق الثاني","Secondo piano","Segundo andar","Tweede verdieping","三楼"],"Local":["Commercial space","Gewerberaum","Local commercial","Коммерческое помещение","محل تجاري","Locale commerciale","Espaço comercial","Bedrijfsruimte","商铺"],"Dormitorio principal":["Main bedroom","Hauptschlafzimmer","Chambre principale","Главная спальня","غرفة النوم الرئيسية","Camera principale","Quarto principal","Hoofdslaapkamer","主卧"],"Jardín":["Garden","Garten","Jardin","Сад","حديقة","Giardino","Jardim","Tuin","花园"],"Planta de garaje":["Garage floor","Garagenebene","Niveau du garage","Гаражный этаж","طابق المرآب","Piano garage","Piso da garagem","Garageverdieping","车库层"],"Planta principal":["Main floor","Hauptetage","Niveau principal","Основной этаж","الطابق الرئيسي","Piano principale","Piso principal","Hoofdverdieping","主层"],"Porche":["Porch","Veranda","Porche","Крыльцо","رواق","Portico","Alpendre","Veranda","门廊"],"Escalera":["Stairs","Treppe","Escalier","Лестница","الدرج","Scala","Escada","Trap","楼梯"],"Todas las plantas":["All floors","Alle Etagen","Tous les niveaux","Все этажи","كل الطوابق","Tutti i piani","Todos os pisos","Alle verdiepingen","全部楼层"],"Planta de entrada":["Entrance floor","Eingangsebene","Niveau d’entrée","Входной этаж","طابق المدخل","Piano d’ingresso","Piso de entrada","Entreeverdieping","入户层"],"Planta alta":["Upper floor","Obergeschoss","Étage supérieur","Верхний этаж","الطابق العلوي","Piano superiore","Piso superior","Bovenverdieping","上层"],"Plantas":["Floors","Etagen","Niveaux","Этажи","الطوابق","Piani","Pisos","Verdiepingen","楼层"],"Distribuidor":["Hallway","Flur","Dégagement","Холл","موزّع","Disimpegno","Hall","Overloop","过道"],"Trastero":["Storage","Abstellraum","Rangement","Кладовая","مخزن","Ripostiglio","Arrumos","Berging","储藏室"],"Aseo":["Toilet","Gäste-WC","Toilettes","Туалет","مرحاض","Bagno di servizio","Lavabo","Toilet","卫生间"],"Comedor":["Dining room","Esszimmer","Salle à manger","Столовая","غرفة الطعام","Sala da pranzo","Sala de jantar","Eetkamer","餐厅"],"Vestidor":["Dressing room","Ankleide","Dressing","Гардеробная","غرفة الملابس","Cabina armadio","Closet","Inloopkast","衣帽间"],"Despensa":["Pantry","Speisekammer","Cellier","Кладовая","خزانة المؤن","Dispensa","Despensa","Voorraadkast","食品储藏室"],"Balcón":["Balcony","Balkon","Balcon","Балкон","شرفة","Balcone","Varanda","Balkon","阳台"],"Plano 3D":["3D plan","3D-Grundriss","Plan 3D","3D-план","مخطط ثلاثي الأبعاد","Planimetria 3D","Planta 3D","3D-plattegrond","3D平面图"],"Arrastra para girar":["Drag to rotate","Zum Drehen ziehen","Faites glisser pour tourner","Потяните, чтобы повернуть","اسحب للتدوير","Trascina per ruotare","Arraste para rodar","Sleep om te draaien","拖动旋转"],"Acercar":["Zoom in","Vergrößern","Zoom avant","Приблизить","تكبير","Ingrandisci","Aproximar","Inzoomen","放大"],"Alejar":["Zoom out","Verkleinern","Zoom arrière","Отдалить","تصغير","Riduci","Afastar","Uitzoomen","缩小"],"Girar solo":["Auto-rotate","Automatisch drehen","Rotation auto","Автоповорот","دوران تلقائي","Rotazione auto","Rodar sozinho","Automatisch draaien","自动旋转"],"Parar giro":["Stop","Anhalten","Arrêter","Остановить","إيقاف","Ferma","Parar","Stoppen","停止旋转"],"2 ejes":["2 axes","2 Achsen","2 axes","2 оси","محوران","2 assi","2 eixos","2 assen","2轴"],"3 ejes":["3 axes","3 Achsen","3 axes","3 оси","3 محاور","3 assi","3 eixos","3 assen","3轴"],"Girar":["Rotate","Drehen","Tourner","Поворот","تدوير","Ruota","Rodar","Draaien","旋转"],"Inclinar":["Tilt","Neigen","Incliner","Наклон","إمالة","Inclina","Inclinar","Kantelen","倾斜"],"Ladear":["Roll","Kippen","Pencher","Крен","ميل جانبي","Rolla","Tombar","Rollen","侧倾"],"Desde arriba":["From above","Von oben","Vue de dessus","Сверху","من الأعلى","Dall'alto","De cima","Van boven","俯视"],"Colocar":["Reset","Zurücksetzen","Réinitialiser","Сбросить","إعادة الوضع","Ripristina","Repor","Herstellen","复位"],"Nombres":["Names","Namen","Noms","Названия","الأسماء","Nomi","Nomes","Namen","名称"],"Con muebles":["Furniture","Mit Möbeln","Avec meubles","С мебелью","مع الأثاث","Con mobili","Com móveis","Met meubels","有家具"],"Sin muebles":["No furniture","Ohne Möbel","Sans meubles","Без мебели","بدون أثاث","Senza mobili","Sem móveis","Zonder meubels","无家具"],"Con medidas":["Sizes","Mit Maßen","Avec mesures","С размерами","مع المقاسات","Con misure","Com medidas","Met maten","有尺寸"],"Sin medidas":["No sizes","Ohne Maße","Sans mesures","Без размеров","بدون مقاسات","Senza misure","Sem medidas","Zonder maten","无尺寸"],"Más botones":["More buttons","Mehr Tasten","Plus de boutons","Ещё кнопки","المزيد من الأزرار","Altri pulsanti","Mais botões","Meer knoppen","更多按钮"],"Menos botones":["Fewer buttons","Weniger Tasten","Moins de boutons","Меньше кнопок","أزرار أقل","Meno pulsanti","Menos botões","Minder knoppen","收起按钮"],"Paredes bajas":["Low walls","Niedrige Wände","Murs bas","Низкие стены","جدران منخفضة","Pareti basse","Paredes baixas","Lage muren","矮墙"],"Paredes altas":["Full walls","Hohe Wände","Murs hauts","Высокие стены","جدران كاملة","Pareti alte","Paredes altas","Hoge muren","高墙"],"Casa entera":["Whole house","Ganzes Haus","Maison entière","Весь дом","المنزل كاملاً","Casa intera","Casa inteira","Hele woning","整栋房屋"],"Separar plantas":["Split floors","Etagen trennen","Séparer les étages","Разделить этажи","فصل الطوابق","Separa i piani","Separar pisos","Verdiepingen los","分开楼层"],"Planta baja":["Ground floor","Erdgeschoss","Rez-de-chaussée","Первый этаж","الطابق الأرضي","Piano terra","Rés do chão","Begane grond","底层"],"Planta primera":["First floor","Obergeschoss","Premier étage","Второй этаж","الطابق الأول","Primo piano","Primeiro andar","Eerste verdieping","二层"],"Plano":["Plan","Grundriss","Plan","План","المخطط","Pianta","Planta","Plattegrond","平面图"],"Como está":["As it is","Ist-Zustand","État actuel","Как есть","كما هو","Com'è ora","Como está","Zoals het is","现状"],"Redecora":["Redecorate","Umgestalten","Redécorer","Новый стиль","أعد الديكور","Ridecora","Redecore","Herinrichten","换风格"],"Nórdico":["Nordic","Skandinavisch","Scandinave","Скандинавский","إسكندنافي","Nordico","Nórdico","Scandinavisch","北欧"],"Mediterráneo":["Mediterranean","Mediterran","Méditerranéen","Средиземноморский","متوسطي","Mediterraneo","Mediterrânico","Mediterraan","地中海"],"Lujo":["Luxury","Luxus","Luxe","Люкс","فاخر","Lusso","Luxo","Luxe","奢华"],"Salón":["Living room","Wohnzimmer","Séjour","Гостиная","غرفة المعيشة","Soggiorno","Sala","Woonkamer","客厅"],"Cocina":["Kitchen","Küche","Cuisine","Кухня","المطبخ","Cucina","Cozinha","Keuken","厨房"],"Lavadero":["Laundry","Waschraum","Buanderie","Прачечная","غرفة الغسيل","Lavanderia","Lavandaria","Wasruimte","洗衣间"],"Recibidor":["Hall","Diele","Entrée","Прихожая","المدخل","Ingresso","Entrada","Hal","门厅"],"Pasillo":["Corridor","Flur","Couloir","Коридор","الممر","Corridoio","Corredor","Gang","走廊"],"Baño":["Bathroom","Bad","Salle de bain","Ванная","الحمام","Bagno","Casa de banho","Badkamer","浴室"],"Terraza":["Terrace","Terrasse","Terrasse","Терраса","الشرفة","Terrazza","Terraço","Terras","露台"],"Dormitorio":["Bedroom","Schlafzimmer","Chambre","Спальня","غرفة نوم","Camera","Quarto","Slaapkamer","卧室"],"Vivienda":["Home","Wohnung","Habitation","Жильё","السكن","Abitazione","Habitação","Woning","住宅"],"Garaje":["Garage","Garage","Garage","Гараж","المرآب","Garage","Garagem","Garage","车库"],"Patio delantero":["Front patio","Vorderer Hof","Patio avant","Передний двор","الفناء الأمامي","Patio anteriore","Pátio da frente","Voorpatio","前院"],"Patio trasero":["Back patio","Hinterer Hof","Patio arrière","Задний двор","الفناء الخلفي","Patio posteriore","Pátio traseiro","Achterpatio","后院"],"Patio":["Patio","Hof","Patio","Двор","الفناء","Patio","Pátio","Patio","院子"],"Fachada":["Front","Fassade","Façade","Фасад","الواجهة","Facciata","Fachada","Gevel","正面"],"Fondo":["Depth","Tiefe","Profondeur","Глубина","العمق","Profondità","Profundidade","Diepte","进深"],"Norte":["North","Norden","Nord","Север","الشمال","Nord","Norte","Noord","北"],"Propuesta de decoración":["Decoration idea","Einrichtungsvorschlag","Proposition de décoration","Вариант оформления","اقتراح ديكور","Proposta d'arredo","Proposta de decoração","Inrichtingsvoorstel","装修建议"],"No está a escala. Las alturas y los muebles son supuestos.":["Not to scale. Heights and furniture are assumed.","Nicht maßstabsgetreu. Höhen und Möbel sind angenommen.","Pas à l'échelle. Les hauteurs et les meubles sont supposés.","Не в масштабе. Высота и мебель условные.","ليس بمقياس رسم. الارتفاعات والأثاث افتراضية.","Non in scala. Altezze e mobili sono ipotetici.","Não está à escala. As alturas e os móveis são supostos.","Niet op schaal. Hoogtes en meubels zijn aangenomen.","未按比例绘制，高度和家具均为假设。"],"Muebles y colores aproximados a los del tour virtual; pueden no estar incluidos. No está a escala.":["Furniture and colours approximate the virtual tour and may not be included. Not to scale.","Möbel und Farben sind dem virtuellen Rundgang nachempfunden und eventuell nicht enthalten. Nicht maßstabsgetreu.","Meubles et couleurs proches de la visite virtuelle ; ils peuvent ne pas être inclus. Pas à l'échelle.","Мебель и цвета приближены к виртуальному туру и могут не входить в стоимость. Не в масштабе.","الأثاث والألوان مقاربة للجولة الافتراضية وقد لا تكون مشمولة. ليس بمقياس رسم.","Mobili e colori simili a quelli del tour virtuale; potrebbero non essere inclusi. Non in scala.","Móveis e cores aproximados aos da visita virtual; podem não estar incluídos. Não está à escala.","Meubels en kleuren lijken op die in de virtuele tour en zijn mogelijk niet inbegrepen. Niet op schaal.","家具和颜色参照虚拟看房，可能不包含在内。未按比例绘制。"],"Es una propuesta de decoración, no el estado real de la vivienda. No está a escala.":["This is a decoration idea, not the current state of the home. Not to scale.","Dies ist ein Einrichtungsvorschlag, nicht der tatsächliche Zustand. Nicht maßstabsgetreu.","Ceci est une proposition de décoration, pas l'état réel du logement. Pas à l'échelle.","Это вариант оформления, а не реальное состояние жилья. Не в масштабе.","هذا اقتراح ديكور وليس الحالة الفعلية للمسكن. ليس بمقياس رسم.","È una proposta d'arredo, non lo stato reale della casa. Non in scala.","É uma proposta de decoração, não o estado real da casa. Não está à escala.","Dit is een inrichtingsvoorstel, niet de werkelijke staat van de woning. Niet op schaal.","这是装修建议，并非房屋实际状况。未按比例绘制。"],"Medidas aproximadas; pueden variar respecto a las reales.":["Approximate sizes; actual ones may vary.","Ungefähre Maße; Abweichungen möglich.","Mesures approximatives, pouvant différer de la réalité.","Размеры приблизительные и могут отличаться от реальных.","المقاسات تقريبية وقد تختلف عن الفعلية.","Misure approssimative; possono variare rispetto a quelle reali.","Medidas aproximadas; podem variar em relação às reais.","Maten bij benadering; de werkelijke kunnen afwijken.","尺寸为近似值，可能与实际不同。"],"Plano orientativo, no profesional: solo para conocer la distribución.":["Indicative plan, not a professional survey: only to show the layout.","Grundriss zur Orientierung, nicht professionell erstellt: Er zeigt nur die Aufteilung.","Plan indicatif, non professionnel : il sert seulement à montrer la distribution.","План ориентировочный, не профессиональный: он показывает только расположение комнат.","مخطط تقريبي غير احترافي، الغرض منه معرفة توزيع الغرف فقط.","Planimetria indicativa, non professionale: serve solo a conoscere la distribuzione.","Planta indicativa, não profissional: serve apenas para conhecer a distribuição.","Indicatieve plattegrond, niet door een vakman gemaakt: alleen om de indeling te tonen.","示意平面图，非专业测绘，仅供了解布局。"]};
+const tr = t => { if (IDI < 0 || !t) return t; if (TEXTOS[t]) return TEXTOS[t][IDI]; const m = t.match(/^(.+?) (\d.*)$/); return m && TEXTOS[m[1]] ? TEXTOS[m[1]][IDI] + ' ' + m[2] : t; };
+// Datos de la casa. Los escribe generar.js; el resto de la página es igual para todas.
+const CASA = {"tipo":"piso","lugar":"Abrucena","ref":"RMI00033","escala_medidas":1,"aviso_medidas":"Medidas aproximadas, sacadas del tour virtual; pueden variar respecto a las reales.","pisos":[{"id":"P0","nombre":"Planta baja","reja":1,"rooms":[["Dormitorio 1",-395,570,-120,890],["Salón",-665,570,-395,890],["Dormitorio 2",-935,570,-665,890],["Dormitorio 3",-305,270,-30,570],["Baño",-530,290,-305,570],["Pasillo",-665,290,-530,570],["Distribuidor",-570,100,-415,290],["Escalera",-665,30,-570,290]],"puertas":[["h",890,-590,[-630,890],[-630,812]],["v",-395,632,[-395,592],[-317,592]],["v",-665,628,[-665,588],[-743,588]],["h",570,-260,[-300,570],[-300,492]],["v",-530,437,[-530,477],[-452,477]]],"correderas":[],"ventanas":[["h",890,-180,70],["h",890,-755,100]],"tapar":[[-657,562,-538,578],[-657,282,-538,298],[-578,108,-562,282]],"escenas":{"Dormitorio 1":"19","Salón":"14","Dormitorio 2":"15","Dormitorio 3":"21","Baño":"13","Pasillo":"12","Distribuidor":"11","Escalera":"10"},"barandas":[],"portones":[],"terraza_ciega":[]},{"id":"P1","nombre":"Planta primera","reja":1,"huecos":["_Escalera"],"rooms":[["Comedor",-305,-100,0,640],["Cocina",-305,640,0,890],["Dormitorio 4",-690,-100,-305,225],["Sala de estar",-800,225,-305,670],["Trastero",-965,-100,-690,225],["_Pasillo",-965,225,-800,425],["_Escalera",-965,425,-800,670]],"puertas":[["h",-100,-160,[-200,-100],[-200,-22]],["h",640,-235,[-275,640],[-275,718]],["v",-305,525,[-305,565],[-383,565]],["v",-800,355,[-800,315],[-722,315]],["h",225,-900,[-940,225],[-940,147]]],"correderas":[],"ventanas":[["v",0,370,120],["v",0,815,80],["h",640,-95,110]],"tapar":[[-313,83,-297,165],[-957,417,-808,433]],"escenas":{"Comedor":"05","Cocina":"06","Dormitorio 4":"04","Sala de estar":"31","Trastero":"09"},"barandas":[],"portones":[],"terraza_ciega":[]},{"id":"P2","nombre":"Planta segunda","reja":1,"huecos":["Escalera"],"rooms":[["Cocina 2",-305,-100,-110,330],["_Cocina 2",-110,190,0,330],["Escalera",-110,-100,0,190],["Baño 2",-190,330,0,475],["_Terraza",-305,330,-190,475],["Terraza",-305,475,0,890],["Salón 2",-830,380,-305,700]],"puertas":[["h",330,-245,[-285,330],[-285,408]],["v",-190,420,[-190,380],[-112,380]],["v",-305,525,[-305,565],[-383,565]]],"correderas":[],"ventanas":[["h",475,-80,50],["v",-305,-5,70],["h",700,-530,70]],"tapar":[[-118,-92,-102,-30],[-118,198,-102,322],[-297,467,-198,483]],"barandas":[["v",-110,82,216]],"terraza_ciega":[["h",890],["v",-305]],"escenas":{"Cocina 2":"23","Baño 2":"26","Terraza":"27","Salón 2":"28"},"portones":[]}],"aviso":"Plano orientativo, no profesional: solo para conocer la distribución. No está a escala. Las alturas y los muebles son supuestos.","modos":[{"id":"plano","nombre":"Plano","muebles":{"P0":[[-661,34,87,206,"escalera","T",{"de":0,"a":1.6}],[-394,300,85,85,"ducha","R"],[-462,294,42,60,"wc","T"],[-359,500,50,55,"lavabo","R"],[-474,108,55,165,"armario","R"],[-275,274,215,55,"armario","T"],[-474,740,75,146,"sofa","R"],[-574,812,100,74,"sofa","B"],[-515,655,75,75,"redonda","R"],[-565,574,110,30,"vitrina","T"],[-325,720,135,166,"cama","B",{"pelada":1}],[-169,640,45,130,"comoda","R"],[-875,690,140,196,"cama","B"],[-124,375,90,190,"cama","B"],[-300,345,45,100,"mesita","L",{"carbon":"#e9e2d3"}]],"P1":[[-106,-50,102,240,"escalera","T",{"de":0,"a":2.4}],[-957,429,149,234,"escalera","T",{"de":-1.6,"a":0}],[-180,644,140,60,"encimera","T",{"solo":"nada"}],[-64,704,60,126,"encimera","R",{"solo":"pila"}],[-194,826,190,60,"encimera","B",{"solo":"placa"}],[-262,824,62,62,"nevera","B"],[-175,330,95,200,"comedor","R"],[-301,290,46,170,"vitrina","L"],[-300,20,42,110,"comoda","L"],[-685,60,190,90,"cama","L"],[-685,-60,190,110,"cama","L"],[-590,229,170,45,"mueble_tv","T"],[-410,229,85,70,"hogar","T"],[-530,400,60,100,"mesa_centro","R"],[-425,590,75,75,"butaca","B"],[-515,590,75,75,"butaca","B"],[-740,560,40,106,"vitrina","L"],[-961,-96,267,55,"encimera","T",{"solo":"nada"}],[-739,-30,45,200,"vitrina","R"]],"P2":[[-106,-50,102,236,"escalera","T",{"de":-2.4,"a":0}],[-106,-96,102,46,"rellano","T",{"a":0.02}],[-62,384,58,42,"wc","R"],[-172,424,52,46,"lavabo","B"],[-301,-35,60,130,"encimera","L",{"solo":"pila"}],[-301,97,60,60,"lavadora","L"],[-301,160,60,166,"encimera","L",{"solo":"placa"}],[-150,479,60,45,"pila","T"],[-826,495,66,90,"hogar","L"],[-702,384,62,62,"nevera","T"],[-610,384,200,60,"encimera","T",{"solo":"nada"}],[-730,640,90,56,"armario","B"],[-650,490,130,100,"comedor","R"],[-175,640,85,85,"mesa_ext","R"],[-53,838,45,45,"planta","R"]]},"aviso":"Plano orientativo, no profesional: solo para conocer la distribución. No está a escala. Las alturas y los muebles son supuestos."},{"id":"real","nombre":"Como está","aviso":"Plano orientativo, no profesional: solo para conocer la distribución. Muebles y colores aproximados a los del tour virtual; pueden no estar incluidos. No está a escala.","muebles":{"P0":[[-661,34,87,206,"escalera","T",{"de":0,"a":1.6}],[-394,300,85,85,"ducha","R"],[-462,294,42,60,"wc","T"],[-359,500,50,55,"lavabo","R"],[-474,108,55,165,"armario","R"],[-275,274,215,55,"armario","T"],[-474,740,75,146,"sofa","R"],[-574,812,100,74,"sofa","B"],[-515,655,75,75,"redonda","R"],[-565,574,110,30,"vitrina","T"],[-325,720,135,166,"cama","B",{"pelada":1}],[-169,640,45,130,"comoda","R"],[-875,690,140,196,"cama","B"],[-124,375,90,190,"cama","B"],[-300,345,45,100,"mesita","L",{"carbon":"#e9e2d3"}]],"P1":[[-106,-50,102,240,"escalera","T",{"de":0,"a":2.4}],[-957,429,149,234,"escalera","T",{"de":-1.6,"a":0}],[-180,644,140,60,"encimera","T",{"solo":"nada"}],[-64,704,60,126,"encimera","R",{"solo":"pila"}],[-194,826,190,60,"encimera","B",{"solo":"placa"}],[-262,824,62,62,"nevera","B"],[-175,330,95,200,"comedor","R"],[-301,290,46,170,"vitrina","L"],[-300,20,42,110,"comoda","L"],[-685,60,190,90,"cama","L"],[-685,-60,190,110,"cama","L"],[-590,229,170,45,"mueble_tv","T"],[-410,229,85,70,"hogar","T"],[-530,400,60,100,"mesa_centro","R"],[-425,590,75,75,"butaca","B"],[-515,590,75,75,"butaca","B"],[-740,560,40,106,"vitrina","L"],[-961,-96,267,55,"encimera","T",{"solo":"nada"}],[-739,-30,45,200,"vitrina","R"]],"P2":[[-106,-50,102,236,"escalera","T",{"de":-2.4,"a":0}],[-106,-96,102,46,"rellano","T",{"a":0.02}],[-62,384,58,42,"wc","R"],[-172,424,52,46,"lavabo","B"],[-301,-35,60,130,"encimera","L",{"solo":"pila"}],[-301,97,60,60,"lavadora","L"],[-301,160,60,166,"encimera","L",{"solo":"placa"}],[-150,479,60,45,"pila","T"],[-826,495,66,90,"hogar","L"],[-702,384,62,62,"nevera","T"],[-610,384,200,60,"encimera","T",{"solo":"nada"}],[-730,640,90,56,"armario","B"],[-650,490,130,100,"comedor","R"]]},"cocina_muebles":true,"suelos":{"resto":{"dibujo":"losa","colores":["#a2523a","#984a34"],"junta":"#7d3b29","n":8},"Cocina":{"dibujo":"losa","colores":["#5f8a5a","#588253"],"junta":"#4a6f46","n":6},"Cocina 2":{"dibujo":"losa","colores":["#7fc0ae","#77b8a6"],"junta":"#64a192","n":6},"Baño":{"dibujo":"losa","colores":["#c98d52","#c1854b"],"junta":"#a8713d","n":6},"Terraza":{"dibujo":"losa","colores":["#c9786a","#c27062"],"junta":"#ab5e52","n":6},"Salón 2":{"dibujo":"losa","colores":["#9a6a5e","#916257"],"junta":"#7a5048","n":6}},"paredes":{"Comedor":"#efbf6c","Sala de estar":"#ecd3a0","Salón":"#efb767","Dormitorio 1":"#dcae68","Dormitorio 2":"#d8a45c","Dormitorio 3":"#e6c6d8","Dormitorio 4":"#eef0ee","Trastero":"#eceae6","Pasillo":"#eef0f0","Distribuidor":"#eef0f0","Escalera":"#e8dcb8","Baño":["#e8e8e4","#d3d3ce",null,0.2,1],"Baño 2":["#f1f2f2","#dcdfe1",null,0.2,1],"Cocina":["#f0f1ef","#dcdedb",null,0.2,1],"Cocina 2":"#f0ece6","Terraza":"#e2c08c","Salón 2":"#c98a48"},"colores":{"puerta_int":"#1f6b45","pasamanos":"#b0672f","frente":"#c07a38","encimera":"#b9783a","armario":"#cf9a45","peldano":"#b5603f","baranda":"#2e3338","roble":"#c48440","lavabo":"#f7f7f5","ladrillo":"#a8503a","colcha":"#dfe3c4","manta":"#c9803f"}},{"id":"nordico","nombre":"Nórdico","estilo":true,"aviso":"Plano orientativo, no profesional: solo para conocer la distribución. Es una propuesta de decoración, no el estado real de la vivienda. No está a escala.","peto":0.62,"cocina_muebles":true,"muebles":{"P0":[[-661,34,87,206,"escalera","T",{"de":0,"a":1.6}],[-394,300,85,85,"ducha","R"],[-462,294,42,60,"wc","T"],[-359,500,50,55,"lavabo","R"],[-474,108,55,165,"armario","R"],[-275,274,215,55,"armario","T"],[-474,740,75,146,"sofa","R"],[-574,812,100,74,"sofa","B"],[-515,655,75,75,"redonda","R"],[-565,574,110,30,"vitrina","T"],[-325,720,135,166,"cama","B",{"pelada":1}],[-169,640,45,130,"comoda","R"],[-875,690,140,196,"cama","B"],[-124,375,90,190,"cama","B"],[-300,345,45,100,"mesita","L",{"carbon":"#e9e2d3"}]],"P1":[[-106,-50,102,240,"escalera","T",{"de":0,"a":2.4}],[-957,429,149,234,"escalera","T",{"de":-1.6,"a":0}],[-180,644,140,60,"encimera","T",{"solo":"nada"}],[-64,704,60,126,"encimera","R",{"solo":"pila"}],[-194,826,190,60,"encimera","B",{"solo":"placa"}],[-262,824,62,62,"nevera","B"],[-175,330,95,200,"comedor","R"],[-301,290,46,170,"vitrina","L"],[-300,20,42,110,"comoda","L"],[-685,60,190,90,"cama","L"],[-685,-60,190,110,"cama","L"],[-590,229,170,45,"mueble_tv","T"],[-410,229,85,70,"hogar","T"],[-530,400,60,100,"mesa_centro","R"],[-425,590,75,75,"butaca","B"],[-515,590,75,75,"butaca","B"],[-740,560,40,106,"vitrina","L"],[-961,-96,267,55,"encimera","T",{"solo":"nada"}],[-739,-30,45,200,"vitrina","R"]],"P2":[[-106,-50,102,236,"escalera","T",{"de":-2.4,"a":0}],[-106,-96,102,46,"rellano","T",{"a":0.02}],[-62,384,58,42,"wc","R"],[-172,424,52,46,"lavabo","B"],[-301,-35,60,130,"encimera","L",{"solo":"pila"}],[-301,97,60,60,"lavadora","L"],[-301,160,60,166,"encimera","L",{"solo":"placa"}],[-150,479,60,45,"pila","T"],[-826,495,66,90,"hogar","L"],[-702,384,62,62,"nevera","T"],[-610,384,200,60,"encimera","T",{"solo":"nada"}],[-730,640,90,56,"armario","B"],[-650,490,130,100,"comedor","R"],[-175,640,85,85,"mesa_ext","R"],[-53,838,45,45,"planta","R"]]},"suelos":{"resto":{"dibujo":"tarima","colores":["#e6d5bb","#dfcdb1","#ebdcc5","#dac7a9","#e3d1b6"],"junta":"#c2ad8c"},"Terraza":{"dibujo":"tarima","colores":["#cdb596","#c4ab8b"],"junta":"#9b8467"}},"paredes":{"Dormitorio 1":"#e9eeec","Salón":"#fafaf8","Dormitorio 2":"#e9eeec","Dormitorio 3":"#e9eeec","Baño":["#fbfbfa","#e3e5e4",null,0.1,1],"Pasillo":"#fafaf8","Distribuidor":"#fafaf8","Escalera":"#fafaf8","Comedor":"#fafaf8","Cocina":["#fbfbfa","#e3e5e4",null,0.1,1],"Dormitorio 4":"#e9eeec","Sala de estar":"#fafaf8","Trastero":"#fafaf8","Cocina 2":["#fbfbfa","#e3e5e4",null,0.1,1],"Baño 2":["#fbfbfa","#e3e5e4",null,0.1,1],"Terraza":"#f7f5f0","Salón 2":"#fafaf8"},"colores":{"roble":"#d9bd93","nogal":"#cfb188","puerta_int":"#f2f1ed","frente":"#f4f4f1","encimera":"#dcc39b","sofa":"#c3c8c9","lino":"#eceae4","petroleo":"#8fa79f","barro":"#d9b48a","alfombra":"#f3f0ea","alfombra_r":"#e4e1d9","cabecero":"#d9bd93","colcha":"#eceae6","manta":"#9db0aa","mesa":"#dcc39b","silla":"#f3f2ee","armario":"#f7f6f3","marco":"#d9bd93","lavabo":"#d9bd93","mesa_ext":"#f2f0ea","baranda":"#5b636b","peto":"#f7f5f0"}},{"id":"mediterraneo","nombre":"Mediterráneo","estilo":true,"aviso":"Plano orientativo, no profesional: solo para conocer la distribución. Es una propuesta de decoración, no el estado real de la vivienda. No está a escala.","peto":0.62,"cocina_muebles":true,"muebles":{"P0":[[-661,34,87,206,"escalera","T",{"de":0,"a":1.6}],[-394,300,85,85,"ducha","R"],[-462,294,42,60,"wc","T"],[-359,500,50,55,"lavabo","R"],[-474,108,55,165,"armario","R"],[-275,274,215,55,"armario","T"],[-474,740,75,146,"sofa","R"],[-574,812,100,74,"sofa","B"],[-515,655,75,75,"redonda","R"],[-565,574,110,30,"vitrina","T"],[-325,720,135,166,"cama","B",{"pelada":1}],[-169,640,45,130,"comoda","R"],[-875,690,140,196,"cama","B"],[-124,375,90,190,"cama","B"],[-300,345,45,100,"mesita","L",{"carbon":"#e9e2d3"}]],"P1":[[-106,-50,102,240,"escalera","T",{"de":0,"a":2.4}],[-957,429,149,234,"escalera","T",{"de":-1.6,"a":0}],[-180,644,140,60,"encimera","T",{"solo":"nada"}],[-64,704,60,126,"encimera","R",{"solo":"pila"}],[-194,826,190,60,"encimera","B",{"solo":"placa"}],[-262,824,62,62,"nevera","B"],[-175,330,95,200,"comedor","R"],[-301,290,46,170,"vitrina","L"],[-300,20,42,110,"comoda","L"],[-685,60,190,90,"cama","L"],[-685,-60,190,110,"cama","L"],[-590,229,170,45,"mueble_tv","T"],[-410,229,85,70,"hogar","T"],[-530,400,60,100,"mesa_centro","R"],[-425,590,75,75,"butaca","B"],[-515,590,75,75,"butaca","B"],[-740,560,40,106,"vitrina","L"],[-961,-96,267,55,"encimera","T",{"solo":"nada"}],[-739,-30,45,200,"vitrina","R"]],"P2":[[-106,-50,102,236,"escalera","T",{"de":-2.4,"a":0}],[-106,-96,102,46,"rellano","T",{"a":0.02}],[-62,384,58,42,"wc","R"],[-172,424,52,46,"lavabo","B"],[-301,-35,60,130,"encimera","L",{"solo":"pila"}],[-301,97,60,60,"lavadora","L"],[-301,160,60,166,"encimera","L",{"solo":"placa"}],[-150,479,60,45,"pila","T"],[-826,495,66,90,"hogar","L"],[-702,384,62,62,"nevera","T"],[-610,384,200,60,"encimera","T",{"solo":"nada"}],[-730,640,90,56,"armario","B"],[-650,490,130,100,"comedor","R"],[-175,640,85,85,"mesa_ext","R"],[-53,838,45,45,"planta","R"]]},"suelos":{"resto":{"dibujo":"losa","colores":["#cf8f68","#c98660","#d59a74","#c7815b"],"junta":"#e6d3bd","n":6},"Terraza":{"dibujo":"losa","colores":["#cf8f68","#c98660","#d59a74"],"junta":"#e6d3bd","n":6}},"paredes":{"Dormitorio 1":"#f6f1e6","Salón":"#fffdf8","Dormitorio 2":"#f6f1e6","Dormitorio 3":"#f6f1e6","Baño":["#fbfaf5","#dcdfe0",["#2f6ea5","#f4d58a"],0.2,0.92],"Pasillo":"#fffdf8","Distribuidor":"#fffdf8","Escalera":"#fffdf8","Comedor":"#fffdf8","Cocina":["#fbfaf5","#dcdfe0",["#2f6ea5","#f4d58a"],0.2,0.92],"Dormitorio 4":"#f6f1e6","Sala de estar":"#fffdf8","Trastero":"#fffdf8","Cocina 2":["#fbfaf5","#dcdfe0",["#2f6ea5","#f4d58a"],0.2,0.92],"Baño 2":["#fbfaf5","#dcdfe0",["#2f6ea5","#f4d58a"],0.2,0.92],"Terraza":"#fffdf8","Salón 2":"#fffdf8"},"colores":{"roble":"#b07f4d","nogal":"#94653b","puerta_int":"#3f79a8","frente":"#4a85b3","encimera":"#f1ead9","sofa":"#f4eee0","lino":"#fbf7ec","petroleo":"#2f6ea5","barro":"#d9763f","alfombra":"#e8d9b8","alfombra_r":"#e3cfa4","cabecero":"#b07f4d","colcha":"#fbf8f0","manta":"#3f79a8","mesa":"#a87443","silla":"#e2c791","armario":"#f6f0e2","marco":"#b07f4d","lavabo":"#b07f4d","mesa_ext":"#f4eee0","baranda":"#2f6ea5","peto":"#fffdf8"}},{"id":"lujo","nombre":"Lujo","estilo":true,"aviso":"Plano orientativo, no profesional: solo para conocer la distribución. Es una propuesta de decoración, no el estado real de la vivienda. No está a escala.","peto":0.62,"cocina_muebles":true,"muebles":{"P0":[[-661,34,87,206,"escalera","T",{"de":0,"a":1.6}],[-394,300,85,85,"ducha","R"],[-462,294,42,60,"wc","T"],[-359,500,50,55,"lavabo","R"],[-474,108,55,165,"armario","R"],[-275,274,215,55,"armario","T"],[-474,740,75,146,"sofa","R"],[-574,812,100,74,"sofa","B"],[-515,655,75,75,"redonda","R"],[-565,574,110,30,"vitrina","T"],[-325,720,135,166,"cama","B",{"pelada":1}],[-169,640,45,130,"comoda","R"],[-875,690,140,196,"cama","B"],[-124,375,90,190,"cama","B"],[-300,345,45,100,"mesita","L",{"carbon":"#e9e2d3"}]],"P1":[[-106,-50,102,240,"escalera","T",{"de":0,"a":2.4}],[-957,429,149,234,"escalera","T",{"de":-1.6,"a":0}],[-180,644,140,60,"encimera","T",{"solo":"nada"}],[-64,704,60,126,"encimera","R",{"solo":"pila"}],[-194,826,190,60,"encimera","B",{"solo":"placa"}],[-262,824,62,62,"nevera","B"],[-175,330,95,200,"comedor","R"],[-301,290,46,170,"vitrina","L"],[-300,20,42,110,"comoda","L"],[-685,60,190,90,"cama","L"],[-685,-60,190,110,"cama","L"],[-590,229,170,45,"mueble_tv","T"],[-410,229,85,70,"hogar","T"],[-530,400,60,100,"mesa_centro","R"],[-425,590,75,75,"butaca","B"],[-515,590,75,75,"butaca","B"],[-740,560,40,106,"vitrina","L"],[-961,-96,267,55,"encimera","T",{"solo":"nada"}],[-739,-30,45,200,"vitrina","R"]],"P2":[[-106,-50,102,236,"escalera","T",{"de":-2.4,"a":0}],[-106,-96,102,46,"rellano","T",{"a":0.02}],[-62,384,58,42,"wc","R"],[-172,424,52,46,"lavabo","B"],[-301,-35,60,130,"encimera","L",{"solo":"pila"}],[-301,97,60,60,"lavadora","L"],[-301,160,60,166,"encimera","L",{"solo":"placa"}],[-150,479,60,45,"pila","T"],[-826,495,66,90,"hogar","L"],[-702,384,62,62,"nevera","T"],[-610,384,200,60,"encimera","T",{"solo":"nada"}],[-730,640,90,56,"armario","B"],[-650,490,130,100,"comedor","R"],[-175,640,85,85,"mesa_ext","R"],[-53,838,45,45,"planta","R"]]},"suelos":{"resto":{"dibujo":"losa","colores":["#f1efec"],"junta":"#d8d4ce","n":2,"vetas":"rgba(140,140,150,.28)"},"Terraza":{"dibujo":"losa","colores":["#cfcac2"],"junta":"#b3ada3","n":2,"vetas":"rgba(120,115,110,.25)"}},"paredes":{"Dormitorio 1":"#54616a","Salón":"#ece6dc","Dormitorio 2":"#54616a","Dormitorio 3":"#54616a","Baño":["#eeebe7","#d6d1c9",["#b8944f","#e6d3a3"],0.8,1],"Pasillo":"#ece6dc","Distribuidor":"#ece6dc","Escalera":"#ece6dc","Comedor":"#ece6dc","Cocina":["#eeebe7","#d6d1c9",["#b8944f","#e6d3a3"],0.8,1],"Dormitorio 4":"#54616a","Sala de estar":"#ece6dc","Trastero":"#ece6dc","Cocina 2":["#eeebe7","#d6d1c9",["#b8944f","#e6d3a3"],0.8,1],"Baño 2":["#eeebe7","#d6d1c9",["#b8944f","#e6d3a3"],0.8,1],"Terraza":"#ece6dc","Salón 2":"#ece6dc"},"colores":{"roble":"#6b4a35","nogal":"#4a3428","puerta_int":"#5a4031","frente":"#2f3a40","encimera":"#f0eeea","sofa":"#2f5a50","lino":"#3a6a5f","petroleo":"#c2a05a","barro":"#c2a05a","alfombra":"#d9d2c5","alfombra_r":"#d9d2c5","cabecero":"#2f5a50","colcha":"#f0ece4","manta":"#c2a05a","mesa":"#f0eeea","silla":"#7d6a58","armario":"#e4dcce","marco":"#4a3428","carbon":"#a98a48","lavabo":"#4a3428","mesilla":"#4a3428","mesa_ext":"#efece6","baranda":"#3a3d42","peto":"#ece6dc"}}]}, BASE = {...CASA}, MODOS = CASA.modos || [];   // cada modo (plano, como está, estilos) cambia muebles, suelos, paredes y colores
+
+const $ = id => document.getElementById(id), V = (x,y,z) => new THREE.Vector3(x,y,z);
+const ALTO = CASA.alto || 3, LOSA = .15, MURO = .2;
+const C = {muro:0xf0dcb8, corte:0xfffaf0, techo:0xe2cfae, vivienda:0xd9a877, garaje:0x9aa3b5, patio:0xc4b494, base:0x6c7280, negro:0x22252e,
+  puerta:0xffffff, vidrio:0x8fc7ea, madera:0x9a6b43, tela:0x5f7fa8, blanco:0xffffff, gris:0x7b8190, verde:0x4f8f45, bano:0xcfe3ea, baldosa:0xe9e0cf, terraza:0xc4b494,
+  pared:0xf5f3ef, canto:0x3d424e, roble:0xc9a27a, nogal:0x7d5a41, lino:0xcfc8bc, sofa:0xb8b0a3, petroleo:0x3f6066, alfombra:0xe4dfd5, carbon:0x2f333b, laca:0xf0eee9, piedra:0xdcd9d3, inox:0xb4b9bf, barro:0xb9805f, hoja:0x5f8a5a, hoja2:0x7ea36f, cristal:0xa9d3e6,
+  puerta_int:0xc9a27a, frente:0xf0eee9, encimera:0xdcd9d3, electro:0xf0eee9, marco:0xc9a27a, armario:0xf0eee9, cabecero:0xcfc8bc, colcha:0xcfc8bc, manta:0x3f6066, mesa:0xc9a27a, silla:0xcfc8bc, baranda:0x2f333b, peto:0xf5f3ef};
+const C0 = {...C}; let modo = null;
+function ponerModo(id){ modo = MODOS.find(m => m.id === id) || MODOS[0] || null; for (const k of ['muebles','suelos','paredes','colores','aviso','peto','cocina_muebles']) CASA[k] = modo?.[k] ?? BASE[k];
+  for (const k in C) if (!(k in C0)) delete C[k];
+  Object.assign(C, C0); for (const k in CASA.colores || {}) C[k] = parseInt(CASA.colores[k].slice(1), 16); }
+ponerModo(new URLSearchParams(location.search).get('modo'));
+const mats = {}, mat = c => mats[c] ||= new THREE.MeshLambertMaterial({color:new THREE.Color(c).convertSRGBToLinear(), side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1});
+for (const c of ['cristal']) mats[C[c]] = new THREE.MeshLambertMaterial({color:new THREE.Color(C[c]).convertSRGBToLinear(), side:THREE.DoubleSide, transparent:true, opacity:.5, depthWrite:false});
+const linea = new THREE.LineBasicMaterial({color:0x0c0f24, transparent:true, opacity:.55});
+let cuerpo, rotulos = [], muebles = [], conMuebles = true;
+const enTour = new URLSearchParams(location.search).has('tour') && parent !== window;   // abierto dentro del tour: cada nombre lleva a su foto 360
+
+function pieza(geo, color, padre, borde = true){
+  const m = new THREE.Mesh(geo, mat(color)); m.castShadow = m.receiveShadow = color !== C.cristal; padre.add(m);
+  if (borde) m.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 25), linea));
+  return m;
+}
+// caja por esquinas: x e z en planta, y en altura
+function caja(x1,z1,x2,z2,y,alto,color,padre,borde){
+  const g = new THREE.BoxGeometry(x2-x1, alto, z2-z1); g.translate((x1+x2)/2, y+alto/2, (z1+z2)/2);
+  return pieza(g, color, padre, borde);
+}
+// caja de esquinas redondas y canto suave, para los muebles
+function suave(x1,z1,x2,z2,y,alto,color,padre,radio = .06){
+  const w = x2-x1, d = z2-z1, b = Math.min(.025, alto/3), R = Math.max(.001, Math.min(radio, w/2-b-.001, d/2-b-.001)), f = new THREE.Shape(), X = w/2-b, Y = d/2-b;
+  f.moveTo(-X+R,-Y); f.lineTo(X-R,-Y); f.absarc(X-R,-Y+R,R,-Math.PI/2,0); f.lineTo(X,Y-R); f.absarc(X-R,Y-R,R,0,Math.PI/2); f.lineTo(-X+R,Y); f.absarc(-X+R,Y-R,R,Math.PI/2,Math.PI); f.lineTo(-X,-Y+R); f.absarc(-X+R,-Y+R,R,Math.PI,Math.PI*1.5);
+  const g = new THREE.ExtrudeGeometry(f, {depth:Math.max(.001, alto-2*b), bevelThickness:b, bevelSize:b, bevelSegments:2, curveSegments:6}); g.rotateX(-Math.PI/2); g.translate((x1+x2)/2, y+b, (z1+z2)/2);
+  return pieza(g, color, padre, false);
+}
+// suelos dibujados: tarima o baldosa, 2 x 2 m por repetición
+const dibujos = {};
+function suelos(pedido){       // nombre, o {dibujo:'tarima'|'losa', colores:[…], junta, n (losas en 2 m)}
+  const id = JSON.stringify(pedido), tipo = pedido.dibujo || pedido; if (dibujos[id]) return dibujos[id];
+  const l = document.createElement('canvas'); l.width = l.height = 512; const k = l.getContext('2d');
+  if (tipo === 'tarima'){ const t = pedido.colores || ['#d9b98f','#d3b185','#deC199','#cfab7e','#d7b58a'], j = pedido.junta || '#a9855b';
+    for (let i=0;i<10;i++){ const y = i*51.2, c = (i*197)%512; for (const [n,x] of [[0,c-512],[1,c-150],[2,c+212]]){ k.fillStyle = t[(i*3+n*2)%5]; k.fillRect(x,y,362,51.2); k.fillStyle = j; k.fillRect(x,y,1.5,51.2); } k.fillStyle = j; k.fillRect(0,y,512,1.5); } }
+  else { const [a,b,n] = {bano:['#dfe6e8','#c3ced2',4], baldosa:['#e8e4dc','#d0cabf',3.334], terraza:['#d3cabb','#b9ae9c',4], marmol:['#e9dccb','#cdbca6',4], cesped:['#5d8a48','#5d8a48',1], losa:[pedido.colores?.[0], pedido.junta, pedido.n || 4]}[tipo]; k.fillStyle = a; k.fillRect(0,0,512,512); k.fillStyle = b; const q = 512/Math.round(n); if (pedido.colores?.length > 1) for (let i=0;i<n;i++) for (let j=0;j<n;j++){ k.fillStyle = pedido.colores[(i*3+j*5+i*j)%pedido.colores.length]; k.fillRect(i*q,j*q,q,q); } k.fillStyle = b; for (let i=0;i<Math.round(n);i++){ k.fillRect(0,i*q,512,3); k.fillRect(i*q,0,3,512); }
+    if (tipo === 'marmol' || tipo === 'cesped' || pedido.vetas){ let z = 7; const az = () => (z = (z*16807)%2147483647)/2147483647;      // vetas o briznas, siempre iguales
+      if (tipo === 'cesped') for (let i=0;i<9000;i++){ k.fillStyle = ['#4f7b3c','#6b9a54','#567f42'][i%3]; k.fillRect(az()*512, az()*512, 2, 5); }
+      else { k.strokeStyle = pedido.vetas || 'rgba(178,146,112,.22)'; for (let i=0;i<46;i++){ const x = az()*512, y = az()*512; k.lineWidth = 1+az()*3; k.beginPath(); k.moveTo(x,y); k.quadraticCurveTo(x+40, y+az()*14-7, x+60+az()*70, y+az()*16-8); k.stroke(); } } } }
+  const x = new THREE.CanvasTexture(l); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.encoding = THREE.sRGBEncoding; x.anisotropy = 8;
+  return dibujos[id] = new THREE.MeshLambertMaterial({map:x});
+}
+// azulejo de pared: [color, junta, cenefa, alto y ancho de la pieza en m, altura de la cenefa, zócalo: [altura en m, pintura de encima]]
+const azulejos = {};
+function azulejo(a){
+  const id = JSON.stringify(a); if (azulejos[id]) return azulejos[id];
+  const [color, junta, cenefa, pz, h, zoc] = a, l = document.createElement('canvas'); l.width = 256; l.height = 640; const k = l.getContext('2d'), e = 256;   // 1 m x 2,5 m
+  k.fillStyle = color; k.fillRect(0,0,256,640); k.fillStyle = junta; for (let y=0; y<2.5; y+=pz) k.fillRect(0, 640-y*e, 256, 2); const n = Math.round(1/pz); for (let i=0;i<n;i++) k.fillRect(i*256/n,0,2,640);
+  if (cenefa){ const y = 640-(h+.08)*e; k.fillStyle = cenefa[0]; k.fillRect(0,y,256,20); k.fillStyle = cenefa[1]; for (let i=0;i<8;i++) k.fillRect(i*32+10,y+5,12,10); }
+  if (zoc){ k.fillStyle = zoc[1]; k.fillRect(0,0,256,640-zoc[0]*e); }
+  const x = new THREE.CanvasTexture(l); x.wrapS = THREE.RepeatWrapping; x.encoding = THREE.sRGBEncoding; x.anisotropy = 8;
+  return azulejos[id] = new THREE.MeshLambertMaterial({map:x, side:THREE.DoubleSide});
+}
+// tapable: se esconde cuando un muro lo tapa
+function rotulo(texto, x,y,z, padre, clase = '', tapable = false, cota = ''){ rotulos.push({texto, p:V(x,y,z), padre, clase, tapable, cota, escena:CASA.escenas?.[texto]}); }
+const suelta = o => o.traverse(n => n.geometry && n.geometry.dispose());
+
+// ---------- Casa por plantas (contornos). Polígonos en metros, fachada en y = 0 ----------
+const area = p => p.reduce((s,a,i) => { const b = p[(i+1)%p.length]; return s + a[0]*b[1] - b[0]*a[1]; }, 0)/2;
+function dentro(poli, d){           // mismo polígono, metido d metros hacia dentro
+  const p = area(poli) > 0 ? poli : [...poli].reverse(), n = p.length;
+  const r = p.map((a,i) => { const b = p[(i+1)%n], l = Math.hypot(b[0]-a[0], b[1]-a[1]), nx = -(b[1]-a[1])/l, ny = (b[0]-a[0])/l;
+    return {x:a[0]+nx*d, y:a[1]+ny*d, dx:(b[0]-a[0])/l, dy:(b[1]-a[1])/l}; });
+  return r.map((b,i) => { const a = r[(i+n-1)%n], k = a.dx*b.dy - a.dy*b.dx;
+    if (Math.abs(k) < 1e-3) return [b.x,b.y];
+    const t = ((b.x-a.x)*b.dy - (b.y-a.y)*b.dx)/k; return [a.x+a.dx*t, a.y+a.dy*t]; });
+}
+function prisma(poli, y, alto, color, padre, hueco){
+  const f = new THREE.Shape(poli.map(p => new THREE.Vector2(...p)));
+  if (hueco) f.holes.push(new THREE.Path(hueco.map(p => new THREE.Vector2(...p))));
+  const g = new THREE.ExtrudeGeometry(f, {depth:alto, bevelEnabled:false}); g.rotateX(-Math.PI/2); g.translate(0,y,0);
+  return pieza(g, color, padre);
+}
+const centroDe = p => { let a=0,x=0,y=0; p.forEach((q,i) => { const r=p[(i+1)%p.length], k=q[0]*r[1]-r[0]*q[1]; a+=k; x+=(q[0]+r[0])*k; y+=(q[1]+r[1])*k; }); return [x/(3*a), y/(3*a)]; };
+const m2 = n => Math.round(n) + ' m²', metros = n => n.toFixed(2).replace('.', ',') + ' m';
+
+// terraza con petos a los lados y, en la fachada (primer lado del polígono, en y = 0), muro con arco y balcón volado
+function terraza(t, y0, f, abierta){
+  const P = t.poligono, s = y0 + .18, p = t.peto, [a,b] = P, x1 = a[0], x2 = b[0];
+  prisma(P, y0, .17, C.techo, f);
+  const suelo = new THREE.ShapeGeometry(new THREE.Shape(P.map(q => new THREE.Vector2(...q)))), uv = suelo.attributes.uv, q = suelo.attributes.position;
+  for (let i=0; i<q.count; i++) uv.setXY(i, q.getX(i)/2, q.getY(i)/2);
+  suelo.rotateX(-Math.PI/2); suelo.translate(0, s, 0); const m = new THREE.Mesh(suelo, suelos('terraza')); m.receiveShadow = true; f.add(m);
+  const e = .15, [,,c,d] = P;                                   // c y d: esquinas pegadas a la casa
+  prisma([[b[0]-e,b[1]],b,c,[c[0]-e,c[1]]], s, p, C.muro, f); prisma([a,[a[0]+e,a[1]],[d[0]+e,d[1]],d], s, p, C.muro, f);
+  if (t.arco){
+    const [luz, arranque, alto] = t.arco, cx = (x1+x2)/2, w = new THREE.Shape([[x1,0],[x2,0],[x2,alto],[x1,alto]].map(v => new THREE.Vector2(...v))), h = new THREE.Path();
+    h.moveTo(cx-luz/2, .001); h.lineTo(cx+luz/2, .001); h.lineTo(cx+luz/2, arranque); h.absarc(cx, arranque, luz/2, 0, Math.PI, false); h.lineTo(cx-luz/2, .001); w.holes.push(h);
+    const g = new THREE.ExtrudeGeometry(w, {depth:MURO, bevelEnabled:false, curveSegments:20}); g.translate(0, s, -MURO); pieza(g, C.muro, f);
+  }
+  const v = t.vuelo || 0; if (v) caja(x1, 0, x2, v, y0-.08, .26, C.piedra, f);
+  const z = v - .06, hierro = (...k) => caja(...k, C.carbon, f, false);
+  hierro(x1+.04, z-.02, x2-.04, z+.02, s+p-.04, .04); hierro(x1+.04, z-.015, x2-.04, z+.015, s+.08, .03);
+  const n = Math.round((x2-x1-.1)/.13); for (let i=0; i<=n; i++){ const x = x1+.05+(x2-x1-.1)*i/n; hierro(x-.01, z-.01, x+.01, z+.01, s, p-.04); }
+  if (v) for (const x of [x1+.05, x2-.05]){ hierro(x-.02, 0, x+.02, z, s+p-.04, .04); for (let k=.13; k<z-.05; k+=.13) hierro(x-.01, k-.01, x+.01, k+.01, s, p-.04); }
+  rotulo('Terraza\n' + m2(t.superficie), ...(([x,y]) => [x, s+.4, -y])(centroDe(P)), f);
+  if (abierta) [[a,b],[b,c]].forEach(([i,j]) => rotulo(metros(Math.hypot(j[0]-i[0], j[1]-i[1])), (i[0]+j[0])/2, s+p, -(i[1]+j[1])/2, f, 'medida'));
+}
+function casaPorPlantas(vista){
+  const g = new THREE.Group(), par = CASA.parcela, abierta = vista !== 'todo';
+  const base = new THREE.Group(); g.add(base);
+  prisma(dentro(par, -.35), -.3, .24, C.base, base); prisma(par, -.06, .06, C.patio, base);
+  CASA.plantas.forEach((pl, i) => {
+    if (/^p\d/.test(vista) && vista !== 'p'+i) return;
+    const f = new THREE.Group(), y0 = i*ALTO; f.position.y = vista === 'separar' ? i*2.6 : /^p\d/.test(vista) ? -y0 : 0; g.add(f);
+    pl.locales.forEach(l => {
+      const alto = ALTO - LOSA, techo = !abierta;
+      prisma(l.poligono, y0, LOSA, techo ? C.muro : l.uso === 'Garaje' ? C.garaje : C.vivienda, f);
+      prisma(l.poligono, y0+LOSA, alto - (techo ? .001 : 0), C.muro, f, dentro(l.poligono, MURO));
+      const [x,y] = l.rotulo || centroDe(l.poligono), ultima = i === CASA.plantas.length-1;
+      if (techo && ultima) prisma(l.poligono, y0+ALTO, .18, C.techo, f);
+      if (abierta || ultima) rotulo((l.uso === 'Vivienda' && !/^p\d/.test(vista) ? pl.nombre + '\n' : '') + l.uso + (l.uso === 'Vivienda' ? ' ' : '\n') + m2(l.superficie), x, y0 + ALTO + (abierta ? 0 : .3), -y, f);
+      if (abierta) l.poligono.forEach((a,k) => { const b = l.poligono[(k+1)%l.poligono.length], d = Math.hypot(b[0]-a[0], b[1]-a[1]);
+        rotulo(metros(l.lados?.[k] ?? d), (a[0]+b[0])/2, y0+ALTO, -(a[1]+b[1])/2, f, 'medida'); });
+    });
+    (pl.cubiertas || []).forEach(c => { if (!abierta){ prisma(c.poligono, y0, .18, C.techo, f); rotulo(c.uso, c.rotulo[0], y0+.4, -c.rotulo[1], f); } });
+    (pl.terrazas || []).forEach(t => terraza(t, y0, f, abierta));
+    // puertas y ventanas vistas en la foto de fachada; [x1,x2,y del muro,alto desde,alto hasta,tipo]
+    (pl.fachada || []).forEach(([x1,x2,y,h1,h2,t]) => caja(x1, -y, x2, -y+.05, y0+h1, h2-h1, C[t], f));
+    (pl.tapias || []).forEach(([x1,x2,y,h]) => caja(x1, -y-.15, x2, -y, 0, h, C.muro, f));
+  });
+  if (vista !== 'p1') CASA.patios.forEach(p => rotulo(p.uso + '\n' + m2(p.superficie), p.centro[0], .2, -p.centro[1], base, '', true));
+  const [a,b,c] = par, mz = -(a[1]+c[1])/2;
+  if (vista === 'todo'){
+    rotulo('Fachada ' + metros(CASA.fachada.largo), a[0]/2, 0, .7, base, 'medida');
+    rotulo('Fondo ' + metros(Math.hypot(b[0]-a[0], b[1]-a[1])), b[0]+.7, 0, mz, base, 'medida');
+  }
+  // norte: rumbo de la fachada en grados; en planta la fachada mira hacia +z
+  const t = (180 - CASA.fachada.grados) * Math.PI/180 + 0, n = new THREE.Shape([[0,.9],[.45,-.6],[0,-.25],[-.45,-.6]].map(p => new THREE.Vector2(...p)));
+  const gn = new THREE.ShapeGeometry(n); gn.rotateX(-Math.PI/2); gn.rotateY(-t);
+  const fl = new THREE.Mesh(gn, new THREE.MeshBasicMaterial({color:0x003087, side:THREE.DoubleSide})); fl.position.set(-1.9, 0, 0); base.add(fl);
+  rotulo('Norte', -1.9 + Math.sin(t)*1.5, 0, -Math.cos(t)*1.5, base);
+  return g;
+}
+
+// ---------- Piso con tabiques (distribución dibujada). Rectángulos en cm, y hacia abajo ----------
+const suelo = n => (CASA.suelos || {})[n.replace(/^_/,'')] || (CASA.suelos || {}).resto || (n => /terraza|patio|balc|jard|porche/i.test(n) ? 'terraza' : /baño|aseo/i.test(n) ? 'bano' : /cocina|lavadero|garaje/i.test(n) ? 'baldosa' : 'tarima')(n);
+// Casa de varias plantas: «pisos» trae las paredes de cada una y los muebles de cada modo van por planta. Todas juntas salen una al lado de otra, con la fachada en línea.
+function pisosConTabiques(vista){
+  const g = new THREE.Group(), todos = CASA.muebles || {}, lado = (p,i) => p.rooms.map(r => r[i]/100); let x = 0;
+  CASA.pisos.forEach(p => { if (planta !== 'todas' && planta !== p.id) return;
+    Object.assign(CASA, {puertas:[], correderas:[], ventanas:[], tapar:[], terraza_ciega:[], barandas:[], portones:[], huecos:[], escenas:{}, peto:0, reja:0}, p, {muebles:todos[p.id] || []});
+    const f = pisoConTabiques(vista), a = Math.min(...lado(p,1)), b = Math.max(...lado(p,3)), z = Math.max(...lado(p,4)); g.add(f);
+    if (planta === 'todas'){ f.position.x = x - a; x += b - a + 1.6; rotulo(p.nombre, (a+b)/2, 0, z + .9, f, 'planta'); }
+  });
+  CASA.muebles = todos; return g;
+}
+function pisoConTabiques(vista){
+  const g = new THREE.Group(), R = CASA.rooms, H = vista === 'altas' ? 2.5 : 1.15, u = v => v/100;
+  R.forEach(([n,x1,y1,x2,y2]) => {
+    if (!(CASA.huecos||[]).includes(n)){ caja(u(x1)-.1,u(y1)-.1,u(x2)+.1,u(y2)+.1,-.3,.24,C.base,g,false); {
+      const pl = new THREE.PlaneGeometry(u(x2-x1), u(y2-y1)), q = pl.attributes.position, t = pl.attributes.uv; pl.rotateX(-Math.PI/2); pl.translate(u(x1+x2)/2, 0, u(y1+y2)/2);
+      for (let i=0; i<q.count; i++) t.setXY(i, q.getX(i)/2, q.getZ(i)/2);
+      const m = new THREE.Mesh(pl, suelos(suelo(n))); m.receiveShadow = true; g.add(m);
+    } }
+    if (n[0] !== '_'){ const k = CASA.escala_medidas, l = v => (v/100*k).toFixed(1).replace('.', ',');
+      rotulo(n, u(x1+x2)/2, .9, u(y1+y2)/2, g, '', false, k ? `${l(x2-x1)} × ${l(y2-y1)} m` : ''); }
+  });
+  const terr = n => /terraza|patio|balc|jard|porche/i.test(n);
+  for (const o of ['v','h']){
+    const [ca,cb,ia,ib] = o === 'v' ? [1,3,2,4] : [2,4,1,3];
+    for (const c of new Set(R.flatMap(r => [r[ca], r[cb]]))){
+      const H1 = (CASA.puertas||[]).filter(p => p[0]===o && p[1]===c).map(p => [p[2]-40, p[2]+40, 'paso']);
+      const H2 = (CASA.correderas||[]).filter(p => p[0]===o && p[1]===c).map(p => [p[2]-p[3]/2, p[2]+p[3]/2, 'corredera']);
+      const H3 = (CASA.ventanas||[]).filter(p => p[0]===o && p[1]===c).map(p => [p[2]-p[3]/2, p[2]+p[3]/2, 'ventana']);
+      const H4 = (CASA.tapar||[]).filter(t => { const q = o==='v' ? [t[0],t[2]] : [t[1],t[3]]; return q[0]<=c && c<=q[1]; }).map(t => o==='v' ? [t[1],t[3],'nada'] : [t[0]-8,t[2]+8,'nada']);
+      const H5 = (CASA.barandas||[]).filter(p => p[0]===o && p[1]===c).map(p => [p[2]-p[3]/2, p[2]+p[3]/2, 'pasamanos']).concat((CASA.portones||[]).filter(p => p[0]===o && p[1]===c).map(p => [p[2]-p[3]/2, p[2]+p[3]/2, 'porton']));
+      const hu = [...H4,...H5,...H1,...H2,...H3], toca = R.filter(r => r[ca]===c || r[cb]===c);
+      const cortes = [...new Set([...toca.flatMap(r => [r[ia],r[ib]]), ...hu.flatMap(h => [h[0],h[1]])])].sort((a,b) => a-b), tramos = [];
+      for (let k=0; k<cortes.length-1; k++){
+        const a = cortes[k], b = cortes[k+1], m = (a+b)/2, lado = toca.filter(r => r[ia]<m && m<r[ib]); if (!lado.length) continue;
+        const h = hu.find(h => h[0]<m && m<h[1]), ext = lado.length < 2;
+        const ciega = (CASA.terraza_ciega||[]).some(q => q[0]===o && q[1]===c);
+        const tipo = h ? h[2] : ext && terr(lado[0][0]) && !ciega ? 'baranda' : ext ? 'fuera' : 'tabique', u0 = tramos[tramos.length-1];
+        if (u0 && u0[1]===a && u0[2]===tipo) u0[1] = b; else tramos.push([a,b,tipo]);
+      }
+      const barra = (a,b,e,y,alto,color) => o==='v' ? caja(u(c)-e/2,u(a),u(c)+e/2,u(b),y,alto,color,g) : caja(u(a),u(c)-e/2,u(b),u(c)+e/2,y,alto,color,g);
+      for (const [a,b,t] of tramos){
+        const canto = (a,b,e,y) => barra(a,b,e,y,.012,C.canto).children.length = 0;
+        // cara de la pared dentro de cada estancia, con su pintura o su azulejo
+        const cara = (a,b,e,y,alto) => toca.forEach(r => { const q = (P => P[r[0].replace(/^_/,'')+'|'+o+c] ?? P[r[0].replace(/^_/,'')])(CASA.paredes||{}), i = Math.max(a,r[ia]), j = Math.min(b,r[ib]); if (!q || j-i < 2) return;
+          const s = r[ca]===c ? 1 : -1, w = u(j-i), pl = new THREE.PlaneGeometry(w, alto), v = pl.attributes.uv; for (let k=0;k<v.count;k++) v.setXY(k, u(i)+v.getX(k)*w, (y+v.getY(k)*alto)/2.5);
+          if (o==='v') pl.rotateY(s*Math.PI/2); else if (s<0) pl.rotateY(Math.PI);
+          pl.translate(o==='v' ? u(c)+s*(e/2+.006) : u(i+j)/2, y+alto/2, o==='v' ? u(i+j)/2 : u(c)+s*(e/2+.006));
+          const m = new THREE.Mesh(pl, typeof q === 'string' ? mat(parseInt(q.slice(1),16)) : azulejo(q)); m.receiveShadow = true; g.add(m); });
+        const muro = (a,b,e,y,alto) => { cara(a,b,e,y,alto); barra(a,b,e,y,alto,C.pared).children.length = 0; if (y+alto > H-.02) canto(a,b,e,y+alto); };
+        if (t==='fuera') muro(a-9,b+9,.2,0,H);
+        else if (t==='tabique') muro(a-(hu.some(h=>h[1]===a)?0:4),b+(hu.some(h=>h[0]===b)?0:4),.1,0,H-.004);
+        else if (t==='porton'){ barra(a,b,.07,0,Math.min(H,2.2)-.05,C.porton ?? C.gris); if (H>2.2) muro(a,b,.2,2.2,H-2.2); }
+        else if (t==='pasamanos' || (t==='baranda' && CASA.reja)){ const co = t==='baranda' ? C.baranda : C.pasamanos ?? C.roble, n = Math.max(1, Math.round((b-a)/14));
+          barra(a,b,.06,.93,.05,co); barra(a,b,.05,.05,.04,co); for (let i=0; i<=n; i++){ const k = a+(b-a)*i/n; barra(k-1.2,k+1.2,.024,.05,.9,co).children.length = 0; } }
+        else if (t==='baranda' && CASA.peto){ const p = CASA.peto; barra(a-6,b+6,.16,0,p,C.peto); for (const k of [.13,.24]) barra(a,b,.035,p+k,.035,C.baranda); barra(a,b,.07,p+.36,.045,C.baranda); }
+        else if (t==='baranda'){ barra(a,b,.04,.05,.95,C.cristal); barra(a,b,.07,1,.04,C.carbon); barra(a,b,.1,0,.06,C.carbon); }
+        else if (t==='ventana'){ muro(a,b,.2,0,.9); barra(a,b,.04,.9,Math.min(H,2.1)-.9,C.cristal); barra(a,b,.07,Math.min(H,2.1),.03,C.carbon); if (H>2.1) muro(a,b,.2,2.13,H-2.13); }
+        else if (t==='corredera'){ barra(a,b,.04,0,Math.min(H,2.1)-.03,C.cristal); barra(a,b,.07,Math.min(H,2.1)-.03,.03,C.carbon); if (H>2.1) muro(a,b,.1,2.1,H-2.1-.004); }
+        else if (t==='paso' && H>2.1) muro(a,b,.1,2.1,H-2.1-.004);
+      }
+    }
+  }
+  (CASA.puertas||[]).forEach(([,,,[hx,hy],[ox,oy]]) => { const x=[u(hx),u(ox)].sort((a,b)=>a-b), z=[u(hy),u(oy)].sort((a,b)=>a-b), e=.02;
+    caja(x[0]-(x[0]===x[1]?e:0), z[0]-(z[0]===z[1]?e:0), x[1]+(x[0]===x[1]?e:0), z[1]+(z[0]===z[1]?e:0), 0, Math.min(H,2.05), C.puerta_int, g); });
+  const grupo = new THREE.Group(); grupo.visible = conMuebles; g.add(grupo); muebles.push(grupo);
+  // op (opcional): colores solo de ese mueble y detalles: {sofa:'#…', inv:1 (placa y fregadero cambiados de lado), frente:1 (mampara delante)}
+  const CM = {...C};
+  (CASA.muebles||[]).forEach(([x,y,w,d,t,l,op = {}]) => { const g = grupo;
+    Object.assign(C, CM, {mesilla:CM.mesilla, lavabo:CM.lavabo, mesa_ext:CM.mesa_ext}); for (const k in op) if (op[k][0] === '#') C[k] = parseInt(op[k].slice(1), 16);
+    x=u(x); y=u(y); w=u(w); d=u(d);
+    // cada mueble se dibuja mirando desde su pared: a = a lo largo de la pared, f = hacia el centro de la estancia
+    const lado = l==='L' || l==='R', W = lado ? d : w, F = lado ? w : d;
+    const rect = (a1,f1,a2,f2) => l==='B' ? [x+a1,y+d-f2,x+a2,y+d-f1] : l==='L' ? [x+f1,y+a1,x+f2,y+a2] : l==='R' ? [x+w-f2,y+a1,x+w-f1,y+a2] : [x+a1,y+f1,x+a2,y+f2];
+    const m = (a1,f1,a2,f2,h,al,co,ra) => suave(...rect(a1,f1,a2,f2),h,al,co,g,ra);
+    const disco = (a,f,r1,h,al,co,r2 = r1) => { const [p,q] = rect(a,f,a,f), c = new THREE.CylinderGeometry(r1,r2,al,28); c.translate(p,h+al/2,q); return pieza(c,co,g,false); };
+    const bola = (a,f,h,r,co,ax = 1,af = 1) => { const [p,q] = rect(a,f,a,f), c = new THREE.SphereGeometry(r,14,10); c.scale(lado?af:ax,1,lado?ax:af); c.translate(p,h,q); return pieza(c,co,g,false); };
+    const alfombra = (a1,f1,a2,f2) => { const q = rect(a1,f1,a2,f2), e = .14, cx = x+w/2, cy = y+d/2, h = R.find(k => u(k[1])<=cx && cx<=u(k[3]) && u(k[2])<=cy && cy<=u(k[4]));
+      if (h) suave(Math.max(q[0],u(h[1])+e), Math.max(q[1],u(h[2])+e), Math.min(q[2],u(h[3])-e), Math.min(q[3],u(h[4])-e), .002, .02, C.alfombra, g, .05); };
+    const silla = (a,f,s) => { m(a-.21,f-.21,a+.21,f+.21,.42,.06,C.silla,.1); m(a-.2,s>0?f+.16:f-.21,a+.2,s>0?f+.21:f-.16,.46,.4,C.silla,.02); for (const i of [-.16,.16]) for (const j of [-.16,.16]) disco(a+i,f+j,.014,0,.42,C.carbon); };
+    if (t==='cama'){ if (!op.pelada) alfombra(-.42,.85,W+.42,F+.38);
+      m(-.05,0,W+.05,.09,.0,1.02,C.cabecero,.03); m(-.02,.08,W+.02,F,.08,.2,C.roble,.04); m(.02,.1,W-.02,F-.03,.28,.22,C.blanco,.08);
+      m(-.01,.72,W+.01,F-.01,.33,.21,C.colcha,.08); m(-.02,F-.62,W+.02,F-.18,.35,.215,C.manta,.05);
+      for (const a of [.08,W/2+.04]) m(a,.14,a+W/2-.12,.56,.49,.13,C.blanco,.12); m(W/2-.24,.5,W/2+.24,.74,.5,.14,C.manta,.08); }
+    else if (t==='mesilla'){ m(0,0,W,F,.1,.36,C.mesilla ?? C.roble,.05); disco(W/2,F/2,.06,.46,.02,C.carbon); disco(W/2,F/2,.012,.48,.14,C.carbon); disco(W/2,F/2,.09,.6,.16,C.blanco,.12); }
+    else if (t==='sofa'){ if (W > 1.2){ m(0,0,W,F,.1,.2,C.sofa,.08); m(0,0,W,.24,.28,.44,C.sofa,.08); m(0,0,.18,F,.28,.28,C.sofa,.07); m(W-.18,0,W,F,.28,.28,C.sofa,.07);
+        const n = Math.max(2, Math.round((W-.36)/.75)), z = (W-.36)/n; for (let i=0;i<n;i++){ m(.19+i*z,.22,.17+(i+1)*z,F+.01,.3,.16,C.lino,.06); m(.22+i*z,.2,.14+(i+1)*z,.36,.44,.32,C.lino,.06); }
+        m(.24,.32,.6,.46,.46,.32,C.petroleo,.06); m(W-.6,.32,W-.24,.46,.46,.32,C.barro,.06); }
+      else { m(0,-.06,W,F,.1,.2,C.sofa,.08); m(.02,-.06,W-.02,F-.02,.3,.16,C.lino,.08); } }
+    else if (t==='mesa_centro'){ alfombra(-.55,-.5,W+.55,F+.45); disco(W*.36,F/2,F*.52,.34,.035,C.nogal); disco(W*.36,F/2,.03,.02,.32,C.carbon); disco(W*.36,F/2,.2,.02,.015,C.carbon); disco(W*.84,F*.62,F*.34,.24,.03,C.piedra); disco(W*.84,F*.62,.025,.02,.22,C.carbon); disco(W*.36,F/2,.07,.375,.09,C.barro,.05); }
+    else if (t==='mueble_tv'){ m(-.2,.02,W+.2,F,.16,.3,C.nogal,.03); m(W/2-.62,.1,W/2+.62,.14,.52,.62,C.carbon,.01); m(W/2-.2,.06,W/2+.2,.2,.46,.02,C.carbon,.03); disco(W+.05,F/2,.06,.46,.16,C.barro,.045); }
+    else if (t==='comedor'){ m(0,0,W,F,.71,.035,C.mesa,.05); for (const a of [.14,W-.14]) for (const f of [.14,F-.14]) disco(a,f,.022,0,.71,C.carbon);
+      for (const a of [W*.27,W*.73]){ silla(a,-.12,-1); silla(a,F+.12,1); } disco(W/2,F/2,.1,.745,.1,C.petroleo,.06); for (const [i,j] of [[0,0],[.06,.04],[-.05,.05]]) bola(W/2+i,F/2+j,.9,.07,C.hoja2); }
+    else if (t==='planta'){ disco(W/2,F/2,.15,0,.3,C.piedra,.11); disco(W/2,F/2,.13,.29,.02,C.nogal);
+      for (let i=0;i<9;i++){ const g1 = i*2.4, q = i ? .13 : 0; bola(W/2+Math.cos(g1)*q, F/2+Math.sin(g1)*q, .46+(i%3)*.11, .1+(i%2)*.03, i%2 ? C.hoja : C.hoja2); } }
+    else if (t==='encimera'){ const n = Math.max(2, Math.round(W/.6)), pl = W*(op.inv ? .3 : .62), fr = W*(op.inv ? .72 : .25), lv = op.inv ? fr-1 : fr+.42; m(0,.05,W,F-.05,0,.1,C.carbon,.01); for (let i=0;i<n;i++) m(i*W/n+.004,0,(i+1)*W/n-.004,F-.02,.1,.76,C.frente,.005); m(0,0,W,F,.86,.035,C.encimera,.01);
+      if (op.solo !== 'pila' && op.solo !== 'nada'){ m(pl-.3,.07,pl+.3,F-.07,.893,.012,C.carbon,.03); for (const [i,j,r1] of [[-.15,.18,.08],[.14,.19,.065],[-.14,F-.2,.065],[.15,F-.2,.08]]) disco(pl+i,j,r1,.905,.004,C.gris); }
+      if (op.solo !== 'placa' && op.solo !== 'nada'){ m(fr-.28,.1,fr+.28,F-.12,.89,.01,C.inox,.05); m(fr-.24,.14,fr+.24,F-.16,.898,.006,C.gris,.05); disco(fr,.08,.014,.89,.26,C.carbon); m(fr-.012,.08,fr+.012,.27,1.13,.022,C.carbon,.005); }
+      if (CASA.cocina_muebles && op.solo !== 'pila'){ const k = pl; m(k-.3,F-.03,k+.3,F-.005,.14,.7,C.carbon,.005); m(lv,F-.03,lv+.58,F-.005,.12,.73,C.blanco,.005);   // horno y lavavajillas
+        if (H > 2){ m(0,0,W*.3,.34,1.45,.72,C.frente,.01); m(W*.82,0,W,.34,1.4,.77,C.frente,.01); m(k-.42,.0,k+.42,.46,1.5,.1,C.carbon,.01); m(k-.14,0,k+.14,.26,1.6,.6,C.carbon,.01); } } }
+    else if (t==='vitrina'){ const al = Math.min(H,2.2)-.04, n = 3; m(0,0,W,F-.03,0,al,C.frente,.01); for (let i=0;i<n;i++) for (const [a,b] of al>1.5 ? [[.08,al*.48],[al*.52,al-.06]] : [[.08,al-.06]]) m(i*W/n+.05,F-.03,(i+1)*W/n-.05,F-.015,a,b-a,C.piedra,.005); }
+    else if (t==='sofa_u'){ const c = [C.sofa, C.lino], z = 1.0; m(0,0,W,z,.08,.3,c[0],.1); m(0,0,1.0,F,.08,.3,c[0],.16); m(W-1.0,0,W,F,.08,.3,c[0],.16); m(0,0,W,.24,.3,.42,c[0],.09); m(W-.2,.05,W,z,.34,.26,c[0],.08);
+      const n = 4, q = (W-.24)/n; for (let i=0;i<n;i++){ m(.03+i*q,.22,.01+(i+1)*q,z-.02,.36,.1,c[1],.08); m(.06+i*q,.2,-.02+(i+1)*q,.38,.46,.32,c[1],.08); } m(.03,z,.97,F-.03,.36,.08,c[1],.12); m(W-.97,z,W-.03,F-.03,.36,.08,c[1],.12); }
+    else if (t==='alfombra') m(0,0,W,F,.002,.02,C.alfombra,.05);
+    else if (t==='alfombra_r') disco(W/2,F/2,W/2,.002,.02,C.alfombra_r ?? C.alfombra);
+    else if (t==='butaca'){ m(0,.02,W,F,.16,.24,C.lino,.25); m(0,0,W,.2,.3,.45,C.lino,.09); m(0,.05,.16,F-.1,.3,.24,C.lino,.07); m(W-.16,.05,W,F-.1,.3,.24,C.lino,.07); }
+    else if (t==='silla') silla(W/2,F/2,-1);
+    else if (t==='redonda'){ disco(W/2,F/2,W/2,.42,.04,C.piedra); disco(W/2,F/2,.05,.04,.38,C.nogal); disco(W/2,F/2,W*.3,0,.04,C.nogal); }
+    else if (t==='escala'){          // escalera de mano: el pie en la pared de apoyo y la subida hacia el centro
+      const al = Math.min(H,2.3), n = 8; for (let i=1;i<=n;i++){ const k = i/(n+.5); m(.02,F*k-.03,W-.02,F*k+.03,al*k,.03,C.nogal,.005); }
+      for (const a of [.02,W-.02]){ const [p0,q0] = rect(a,0,a,0), [p1,q1] = rect(a,F,a,F), v = new THREE.Vector3(p1-p0,al,q1-q0), c = new THREE.CylinderGeometry(.025,.025,v.length(),8);
+        c.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0), v.clone().normalize()))); c.translate((p0+p1)/2,al/2,(q0+q1)/2); pieza(c,C.nogal,g,false); } }
+    else if (t==='chimenea'){        // en rincón: la pared de apoyo y la de la derecha
+      const tri = (e,h,al,co) => { const s = new THREE.Shape(), P = [[e,0],[W,0],[W,F-e]].map(([a,f]) => { const q = rect(a,f,a,f); return [q[0],-q[1]]; }); s.moveTo(...P[0]); s.lineTo(...P[1]); s.lineTo(...P[2]); s.closePath();
+        const c = new THREE.ExtrudeGeometry(s,{depth:al,bevelEnabled:false}); c.rotateX(-Math.PI/2); c.translate(0,h,0); pieza(c,co,g); };
+      tri(0,0,.42,C.ladrillo||'#b98f76'); tri(.1,.42,.42,C.carbon); tri(0,.84,.28,C.ladrillo||'#b98f76'); if (H > 1.3) tri(.12,1.12,Math.min(H,2.5)-1.12,'#d3bfa6'); }
+    else if (t==='mesita'){ m(0,0,W,F,.4,.025,C.carbon,.01); m(0,0,W,F,.1,.02,C.carbon,.01); for (const a of [.02,W-.02]) for (const f of [.02,F-.02]) disco(a,f,.014,0,.4,C.carbon); }
+    else if (t==='tv'){ m(0,.02,W,F,.22,.32,C.blanco,.01); m(0,.02,W,F,.54,.03,C.roble,.01); m(W/2-.66,.12,W/2+.66,.16,.62,.76,C.carbon,.01); m(W/2-.2,.06,W/2+.2,.24,.57,.02,C.carbon,.02); }
+    else if (t==='comoda'){ m(0,0,W,F,.04,.8,C.marco,.02); for (let i=0;i<4;i++) m(.05,F-.01,W-.05,F+.012,.1+i*.18,.16,C.armario,.005); }
+    else if (t==='espejo') m(0,0,W,.03,.03,Math.min(H,2)-.06,C.cristal,.005);
+    else if (t==='banera'){ m(0,0,W,F,0,.52,C.blanco,.03); m(.09,.09,W-.09,F-.09,.515,.012,C.piedra,.2); m(.16,.15,W-.16,F-.15,.522,.008,C.gris,.18); m(.13,.13,W-.13,F-.13,.524,.007,C.laca,.19); disco(.16,F/2,.018,.53,.16,C.inox); }
+    else if (t==='bide'){ m(.02,0,W-.02,F,0,.36,C.blanco,.17); m(.07,.12,W-.07,F-.06,.355,.012,C.gris,.13); m(.085,.135,W-.085,F-.075,.36,.01,C.laca,.12); disco(W/2,.08,.014,.36,.12,C.inox); }
+    else if (t==='ducha_r'){ const r1 = Math.min(W,F), al = Math.min(H,1.95)-.08, [p,q] = rect(W,0,W,0), sx = Math.sign(rect(0,0,0,0)[0]-p) || 1, a0 = sx < 0 ? Math.PI*1.5 : 0;   // plato de cuarto de círculo en la esquina (W,0)
+      const pl = new THREE.CylinderGeometry(r1,r1,.08,28,1,false,a0,Math.PI/2); pl.translate(p,.04,q); pieza(pl,C.blanco,g,false); const v = new THREE.CylinderGeometry(r1-.02,r1-.02,al,28,1,true,a0,Math.PI/2); v.translate(p,.08+al/2,q); pieza(v,C.cristal,g,false);
+      const ar = new THREE.CylinderGeometry(r1-.01,r1-.01,.03,28,1,true,a0,Math.PI/2); ar.translate(p,.08+al,q); pieza(ar,C.inox,g,false); disco(W-.1,.04,.012,.08,al,C.inox); }
+    else if (t==='termo'){ if (H > 2) disco(W/2,.2,.2,1.45,.7,C.blanco); }
+    else if (t==='mesa_baja'){ m(0,0,W,F,.36,.03,C.carbon,.03); m(.08,.08,W-.08,F-.08,.385,.01,C.cristal,.02); for (const a of [.06,W-.06]) for (const f of [.06,F-.06]) disco(a,f,.018,0,.36,C.carbon); }
+    else if (t==='mesa_ext'){ disco(W/2,F/2,W*.42,.7,.03,C.mesa_ext ?? C.laca); disco(W/2,F/2,.03,.02,.68,C.carbon); disco(W/2,F/2,.2,0,.02,C.carbon); silla(W/2,-.2,-1); silla(W/2,F+.2,1); }
+    else if (t==='armario'){ const n = Math.max(2, Math.round(W/.55)), al = Math.min(H,2.3)-.04; for (let i=0;i<n;i++){ m(i*W/n+.004,0,(i+1)*W/n-.004,F,.02,al,C.armario,.005); m((i+(i%2?.12:.88))*W/n-.008,F,(i+(i%2?.12:.88))*W/n+.008,F+.02,al*.4,al*.25,C.carbon,.004); } }
+    else if (t==='nevera'){ m(0,0,W,F-.03,0,Math.min(H,1.95)-.03,C.inox,.02); m(.02,F-.03,.045,F+.01,.5,Math.min(H,1.6)-.6,C.carbon,.005); }
+    else if (t==='lavadora'){ m(0,0,W,F-.02,0,.85,C.laca,.03); const [p,q] = rect(W/2,F-.02,W/2,F-.02), c = new THREE.CylinderGeometry(.19,.19,.03,28); lado ? c.rotateZ(Math.PI/2) : c.rotateX(Math.PI/2); c.translate(p,.45,q); pieza(c,C.carbon,g,false); }
+    else if (t==='escalera'){ const n = Math.max(2, Math.round(F/.27)), [de,a] = [op.de ?? 0, op.a ?? 1.4];   // sube hacia su pared, de la altura «de» a la altura «a»
+      for (let i=0; i<n; i++){ const h = de+(a-de)*(n-i)/n; m(0,F*i/n,W,F*(i+1)/n,h-(op.hueca ? .2 : h-Math.min(0,de)),op.hueca ? .2 : h-Math.min(0,de),C.peldano ?? C.piedra,.004); } }
+    else if (t==='rellano') m(0,0,W,F,op.hueca ? op.a-.2 : 0,op.hueca ? .2 : op.a,C.peldano ?? C.piedra,.004);
+    else if (t==='hogar'){ const al = Math.min(H,1.1); m(0,0,W,F,0,.28,C.ladrillo ?? C.barro,.01); m(0,0,.16,F-.06,.28,al-.28,C.ladrillo ?? C.barro,.01); m(W-.16,0,W,F-.06,.28,al-.28,C.ladrillo ?? C.barro,.01);   // chimenea recta contra la pared
+      m(.16,0,W-.16,.05,.28,al-.28,C.carbon,.005); m(.16,.05,W-.16,F-.06,al-.25,.25,C.ladrillo ?? C.barro,.01); m(-.04,0,W+.04,F,al-.02,.05,C.roble,.01); if (H > 2) m(.2,0,W-.2,F-.16,al+.03,H-al-.04,C.pared,.01); }
+    else if (t==='pila'){ m(0,0,W,F,0,.85,C.laca,.02); m(.05,.06,W-.05,F-.05,.845,.012,C.inox,.05); disco(W/2,.05,.012,.85,.22,C.carbon); }
+    else if (t==='ducha'){ m(0,0,W,F,0,.05,C.blanco,.02); disco(W/2,F/2,.05,.05,.004,C.gris); const al = Math.min(H,2)-.06; caja(...rect(op.frente ? 0 : W-.015,op.frente ? F-.015 : 0,W,F),.05,al,C.cristal,g,false); disco(.12,.05,.012,.05,al,C.carbon); }
+    else if (t==='wc'){ m(.02,0,W-.02,.17,.0,.8,C.blanco,.04); m(.04,.14,W-.04,F-.03,0,.38,C.blanco,.17); m(.03,.15,W-.03,F,.38,.045,C.laca,.18); m(.09,.23,W-.09,F-.06,.42,.008,C.piedra,.13); }
+    else if (t==='lavabo'){ m(0,0,W,F-.02,.12,.65,C.lavabo ?? C.roble,.02); m(-.01,0,W+.01,F,.77,.05,C.blanco,.02); bola(W/2,F*.56,.82,.17,C.piedra,1.15,.85).scale.set(1,1,1); disco(W/2,.07,.012,.82,.16,C.carbon); caja(...rect(.02,0,W-.02,.02),1,Math.max(.02,Math.min(H,1.8)-1.02),C.cristal,g,false); if (H > 2) m(.08,0,W-.08,.05,1.88,.05,C.blanco,.01); }
+    else m(0,0,W,F,0,.5,C.piedra);
+  });
+  Object.assign(C, CM);
+  return g;
+}
+
+// ---------- Escena ----------
+const caj = $('escena');
+let ren;
+try { ren = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:true}); }
+catch (e){ $('pista').textContent = 'Este navegador no puede mostrar el plano 3D. Prueba con otro.'; throw e; }
+ren.setPixelRatio(Math.min(devicePixelRatio, 2)); ren.outputEncoding = THREE.sRGBEncoding;
+ren.shadowMap.enabled = true; ren.shadowMap.type = THREE.PCFSoftShadowMap; caj.prepend(ren.domElement);
+const esc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(20, 1, .5, 900), giro = new THREE.Group(); esc.add(giro);
+esc.add(new THREE.HemisphereLight(0xffffff, 0xb9b2b0, .74));
+const luz = new THREE.DirectionalLight(0xfff4e0, .5); esc.add(luz); luz.castShadow = true; luz.shadow.mapSize.set(2048,2048); luz.shadow.radius = 3; luz.shadow.bias = -.0008; luz.shadow.normalBias = .03;
+
+const piso = CASA.tipo === 'piso'; document.body.classList.toggle('piso', piso);
+const VISTAS = piso ? [['bajas','Paredes bajas'],['altas','Paredes altas']]
+  : [['todo','Casa entera'],['separar','Separar plantas'], ...CASA.plantas.map((p,i) => ['p'+i, p.nombre])];
+let planta = 'todas', vista = VISTAS[0][0], ejes = 3, auto = false, nombres = true, medidas = false, radio = 10, medio = V(1,1,1), zoom = 1, sucio = true;
+const YAW0 = CASA.pisos ? .28 : piso ? .5 : -.62, PIT0 = piso ? .95 : .55;
+let yaw = YAW0, pit = PIT0, destino = null, fase = 0;
+const Q = giro.quaternion, eul = (y,p) => new THREE.Quaternion().setFromEuler(new THREE.Euler(p, y, 0, 'XYZ'));
+const X = V(1,0,0), Y = V(0,1,0), Z = V(0,0,1), dq = (e,a) => new THREE.Quaternion().setFromAxisAngle(e, a);
+Q.copy(eul(yaw,pit));
+
+function montar(){
+  if (cuerpo){ giro.remove(cuerpo); suelta(cuerpo); }
+  rotulos = []; muebles = []; cuerpo = CASA.pisos ? pisosConTabiques(vista) : piso ? pisoConTabiques(vista) : casaPorPlantas(vista); giro.add(cuerpo);
+  const b = new THREE.Box3(); cuerpo.position.set(0,0,0); const q = Q.clone(); Q.identity(); giro.updateMatrixWorld(true); b.setFromObject(cuerpo); Q.copy(q);
+  const c = b.getCenter(V()), t = b.getSize(V()); cuerpo.position.copy(c.negate()); radio = t.length()/2; medio = t.multiplyScalar(.5);
+  Object.assign(luz.shadow.camera, {left:-radio, right:radio, top:radio, bottom:-radio, near:1, far:radio*5}); luz.shadow.camera.updateProjectionMatrix();
+  luz.position.set(-.45,.8,1.5).normalize().multiplyScalar(radio*2.5);
+  $('rotulos').replaceChildren(...rotulos.map(r => { const s = document.createElement('span'); s.className = r.clase; const n = s.appendChild(document.createElement('div')); n.className = 'n'; r.texto.split('\n').forEach((x,i) => { if (i) n.append(document.createElement('br')); n.append(tr(x)); });
+    if (r.cota){ const c = s.appendChild(document.createElement('div')); c.className = 'cota'; c.textContent = r.cota; }
+    if (enTour && r.escena){ s.classList.add('ir'); s.setAttribute('role','button'); s.onclick = () => parent.postMessage({escena:r.escena}, location.origin); }
+    r.el = s; return s; }));
+  document.querySelectorAll('#plantas button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === planta));
+  document.querySelectorAll('#vistas button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === vista));
+  medir();
+}
+function medir(){ const w = caj.clientWidth, h = caj.clientHeight; if (!w || !h) return; ren.setSize(w,h); cam.aspect = w/h; sucio = true; }
+function extremos(){                  // hueco que ocupa en pantalla: x menor, x mayor, y menor, y mayor (de -1 a 1)
+  const r = [9,-9,9,-9];
+  for (const a of [-1,1]) for (const b of [-1,1]) for (const c of [-1,1]){ const p = V(a*medio.x, b*medio.y, c*medio.z).applyQuaternion(Q).project(cam); r[0]=Math.min(r[0],p.x); r[1]=Math.max(r[1],p.x); r[2]=Math.min(r[2],p.y); r[3]=Math.max(r[3],p.y); }
+  return r;
+}
+function pintar(){
+  const mitad = Math.tan(cam.fov*Math.PI/360), ajuste = Math.min(1, cam.aspect);
+  const w = caj.clientWidth, h = caj.clientHeight;
+  cam.position.set(0,0, radio*1.04/(mitad*ajuste)/zoom); cam.clearViewOffset(); cam.updateMatrixWorld(); giro.updateMatrixWorld(true);
+  const e = extremos(); cam.setViewOffset(w, h, (e[0]+e[1])/4*w, -(e[2]+e[3])/4*h, w, h);   // la perspectiva descentra el dibujo: se vuelve a centrar
+  ren.render(esc, cam);
+  const rayo = new THREE.Raycaster(), up = V(0,1,0).applyQuaternion(Q), puestos = [];
+  for (const r of rotulos){
+    const p = r.p.clone(); r.padre.localToWorld(p); const mundo = p.clone(); p.project(cam);
+    let ver = (r.clase === 'planta' ? true : CASA.pisos && planta === 'todas' && w < 600 && !medidas ? false : r.clase ? medidas : nombres || (medidas && r.cota)) && up.z > .02 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1;
+    r.el.style.visibility = 'hidden';
+    if (!ver) continue;
+    if (r.tapable){ const d = mundo.clone().sub(cam.position), l = d.length(); rayo.set(cam.position, d.normalize()); rayo.far = l-.4; if (rayo.intersectObject(cuerpo, true).some(o => o.object.isMesh)) continue; }
+    const a = r.el.offsetWidth, l = r.el.offsetHeight, x0 = (p.x+1)/2*w - a/2, y0 = (1-p.y)/2*h - l/2;
+    const sitio = [[0,0],[0,.55],[0,-.55],[.35,0],[-.35,0],[.35,.6],[-.35,.6],[.35,-.6],[-.35,-.6],[.7,0],[-.7,0],[0,1.1],[0,-1.1],[.6,1.1],[.6,-1.1],[-.6,1.1],[-.6,-1.1]].slice(0, piso ? 17 : 1).map(([i,j]) => [x0+i*a, y0+j*l]).find(([x,y]) => !puestos.some(o => x < o[2]+2 && x+a+2 > o[0] && y < o[3]+2 && y+l+2 > o[1]));
+    if (!sitio) continue; const [x,y] = sitio;
+    puestos.push([x,y,x+a,y+l]); r.el.style.transform = `translate(${x}px,${y}px)`; r.el.style.visibility = 'visible';
+  }
+}
+function girar(ey, ex, ez = 0){       // radianes sobre cada eje
+  destino = null;
+  if (ejes === 2){ yaw += ey; pit = Math.max(-.35, Math.min(Math.PI/2, pit+ex)); Q.copy(eul(yaw,pit)); }
+  else Q.premultiply(dq(Y,ey)).premultiply(dq(X,ex)).premultiply(dq(Z,ez)).normalize();
+  sucio = true;
+}
+function ir(y, p){ auto = false; yaw = y; pit = p; destino = eul(y,p); zoom = 1; estado(); }
+let antes = performance.now(), pulsado = null;
+function paso(t){
+  const dt = Math.min(.05, (t-antes)/1000); antes = t;
+  if (pulsado) girar(pulsado.y*dt*1.4, pulsado.x*dt*1.4, pulsado.z*dt*1.4);
+  if (destino){ Q.slerp(destino, 1-Math.exp(-dt*8)); if (Q.angleTo(destino) < .003){ Q.copy(destino); destino = null; } sucio = true; }
+  else if (auto && !dedos.size && !pulsado){
+    fase += dt;
+    if (ejes === 2){ yaw += dt*.5; pit += (.62 + .3*Math.sin(fase*.6) - pit)*dt*1.5; Q.copy(eul(yaw,pit)); }
+    else { Q.multiply(dq(Y,dt*.5)); Q.premultiply(dq(X,dt*.28)).premultiply(dq(Z,dt*.17)).normalize(); }
+    sucio = true;
+  }
+  if (sucio){ sucio = false; pintar(); }
+  requestAnimationFrame(paso);
+}
+// aviso: la primera frase es fija; la segunda cambia con lo que se está viendo
+function avisos(){ if (IDI < 0) return CASA.aviso; const f = (CASA.aviso || '').match(/[^.]+\.\s*/g) || [], todo = f.slice(1).join('').trim(); return tr('Plano orientativo, no profesional: solo para conocer la distribución.') + ' ' + tr(TEXTOS[todo] ? todo : piso ? 'No está a escala. Las alturas y los muebles son supuestos.' : 'Medidas aproximadas; pueden variar respecto a las reales.'); }
+const hayMuebles = () => CASA.pisos ? !!CASA.muebles : !!CASA.muebles?.length;
+function estado(){
+  $('auto').textContent = tr(auto ? 'Parar giro' : 'Girar solo'); $('auto').setAttribute('aria-pressed', auto);
+  document.querySelectorAll('#ejes button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === ejes)); $('ladear').hidden = ejes === 2;
+  $('nombres').setAttribute('aria-pressed', nombres); for (const [id,v] of [['medidas',medidas],['muebles',conMuebles]]) for (const b of $(id).children) b.setAttribute('aria-pressed', !!+b.dataset.n === v);
+  for (const m of muebles) m.visible = conMuebles; $('rotulos').classList.toggle('cotas', medidas); $('rotulos').classList.toggle('sinnombre', !nombres);
+  $('aviso').textContent = avisos() + (medidas && CASA.aviso_medidas ? ' ' + (IDI < 0 ? CASA.aviso_medidas : tr('Medidas aproximadas; pueden variar respecto a las reales.')) : '');
+  for (const b of $('modos').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.m === modo?.id);
+  $('estilo').value = modo?.estilo ? modo.id : ''; $('estilo').classList.toggle('puesto', !!modo?.estilo); $('propuesta').hidden = !modo?.estilo; $('muebles').hidden = !hayMuebles(); sucio = true;
+}
+// dedo o ratón: uno arrastra, dos acercan y ladean
+const dedos = new Map(); let pinza = null;
+const par = () => { const [a,b] = [...dedos.values()]; return {d:Math.hypot(a[0]-b[0],a[1]-b[1]), g:Math.atan2(b[1]-a[1],b[0]-a[0])}; };
+caj.addEventListener('pointerdown', e => { if (e.target.closest('button,.ir')) return; caj.setPointerCapture(e.pointerId); dedos.set(e.pointerId,[e.clientX,e.clientY]); $('pista').hidden = true; pinza = dedos.size === 2 ? par() : null; });
+caj.addEventListener('pointermove', e => { const a = dedos.get(e.pointerId); if (!a) return; const n = [e.clientX,e.clientY]; dedos.set(e.pointerId, n);
+  if (dedos.size === 1){ const k = 3.4/Math.min(caj.clientWidth, caj.clientHeight); girar((n[0]-a[0])*k, (n[1]-a[1])*k); }
+  else if (dedos.size === 2 && pinza){ const p = par(); acercar(p.d/pinza.d); let g = p.g-pinza.g; if (g > Math.PI) g -= 2*Math.PI; if (g < -Math.PI) g += 2*Math.PI; if (ejes === 3) girar(0,0,-g); pinza = p; } });
+const suelto = e => { dedos.delete(e.pointerId); pinza = null; };
+caj.addEventListener('pointerup', suelto); caj.addEventListener('pointercancel', suelto);
+const acercar = f => { zoom = Math.max(.5, Math.min(4, zoom*f)); sucio = true; };
+caj.addEventListener('wheel', e => { e.preventDefault(); acercar(Math.exp(-e.deltaY*.0012)); }, {passive:false});
+caj.addEventListener('keydown', e => { if (e.target !== caj) return; const s = .12, k = {ArrowLeft:[-s,0,0],ArrowRight:[s,0,0],ArrowUp:[0,-s,0],ArrowDown:[0,s,0],q:[0,0,s],e:[0,0,-s]}[e.key];
+  if (k){ e.preventDefault(); girar(k[0],k[1],ejes===3?k[2]:0); } else if (e.key === '+') acercar(1.15); else if (e.key === '-') acercar(1/1.15); });
+document.querySelectorAll('[data-eje]').forEach(b => {
+  const v = {x:0,y:0,z:0}; v[b.dataset.eje] = +b.dataset.s;
+  b.addEventListener('pointerdown', () => { pulsado = v; destino = null; }); for (const f of ['pointerup','pointerleave','pointercancel']) b.addEventListener(f, () => pulsado = null);
+  b.addEventListener('click', e => { if (e.detail === 0) girar(v.y*.2, v.x*.2, v.z*.2); });
+  b.addEventListener('contextmenu', e => e.preventDefault());
+});
+$('vistas').innerHTML = VISTAS.map(([v,n]) => `<button id="v-${v}" data-v="${v}">${tr(n)}</button>`).join('');
+if (CASA.pisos){ $('plantas').hidden = false; $('plantas').innerHTML = [{id:'todas', nombre:'Todas las plantas'}, ...CASA.pisos].map(p => `<button data-p="${p.id}">${tr(p.nombre)}</button>`).join('');
+  $('plantas').onclick = e => { const p = e.target.dataset.p; if (p){ planta = p; zoom = 1; montar(); } }; }
+$('vistas').onclick = e => { const v = e.target.dataset.v; if (v){ vista = v; montar(); } };
+$('ejes').onclick = e => { const n = +e.target.dataset.n; if (!n) return; if (n === 2 && ejes === 3){ const f = Z.clone().applyQuaternion(Q.clone().invert()); yaw = Math.atan2(-f.x, f.z); pit = Math.max(-.35, Math.asin(Math.max(-1,Math.min(1,f.y)))); destino = eul(yaw,pit); } ejes = n; estado(); };
+$('auto').onclick = () => { auto = !auto; destino = null; $('pista').hidden = true; estado(); };
+$('mas').onclick = () => acercar(1.25); $('menos').onclick = () => acercar(1/1.25);
+$('arriba').onclick = () => ir(0, Math.PI/2); $('inicio').onclick = () => ir(YAW0, PIT0);
+$('nombres').onclick = () => { nombres = !nombres; estado(); }; $('medidas').onclick = e => { if (e.target.dataset.n){ medidas = !!+e.target.dataset.n; estado(); } };
+$('otros').onclick = () => { const a = document.querySelector('footer').classList.toggle('abierto'); $('otros').textContent = tr(a ? 'Menos botones' : 'Más botones'); $('otros').setAttribute('aria-expanded', a); };
+$('muebles').onclick = e => { if (e.target.dataset.n){ conMuebles = !!+e.target.dataset.n; estado(); } };
+$('medidas').hidden = piso && !CASA.escala_medidas; $('muebles').hidden = !hayMuebles(); $('lugar').textContent = [CASA.lugar, CASA.ref].filter(Boolean).join(' · ');
+$('modos').hidden = !MODOS.length; const estilos = MODOS.filter(m => m.estilo);
+$('modos').querySelector('.grupo').innerHTML = MODOS.filter(m => !m.estilo).map(m => `<button data-m="${m.id}">${tr(m.nombre)}</button>`).join('');
+$('estilo').hidden = !estilos.length; $('estilo').innerHTML = `<option value="" disabled>${tr('Redecora')}</option>` + estilos.map(m => `<option value="${m.id}">${tr(m.nombre)}</option>`).join('');
+const cambiar = id => { ponerModo(id); montar(); estado(); };
+$('modos').onclick = e => { if (e.target.dataset.m) cambiar(e.target.dataset.m); }; $('estilo').onchange = e => cambiar(e.target.value);
+if (IDI >= 0){ document.documentElement.lang = IDIOMAS[IDI]; if (IDIOMAS[IDI] === 'ar') for (const e of document.querySelectorAll('header,footer')) e.dir = 'rtl';
+  const nodos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode:n => n.parentNode.tagName === 'SCRIPT' ? 2 : 1}); while (nodos.nextNode()){ const n = nodos.currentNode, t = n.data.trim(); if (TEXTOS[t]) n.data = tr(t); }
+  document.querySelectorAll('[aria-label]').forEach(e => e.setAttribute('aria-label', tr(e.getAttribute('aria-label')))); $('escena').setAttribute('aria-label', tr('Plano 3D')); document.title = [tr('Plano 3D'), CASA.lugar, CASA.ref].filter(Boolean).join(' · '); }
+new ResizeObserver(medir).observe(caj); montar(); estado(); requestAnimationFrame(paso);
+// Lo usa generar.js para sacar la imagen fija con el mismo modelo
+window.plano3d = {modos:MODOS.map(m => m.id), modo:cambiar, foto(v, y, p, hueco = .84, lente = 20, piso = planta){ planta = piso; cam.fov = lente; auto = false; destino = null; vista = v; montar(); Q.copy(eul(y,p)); zoom = 1; pintar();
+  cam.clearViewOffset(); const e = extremos(); zoom = hueco*2/Math.max(e[1]-e[0], e[3]-e[2]); pintar();
+  return {png:ren.domElement.toDataURL('image/png'), w:caj.clientWidth, h:caj.clientHeight, rotulos:[...document.querySelectorAll('#rotulos span')].filter(s => s.style.visibility === 'visible').map(s => ({html:[...s.children].filter(x => x.offsetWidth).map(x => x.innerHTML).join('<br>'), t:s.style.transform}))}; }};
+}
+</script></body></html>

@@ -6,5 +6,6 @@
   "RMI00014-berja-camino-viejo-de-beneji": {"rmi": "RMI00014", "plano": "RMI00014-berja", "ver": false},
   "RMI00025-el-ejido-mira-maeso": {"rmi": "RMI00025", "plano": "RMI00025-el-ejido", "ver": false},
   "EXP14081-vicar-vera": {"rmi": "RMI00035", "plano": "RMI00035-vicar", "ver": false},
-  "RMI00010-aguadulce-carretera-de-los-motores": {"rmi": "RMI00010", "plano": "RMI00010-aguadulce", "ver": true}
+  "RMI00010-aguadulce-carretera-de-los-motores": {"rmi": "RMI00010", "plano": "RMI00010-aguadulce", "ver": true},
+  "EXP14053-abrucena-aguila-alta": {"rmi": "RMI00033", "plano": "RMI00033-abrucena", "ver": false}
 }
