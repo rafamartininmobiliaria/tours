@@ -12,5 +12,5 @@
   "RMI00077-ohanes-alpujarra": {"rmi": "RMI00077", "plano": "RMI00077-ohanes", "ver": false},
   "EXP14097-vicar-gardenias": {"rmi": "RMI00037", "plano": "RMI00037-vicar", "ver": true},
   "EXP14579-macael-dali": {"rmi": "RMI00043", "plano": "EXP14579-macael", "ver": false},
-  "RMI00005-vicar-los-jarales": {"rmi": "RMI00005", "plano": "RMI00005-vicar-la-envia", "ver": false}
+  "RMI00005-vicar-los-jarales": {"rmi": "RMI00005", "plano": "RMI00005-vicar-la-envia", "ver": true}
 }
