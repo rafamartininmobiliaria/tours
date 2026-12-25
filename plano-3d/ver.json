@@ -5,5 +5,6 @@
   "EXP17178-vicar-zuloaga": {"rmi": "RMI00003", "plano": "EXP17178-vicar", "ver": true},
   "RMI00014-berja-camino-viejo-de-beneji": {"rmi": "RMI00014", "plano": "RMI00014-berja", "ver": false},
   "RMI00025-el-ejido-mira-maeso": {"rmi": "RMI00025", "plano": "RMI00025-el-ejido", "ver": false},
+  "EXP14081-vicar-vera": {"rmi": "RMI00035", "plano": "RMI00035-vicar", "ver": false},
   "RMI00010-aguadulce-carretera-de-los-motores": {"rmi": "RMI00010", "plano": "RMI00010-aguadulce", "ver": false}
 }
