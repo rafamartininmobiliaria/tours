@@ -19,7 +19,9 @@ header p{margin:0;font-size:17px;color:var(--suave)}
 #escena:focus-visible{outline:3px solid var(--azul);outline-offset:-4px}
 #escena canvas{display:block;position:absolute;inset:0}
 #rotulos span{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;font-weight:600;font-size:14px;line-height:1.2;padding:3px 8px;border-radius:4px;background:var(--noche);color:#fff;pointer-events:none}
+#rotulos .cota{display:none;font-weight:500}#rotulos.cotas .cota{display:block}#rotulos.sinnombre .n{display:none}
 #rotulos .medida{background:var(--sol);color:var(--noche)}
+#rotulos .ir{pointer-events:auto;cursor:pointer;background:var(--azul);text-decoration:underline;padding:9px 12px}
 #pista{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-size:14px;color:var(--suave);pointer-events:none}
 #zoom{position:absolute;right:14px;top:10px;display:grid;gap:8px}
 footer{background:#fff;border-top:1px solid #dcdee4;padding:12px 20px 14px}
@@ -37,7 +39,8 @@ button.solo{border:1px solid var(--raya);border-radius:8px}
 .eje{display:flex;align-items:center}.eje b{font-weight:500;font-size:15px;padding:0 6px}
 #aviso{margin:10px 0 0;font-size:13px;color:var(--suave);max-width:110ch}
 [hidden]{display:none!important}
-@media(max-width:600px){header{padding:12px 16px 0}footer{padding:10px 12px 12px}.fila{gap:8px}.fila+.fila{margin-top:8px}button{padding:0 10px;font-size:14px}.eje b{display:none}#rotulos span{font-size:13px;padding:2px 6px}#aviso{margin-top:8px}}
+#otros{display:none}
+@media(max-width:600px){header{padding:12px 16px 0}footer{padding:10px 12px 12px}.fila{gap:8px}.fila+.fila{margin-top:8px}button{padding:0 10px;font-size:14px}.eje b{display:none}#rotulos span{font-size:13px;padding:2px 6px}#aviso{margin-top:8px;font-size:12px}#otros{display:block}footer:not(.abierto) .extra{display:none}#rotulos.cotas span{font-size:11px;padding:1px 4px}#rotulos .ir,#rotulos.cotas .ir{font-size:12px;padding:6px 7px}}
 </style></head><body>
 <header><h1>Plano 3D</h1><p id="lugar"></p></header>
 <main id="escena" tabindex="0" role="application" aria-label="Plano en tres dimensiones. Flechas para girar e inclinar, Q y E para ladear, más y menos para acercar.">
@@ -48,17 +51,20 @@ button.solo{border:1px solid var(--raya);border-radius:8px}
 <footer>
 <div class="fila">
 <button id="auto" class="solo" aria-pressed="false">Girar solo</button>
-<div class="grupo" id="ejes" role="group" aria-label="Ejes de giro"><button id="ejes2" data-n="2">2 ejes</button><button id="ejes3" data-n="3">3 ejes</button></div>
+<div class="grupo extra" id="ejes" role="group" aria-label="Ejes de giro"><button id="ejes2" data-n="2">2 ejes</button><button id="ejes3" data-n="3">3 ejes</button></div>
 <div class="grupo" id="vistas" role="group" aria-label="Qué se ve"></div>
 </div>
 <div class="fila">
-<div class="grupo eje" role="group" aria-label="Girar"><button data-eje="y" data-s="-1" aria-label="Girar a la izquierda">◀</button><b>Girar</b><button data-eje="y" data-s="1" aria-label="Girar a la derecha">▶</button></div>
-<div class="grupo eje" role="group" aria-label="Inclinar"><button data-eje="x" data-s="1" aria-label="Inclinar hacia delante">▲</button><b>Inclinar</b><button data-eje="x" data-s="-1" aria-label="Inclinar hacia atrás">▼</button></div>
-<div class="grupo eje" id="ladear" role="group" aria-label="Ladear"><button data-eje="z" data-s="1" aria-label="Ladear a la izquierda">↺</button><b>Ladear</b><button data-eje="z" data-s="-1" aria-label="Ladear a la derecha">↻</button></div>
+<div class="grupo eje extra" role="group" aria-label="Girar"><button data-eje="y" data-s="-1" aria-label="Girar a la izquierda">◀</button><b>Girar</b><button data-eje="y" data-s="1" aria-label="Girar a la derecha">▶</button></div>
+<div class="grupo eje extra" role="group" aria-label="Inclinar"><button data-eje="x" data-s="1" aria-label="Inclinar hacia delante">▲</button><b>Inclinar</b><button data-eje="x" data-s="-1" aria-label="Inclinar hacia atrás">▼</button></div>
+<div class="grupo eje extra" id="ladear" role="group" aria-label="Ladear"><button data-eje="z" data-s="1" aria-label="Ladear a la izquierda">↺</button><b>Ladear</b><button data-eje="z" data-s="-1" aria-label="Ladear a la derecha">↻</button></div>
 <button id="arriba" class="solo">Desde arriba</button>
-<button id="inicio" class="solo">Colocar</button>
-<button id="nombres" class="solo" aria-pressed="true">Nombres</button>
-<button id="medidas" class="solo" aria-pressed="false">Medidas</button>
+<button id="inicio" class="solo extra">Colocar</button>
+<button id="nombres" class="solo extra" aria-pressed="true">Nombres</button>
+<div class="grupo" id="muebles" role="group" aria-label="Muebles"><button data-n="1">Con muebles</button><button data-n="0">Sin muebles</button></div>
+<div class="grupo" id="medidas" role="group" aria-label="Medidas"><button data-n="1">Con medidas</button><button data-n="0">Sin medidas</button></div>
+<button id="otros" class="solo" aria-expanded="false">Más botones</button>
+
 </div>
 <p id="aviso"></p>
 </footer>
@@ -76,7 +82,8 @@ const C = {muro:0xf0dcb8, corte:0xfffaf0, techo:0xe2cfae, vivienda:0xd9a877, gar
 const mats = {}, mat = c => mats[c] ||= new THREE.MeshLambertMaterial({color:new THREE.Color(c).convertSRGBToLinear(), side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1});
 for (const c of ['cristal']) mats[C[c]] = new THREE.MeshLambertMaterial({color:new THREE.Color(C[c]).convertSRGBToLinear(), side:THREE.DoubleSide, transparent:true, opacity:.5, depthWrite:false});
 const linea = new THREE.LineBasicMaterial({color:0x0c0f24, transparent:true, opacity:.55});
-let cuerpo, rotulos = [];
+let cuerpo, rotulos = [], muebles, conMuebles = true;
+const enTour = new URLSearchParams(location.search).has('tour') && parent !== window;   // abierto dentro del tour: cada nombre lleva a su foto 360
 
 function pieza(geo, color, padre, borde = true){
   const m = new THREE.Mesh(geo, mat(color)); m.castShadow = m.receiveShadow = color !== C.cristal; padre.add(m);
@@ -107,7 +114,7 @@ function suelos(tipo){
   return dibujos[tipo] = new THREE.MeshLambertMaterial({map:x});
 }
 // tapable: se esconde cuando un muro lo tapa
-function rotulo(texto, x,y,z, padre, clase = '', tapable = false){ rotulos.push({texto, p:V(x,y,z), padre, clase, tapable}); }
+function rotulo(texto, x,y,z, padre, clase = '', tapable = false, cota = ''){ rotulos.push({texto, p:V(x,y,z), padre, clase, tapable, cota}); }
 const suelta = o => o.traverse(n => n.geometry && n.geometry.dispose());
 
 // ---------- Casa por plantas (contornos). Polígonos en metros, fachada en y = 0 ----------
@@ -198,7 +205,8 @@ function pisoConTabiques(vista){
       for (let i=0; i<q.count; i++) t.setXY(i, q.getX(i)/2, q.getZ(i)/2);
       const m = new THREE.Mesh(pl, suelos(suelo(n))); m.receiveShadow = true; g.add(m);
     }
-    if (n[0] !== '_') rotulo(n, u(x1+x2)/2, .9, u(y1+y2)/2, g);
+    if (n[0] !== '_'){ const k = CASA.escala_medidas, l = v => (v/100*k).toFixed(1).replace('.', ',');
+      rotulo(n, u(x1+x2)/2, .9, u(y1+y2)/2, g, '', false, k ? `${l(x2-x1)} × ${l(y2-y1)} m` : ''); }
   });
   const terr = n => /terraza|patio/i.test(n);
   for (const o of ['v','h']){
@@ -231,7 +239,8 @@ function pisoConTabiques(vista){
   }
   (CASA.puertas||[]).forEach(([,,,[hx,hy],[ox,oy]]) => { const x=[u(hx),u(ox)].sort((a,b)=>a-b), z=[u(hy),u(oy)].sort((a,b)=>a-b), e=.02;
     caja(x[0]-(x[0]===x[1]?e:0), z[0]-(z[0]===z[1]?e:0), x[1]+(x[0]===x[1]?e:0), z[1]+(z[0]===z[1]?e:0), 0, Math.min(H,2.05), C.roble, g); });
-  (CASA.muebles||[]).forEach(([x,y,w,d,t,l]) => {
+  const planta = g; muebles = new THREE.Group(); muebles.visible = conMuebles; planta.add(muebles);
+  (CASA.muebles||[]).forEach(([x,y,w,d,t,l]) => { const g = muebles;
     x=u(x); y=u(y); w=u(w); d=u(d);
     // cada mueble se dibuja mirando desde su pared: a = a lo largo de la pared, f = hacia el centro de la estancia
     const lado = l==='L' || l==='R', W = lado ? d : w, F = lado ? w : d;
@@ -301,7 +310,10 @@ function montar(){
   const c = b.getCenter(V()), t = b.getSize(V()); cuerpo.position.copy(c.negate()); radio = t.length()/2; medio = t.multiplyScalar(.5);
   Object.assign(luz.shadow.camera, {left:-radio, right:radio, top:radio, bottom:-radio, near:1, far:radio*5}); luz.shadow.camera.updateProjectionMatrix();
   luz.position.set(-.45,.8,1.5).normalize().multiplyScalar(radio*2.5);
-  $('rotulos').replaceChildren(...rotulos.map(r => { const s = document.createElement('span'); s.className = r.clase; r.texto.split('\n').forEach((x,i) => { if (i) s.append(document.createElement('br')); s.append(x); }); r.el = s; return s; }));
+  $('rotulos').replaceChildren(...rotulos.map(r => { const s = document.createElement('span'); s.className = r.clase; const n = s.appendChild(document.createElement('div')); n.className = 'n'; r.texto.split('\n').forEach((x,i) => { if (i) n.append(document.createElement('br')); n.append(x); });
+    if (r.cota){ const c = s.appendChild(document.createElement('div')); c.className = 'cota'; c.textContent = r.cota; }
+    if (enTour && CASA.escenas?.[r.texto]){ s.classList.add('ir'); s.setAttribute('role','button'); s.onclick = () => parent.postMessage({escena:CASA.escenas[r.texto]}, location.origin); }
+    r.el = s; return s; }));
   document.querySelectorAll('#vistas button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === vista));
   medir();
 }
@@ -320,7 +332,7 @@ function pintar(){
   const rayo = new THREE.Raycaster(), up = V(0,1,0).applyQuaternion(Q), puestos = [];
   for (const r of rotulos){
     const p = r.p.clone(); r.padre.localToWorld(p); const mundo = p.clone(); p.project(cam);
-    let ver = (r.clase ? medidas : nombres) && up.z > .02 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1;
+    let ver = (r.clase ? medidas : nombres || (medidas && r.cota)) && up.z > .02 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1;
     r.el.style.visibility = 'hidden';
     if (!ver) continue;
     if (r.tapable){ const d = mundo.clone().sub(cam.position), l = d.length(); rayo.set(cam.position, d.normalize()); rayo.far = l-.4; if (rayo.intersectObject(cuerpo, true).some(o => o.object.isMesh)) continue; }
@@ -353,12 +365,14 @@ function paso(t){
 function estado(){
   $('auto').textContent = auto ? 'Parar giro' : 'Girar solo'; $('auto').setAttribute('aria-pressed', auto);
   document.querySelectorAll('#ejes button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === ejes)); $('ladear').hidden = ejes === 2;
-  $('nombres').setAttribute('aria-pressed', nombres); $('medidas').setAttribute('aria-pressed', medidas); sucio = true;
+  $('nombres').setAttribute('aria-pressed', nombres); for (const [id,v] of [['medidas',medidas],['muebles',conMuebles]]) for (const b of $(id).children) b.setAttribute('aria-pressed', !!+b.dataset.n === v);
+  if (muebles) muebles.visible = conMuebles; $('rotulos').classList.toggle('cotas', medidas); $('rotulos').classList.toggle('sinnombre', !nombres);
+  $('aviso').textContent = CASA.aviso + (medidas && CASA.aviso_medidas ? ' ' + CASA.aviso_medidas : ''); sucio = true;
 }
 // dedo o ratón: uno arrastra, dos acercan y ladean
 const dedos = new Map(); let pinza = null;
 const par = () => { const [a,b] = [...dedos.values()]; return {d:Math.hypot(a[0]-b[0],a[1]-b[1]), g:Math.atan2(b[1]-a[1],b[0]-a[0])}; };
-caj.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; caj.setPointerCapture(e.pointerId); dedos.set(e.pointerId,[e.clientX,e.clientY]); $('pista').hidden = true; pinza = dedos.size === 2 ? par() : null; });
+caj.addEventListener('pointerdown', e => { if (e.target.closest('button,.ir')) return; caj.setPointerCapture(e.pointerId); dedos.set(e.pointerId,[e.clientX,e.clientY]); $('pista').hidden = true; pinza = dedos.size === 2 ? par() : null; });
 caj.addEventListener('pointermove', e => { const a = dedos.get(e.pointerId); if (!a) return; const n = [e.clientX,e.clientY]; dedos.set(e.pointerId, n);
   if (dedos.size === 1){ const k = 3.4/Math.min(caj.clientWidth, caj.clientHeight); girar((n[0]-a[0])*k, (n[1]-a[1])*k); }
   else if (dedos.size === 2 && pinza){ const p = par(); acercar(p.d/pinza.d); let g = p.g-pinza.g; if (g > Math.PI) g -= 2*Math.PI; if (g < -Math.PI) g += 2*Math.PI; if (ejes === 3) girar(0,0,-g); pinza = p; } });
@@ -380,12 +394,14 @@ $('ejes').onclick = e => { const n = +e.target.dataset.n; if (!n) return; if (n 
 $('auto').onclick = () => { auto = !auto; destino = null; $('pista').hidden = true; estado(); };
 $('mas').onclick = () => acercar(1.25); $('menos').onclick = () => acercar(1/1.25);
 $('arriba').onclick = () => ir(0, Math.PI/2); $('inicio').onclick = () => ir(YAW0, PIT0);
-$('nombres').onclick = () => { nombres = !nombres; estado(); }; $('medidas').onclick = () => { medidas = !medidas; estado(); };
-$('medidas').hidden = piso; $('lugar').textContent = [CASA.lugar, CASA.ref].filter(Boolean).join(' · '); $('aviso').textContent = CASA.aviso;
+$('nombres').onclick = () => { nombres = !nombres; estado(); }; $('medidas').onclick = e => { if (e.target.dataset.n){ medidas = !!+e.target.dataset.n; estado(); } };
+$('otros').onclick = () => { const a = document.querySelector('footer').classList.toggle('abierto'); $('otros').textContent = a ? 'Menos botones' : 'Más botones'; $('otros').setAttribute('aria-expanded', a); };
+$('muebles').onclick = e => { if (e.target.dataset.n){ conMuebles = !!+e.target.dataset.n; estado(); } };
+$('medidas').hidden = piso && !CASA.escala_medidas; $('muebles').hidden = !CASA.muebles?.length; $('lugar').textContent = [CASA.lugar, CASA.ref].filter(Boolean).join(' · '); $('aviso').textContent = CASA.aviso;
 new ResizeObserver(medir).observe(caj); montar(); estado(); requestAnimationFrame(paso);
 // Lo usa generar.js para sacar la imagen fija con el mismo modelo
 window.plano3d = {foto(v, y, p, hueco = .84, lente = 20){ cam.fov = lente; auto = false; destino = null; vista = v; montar(); Q.copy(eul(y,p)); zoom = 1; pintar();
   cam.clearViewOffset(); const e = extremos(); zoom = hueco*2/Math.max(e[1]-e[0], e[3]-e[2]); pintar();
-  return {png:ren.domElement.toDataURL('image/png'), w:caj.clientWidth, h:caj.clientHeight, rotulos:[...document.querySelectorAll('#rotulos span')].filter(s => s.style.visibility === 'visible').map(s => ({html:s.innerHTML, t:s.style.transform}))}; }};
+  return {png:ren.domElement.toDataURL('image/png'), w:caj.clientWidth, h:caj.clientHeight, rotulos:[...document.querySelectorAll('#rotulos span')].filter(s => s.style.visibility === 'visible').map(s => ({html:[...s.children].filter(x => x.offsetWidth).map(x => x.innerHTML).join('<br>'), t:s.style.transform}))}; }};
 }
 </script></body></html>
