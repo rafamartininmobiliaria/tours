@@ -114,7 +114,7 @@ function horas(){var D=q('[data-dia]'),H=q('[data-hora]'),x=HU.filter(function(h
 function dias(){var D=q('[data-dia]'),u=T[act].u,F=new Intl.DateTimeFormat(BC[act],{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'});opc(D,[['',u.velige]].concat(HU.map(function(h){return [h.k,F.format(h.f)]}),[['otro',u.votro]]),D.value);horas()}
 function visita(){var t=T[act],D=q('[data-dia]'),H=q('[data-hora]').value;if(!D.value||D.value==='otro'||!H)return t.msg;return t.u.txtvis.replace('{dia}',D.options[D.selectedIndex].textContent).replace('{hora}',H)+'\n'+"RMI00082"+' · '+D.value+' · '+H}
 function qa(s){return [].slice.call(R.querySelectorAll(s))}
-/* Idioma (Rafa, 24/12/2026): siempre se abre en inglés, diga lo que diga el navegador. Solo lo cambian el selector o un enlace con ?lang= (p. ej. ?lang=es) */
+/* Idioma (Rafa, 24/12/2026): siempre se abre en inglés, diga lo que diga el navegador. Solo lo cambian el selector o un enlace con ?lang= (p. ej. ?lang=es), o idioma_inicial en datos.json si Rafa pide otro para una casa */
 function elige(){var m=/[?&]lang=([a-z]{2})/i.exec(location.search);return m&&T[m[1].toLowerCase()]?m[1].toLowerCase():'en'}
 function pon(l){para();act=l;var t=T[l],u=t.u;R.lang=l;R.dir=l==='ar'?'rtl':'ltr';R.style.fontFamily=l==='zh'?'Montserrat,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif':'';document.documentElement.lang=l;document.title=t.ti;
  qa('[data-t]').forEach(function(x){var k=x.getAttribute('data-t');x.textContent=t[k]!==undefined?t[k]:u[k]});
